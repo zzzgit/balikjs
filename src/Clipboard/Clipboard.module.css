@@ -1,0 +1,145 @@
+.base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--_border-radius);
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  color: var(--color-disabled-fg);
+  background-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color var(--b-transition-fast),
+    color var(--b-transition-fast);
+}
+
+@media (hover: hover) {
+  .base:hover {
+    color: var(--b-fg);
+    background-color: var(--color-neutral-6);
+  }
+}
+
+.base:focus {
+  outline: none;
+  background-color: transparent;
+}
+
+.base:focus-visible {
+  color: var(--b-fg);
+  outline: 2px solid var(--color-focus-border);
+  outline-offset: 2px;
+  background-color: transparent;
+}
+
+.base:active {
+  background-color: transparent;
+}
+
+.icon {
+  flex-shrink: 0;
+  transition: transform var(--b-transition-fast),
+    opacity var(--b-transition-fast);
+}
+
+.copied .icon {
+  animation: clipboard-pop var(--b-transition-normal);
+}
+
+@keyframes clipboard-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.copied {
+  color: var(--color-success-9);
+}
+
+@media (hover: hover) {
+  .copied:hover {
+    color: var(--color-success-9);
+    background-color: var(--color-success-3);
+  }
+}
+
+.sizeXs {
+  height: 28px;
+  width: 28px;
+  min-width: 28px;
+  padding: 0;
+  --_border-radius: var(--b-radius-l1-xs);
+  --_icon-size: 14px;
+}
+
+.sizeXs .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.sizeSm {
+  height: var(--b-comp-height-xs);
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+  --_border-radius: var(--b-radius-l1-sm);
+  --_icon-size: 16px;
+}
+
+.sizeSm .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.sizeMd {
+  height: var(--b-comp-height-sm);
+  width: 36px;
+  min-width: 36px;
+  padding: 0;
+  --_border-radius: var(--b-radius-l1-md);
+  --_icon-size: 18px;
+}
+
+.sizeMd .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sizeLg {
+  height: var(--b-comp-height-md);
+  width: 40px;
+  min-width: 40px;
+  padding: 0;
+  --_border-radius: var(--b-radius-l1-lg);
+  --_icon-size: 20px;
+}
+
+.sizeLg .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.sizeXl {
+  height: var(--b-comp-height-lg);
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  --_border-radius: var(--b-radius-l1-xl);
+  --_icon-size: 22px;
+}
+
+.sizeXl .icon {
+  width: 22px;
+  height: 22px;
+}

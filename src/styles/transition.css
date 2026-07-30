@@ -1,0 +1,29 @@
+/* ══════════════════════════════════════════════
+   Transition — durations, easings, composites
+
+   Overlays use enter/exit asymmetry: they open with a long
+   decelerating curve and close with a short accelerating one.
+   Micro interactions (color, border, background) use the standard
+   curve. Plain `ease` is intentionally avoided.
+   ══════════════════════════════════════════════ */
+:root {
+  /* Durations */
+  --b-duration-fast: 150ms;
+  --b-duration-normal: 250ms;
+  --b-duration-overlay-enter: 350ms;
+  --b-duration-overlay-exit: 200ms;
+
+  /* Easings */
+  --b-ease-standard: cubic-bezier(0.2, 0, 0, 1); /* micro transitions */
+  --b-ease-out: cubic-bezier(0.32, 0.72, 0, 1);  /* enter — decelerate */
+  --b-ease-in: cubic-bezier(0.4, 0, 1, 1);       /* exit — accelerate */
+
+  /* Composites */
+  --b-transition-fast: var(--b-duration-fast) var(--b-ease-standard);
+  --b-transition-normal: var(--b-duration-normal) var(--b-ease-standard);
+  --b-transition-overlay-enter: var(--b-duration-overlay-enter) var(--b-ease-out);
+  --b-transition-overlay-exit: var(--b-duration-overlay-exit) var(--b-ease-in);
+
+  /* Deprecated alias — was the symmetric overlay transition. */
+  --b-transition-overlay: var(--b-transition-overlay-enter);
+}

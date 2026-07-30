@@ -1,0 +1,169 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--b-z-index-modal);
+  background-color: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--b-transition-overlay-exit);
+}
+
+.blurred {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.backdrop[data-state="open"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--b-transition-overlay-enter);
+}
+
+.backdrop[data-state="closed"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.positioner {
+  position: fixed;
+  inset: 0;
+  z-index: var(--b-z-index-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--b-spacing-lg);
+  pointer-events: none;
+}
+
+.positionerSheet {
+  align-items: flex-end;
+  justify-content: stretch;
+  padding: 0;
+}
+
+.content {
+  --_dialog-padding: var(--b-container-padding-md);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--b-surface);
+  pointer-events: auto;
+}
+
+.contentModal {
+  /* Cap the height so long content scrolls in the body rather than growing
+     the modal without bound; on `dvh`-capable browsers the cap tracks the
+     dynamic viewport so the modal never overshoots the visible area when
+     the browser chrome collapses/expands. */
+  max-height: min(calc(100vh - var(--b-spacing-lg) * 2), 560px);
+  @supports (height: 100dvh) {
+    max-height: min(calc(100dvh - var(--b-spacing-lg) * 2), 560px);
+  }
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--b-radius-l3-md);
+  box-shadow: var(--b-shadow-lg);
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity var(--b-transition-overlay-exit),
+    transform var(--b-transition-overlay-exit);
+}
+
+.contentModal[data-state="open"] {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--b-transition-overlay-enter),
+    transform var(--b-transition-overlay-enter);
+}
+
+.contentModal[data-state="closed"] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.contentSheet {
+  width: 100%;
+  max-height: 70vh;
+  border-radius: var(--b-radius-l3-md) var(--b-radius-l3-md) 0 0;
+  transform: translateY(100%);
+  transition: transform var(--b-transition-overlay-exit);
+}
+
+.contentSheet[data-state="open"] {
+  transform: translateY(0);
+  transition: transform var(--b-transition-overlay-enter);
+}
+
+.contentSheet[data-state="closed"] {
+  transform: translateY(100%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--b-spacing-md);
+  padding: var(--_dialog-padding) var(--_dialog-padding) 0;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--b-text-title-size);
+  font-weight: var(--b-text-title-weight);
+  line-height: var(--b-text-title-line-height);
+  color: var(--b-fg);
+  min-width: 0;
+}
+
+.body {
+  padding: var(--_dialog-padding);
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+
+.footer {
+  display: flex;
+  gap: var(--b-spacing-sm);
+  justify-content: flex-end;
+  padding: var(--b-spacing-lg)
+    calc(var(--_dialog-padding) + var(--b-spacing-sm))
+    var(--_dialog-padding);
+  flex-shrink: 0;
+}
+
+.footerSingle {
+  justify-content: center;
+}
+
+.close {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--b-radius-l1-md);
+  background: transparent;
+  color: var(--color-neutral-10);
+  cursor: pointer;
+}
+
+.close svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.close:active {
+  color: var(--b-fg);
+  background-color: var(--b-color-pressed);
+}

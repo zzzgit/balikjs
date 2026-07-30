@@ -1,0 +1,102 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--b-z-index-modal);
+  background-color: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--b-transition-overlay-exit);
+}
+
+.blurred {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.backdrop[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--b-transition-overlay-enter);
+}
+
+.sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--b-z-index-modal);
+  background-color: var(--b-surface);
+  border-radius: var(--b-radius-l3-md) var(--b-radius-l3-md) 0 0;
+  max-height: 70vh;
+  /* On browsers with `dvh` support the cap tracks the dynamic viewport so the
+     sheet never overshoots when the browser chrome collapses/expands. */
+  @supports (height: 100dvh) {
+    max-height: min(70dvh, 70vh);
+  }
+  /* Soft lift above the sheet's top edge; the lower shadow is occluded by
+     the sheet's own background, only the upward blur is visible. */
+  box-shadow: var(--b-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition: transform var(--b-transition-overlay-exit);
+}
+
+.sheet[data-open] {
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: transform var(--b-transition-overlay-enter);
+}
+
+/* While the user drags, the inline transform must not be animated. */
+.sheet.dragging {
+  transition: none;
+}
+
+/* Extension pane below the sheet: when the grabber is over-dragged
+   upward, the sheet translates up and this same-background strip covers
+   the gap that would otherwise reveal the backdrop. Overlaps the sheet
+   by 1px to avoid a subpixel seam during the transform. */
+.sheet::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  height: 30vh;
+  background-color: var(--b-surface);
+}
+
+.grabberArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* The grabber is an edge element with a fixed-height hit area: its height
+     is fixed so the handle hugs the top edge and the hit target stays
+     consistent regardless of content. */
+  height: 24px;
+  flex-shrink: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.grabberArea:active {
+  cursor: grabbing;
+}
+
+.grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: 2.5px;
+  background-color: var(--color-neutral-alpha-6);
+}
+
+/* The content area is a pure flex container — no vertical padding, no
+   margin, no scrolling. Spacing and scrolling are consumer-owned. */
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--b-container-padding-lg);
+}

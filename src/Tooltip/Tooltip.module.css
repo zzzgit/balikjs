@@ -1,0 +1,41 @@
+.trigger {
+  display: inline-flex;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: inherit;
+}
+
+.positioner {
+  z-index: calc(var(--b-z-index-modal) + 1);
+}
+
+.content {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--color-neutral-12);
+  color: var(--b-bg);
+  font-size: 12px;
+  line-height: 18px;
+  font-family: var(--b-font-family, inherit);
+  white-space: nowrap;
+  box-shadow: var(--b-shadow-sm);
+  animation: tooltipIn var(--b-transition-fast);
+}
+
+@keyframes tooltipIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.arrowTip {
+  --arrow-size: 6px;
+  --arrow-background: var(--color-neutral-12);
+}

@@ -1,0 +1,24 @@
+.base {
+  color: var(--color-accent-11);
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: var(--b-font-weight-medium);
+  transition: color var(--b-transition-fast), text-decoration-color var(--b-transition-fast);
+}
+
+@media (hover: hover) {
+  .base:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-6);
+  }
+}
+
+.base:active {
+  opacity: 0.7;
+}
+
+.base:focus-visible {
+  outline: 2px solid var(--color-focus-border);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

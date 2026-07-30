@@ -1,0 +1,191 @@
+.base {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--b-spacing-xs);
+  padding: var(--_pad-y, 0) var(--_pad-x, 0);
+  border: 1px solid transparent;
+  border-radius: var(--_border-radius);
+  font-family: inherit;
+  outline: none;
+  box-shadow: none;
+  transition: background-color var(--b-transition-fast),
+    border-color var(--b-transition-fast),
+    color var(--b-transition-fast);
+
+  --_color-border: var(--color-neutral-7);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  padding: 0;
+  appearance: none;
+  touch-action: manipulation;
+  cursor: inherit;
+}
+
+.input::placeholder {
+  color: var(--color-disabled-fg);
+}
+
+.affix {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-disabled-fg);
+  user-select: none;
+}
+
+.affix > svg {
+  width: 1.3em;
+  height: 1.3em;
+  display: block;
+}
+
+/* Icon affixes sit at half padding from the edge, so their content-side gap
+   matches (also half padding) to keep the icon optically centered between
+   the edge and the text. Text affixes keep the base 4px flex gap — currency
+   and URL fragments must hug the value. */
+.affix:first-child > svg {
+  margin-inline-end: calc(var(--_pad-x) / 2 - var(--b-spacing-xs));
+}
+
+.affix:last-child > svg {
+  margin-inline-start: calc(var(--_pad-x) / 2 - var(--b-spacing-xs));
+}
+
+.passwordToggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Same content-side gap as icon affixes (half padding), keeping the
+     trailing toggle optically centered between the text and the edge. */
+  margin-inline-start: calc(var(--_pad-x) / 2 - var(--b-spacing-xs));
+  width: 1.7em;
+  height: 1.7em;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--b-radius-l1-sm);
+  color: var(--color-disabled-fg);
+  cursor: pointer;
+}
+
+.passwordToggle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (hover: hover) {
+  .passwordToggle:hover {
+    color: var(--color-fg);
+  }
+}
+
+.passwordToggle:focus-visible {
+  outline: 2px solid var(--color-accent-9);
+  outline-offset: 1px;
+}
+
+.solid {
+  background-color: var(--b-surface-raised);
+  border-color: transparent;
+}
+
+.solid:focus-within {
+  background-color: var(--color-focus-bg);
+}
+
+.outline {
+  background-color: var(--b-surface);
+  border-color: var(--_color-border);
+}
+
+.outline:focus-within {
+  background-color: var(--color-focus-bg);
+  border-color: var(--color-focus-border);
+}
+
+.singleline {
+  background-color: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--_color-border);
+  border-radius: 0;
+}
+
+.singleline:focus-within {
+  background-color: var(--color-focus-bg);
+  border-bottom-color: var(--color-focus-border);
+}
+
+.disabled {
+  background-color: var(--color-disabled-bg);
+  border-color: var(--color-disabled-border);
+  color: var(--color-disabled-fg);
+  cursor: not-allowed;
+}
+
+.sizeXs {
+  height: var(--b-comp-height-xs);
+  line-height: var(--b-comp-line-height-xs);
+  --_pad-y: var(--b-comp-padding-y-xs);
+  --_pad-x: var(--b-comp-padding-x-xs);
+  font-size: var(--b-comp-font-size-xs);
+  --_border-radius: var(--b-radius-l1-xs);
+}
+
+.sizeSm {
+  height: var(--b-comp-height-sm);
+  line-height: var(--b-comp-line-height-sm);
+  --_pad-y: var(--b-comp-padding-y-sm);
+  --_pad-x: var(--b-comp-padding-x-sm);
+  font-size: var(--b-comp-font-size-sm);
+  --_border-radius: var(--b-radius-l1-sm);
+}
+
+.sizeMd {
+  height: var(--b-comp-height-md);
+  line-height: var(--b-comp-line-height-md);
+  --_pad-y: var(--b-comp-padding-y-md);
+  --_pad-x: var(--b-comp-padding-x-md);
+  font-size: var(--b-comp-font-size-md);
+  --_border-radius: var(--b-radius-l1-md);
+}
+
+.sizeLg {
+  height: var(--b-comp-height-lg);
+  line-height: var(--b-comp-line-height-lg);
+  --_pad-y: var(--b-comp-padding-y-lg);
+  --_pad-x: var(--b-comp-padding-x-lg);
+  font-size: var(--b-comp-font-size-lg);
+  --_border-radius: var(--b-radius-l1-lg);
+}
+
+.sizeXl {
+  height: var(--b-comp-height-xl);
+  line-height: var(--b-comp-line-height-xl);
+  --_pad-y: var(--b-comp-padding-y-xl);
+  --_pad-x: var(--b-comp-padding-x-xl);
+  font-size: var(--b-comp-font-size-xl);
+  --_border-radius: var(--b-radius-l1-xl);
+}
+
+/* Edge elements (prefix / suffix icons) hug the boundary, so the matching
+   side padding is reduced to half the normal horizontal padding. This keeps
+   the icon close to the edge instead of floating at the full text padding. */
+.hasPrefix {
+  padding-left: calc(var(--_pad-x) / 2);
+}
+
+.hasSuffix {
+  padding-right: calc(var(--_pad-x) / 2);
+}

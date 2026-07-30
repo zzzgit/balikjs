@@ -1,0 +1,17 @@
+.base {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 40px 16px;
+  gap: var(--b-spacing-md);
+}
+
+.title {
+  font-size: var(--b-text-title-size);
+  font-weight: var(--b-text-title-weight);
+  line-height: var(--b-text-title-line-height);
+  color: var(--b-fg);
+}

@@ -1,0 +1,63 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b-spacing-sm);
+  width: 100%;
+}
+
+.label {
+  font-size: var(--b-comp-font-size-sm);
+  font-weight: var(--b-font-weight-medium);
+  color: var(--b-fg);
+}
+
+.control {
+  height: var(--_sp-height);
+  border: 1px solid var(--color-neutral-7);
+  border-radius: var(--b-radius-l2-md);
+  background-color: var(--b-surface);
+  color: var(--b-fg);
+}
+
+.control :global([data-part='segment-path']) {
+  stroke: currentColor;
+  stroke-width: 2px;
+}
+
+.guide {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 16px;
+  border-top: 1px solid var(--color-neutral-6);
+  pointer-events: none;
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--b-comp-padding-y-sm) var(--b-comp-padding-x-md);
+  border: 1px solid var(--color-neutral-7);
+  border-radius: var(--b-radius-l1-md);
+  background-color: var(--b-surface);
+  color: var(--color-neutral-11);
+  font-size: var(--b-comp-font-size-sm);
+  font-weight: var(--b-font-weight-medium);
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--b-transition-fast),
+    border-color var(--b-transition-fast),
+    color var(--b-transition-fast);
+}
+
+.clear:active:not(:disabled) {
+  background-color: var(--b-color-pressed-accent);
+  border-color: var(--color-accent-8);
+}
+
+.clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

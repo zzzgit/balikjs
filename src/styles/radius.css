@@ -1,0 +1,42 @@
+/* ══════════════════════════════════════════════
+   Border Radius
+
+   All three levels scale with size, related by the
+   concentric formula R_outer = R_inner + P:
+
+     L1 = max(2px, (Height − 32px) × 0.5)  — atomic components
+     L2 = L1 + 4px                         — mid containers (4px nominal padding)
+     L3 = L2 + 8px                         — top surfaces   (8px nominal padding)
+
+   Size:   xs   sm   md   lg   xl   xxl
+   L1:      2    2    4    6    8    16
+   L2:      6    6    8   10   12    20
+   L3:     14   14   16   18   20    28
+   ══════════════════════════════════════════════ */
+:root {
+  --b-radius-round: 9999px;
+
+  --b-radius-l3-xs: 14px;
+  --b-radius-l2-xs: 6px;
+  --b-radius-l1-xs: 2px;
+
+  --b-radius-l3-sm: 14px;
+  --b-radius-l2-sm: 6px;
+  --b-radius-l1-sm: 2px;
+
+  --b-radius-l3-md: 16px;
+  --b-radius-l2-md: 8px;
+  --b-radius-l1-md: 4px;
+
+  --b-radius-l3-lg: 18px;
+  --b-radius-l2-lg: 10px;
+  --b-radius-l1-lg: 6px;
+
+  --b-radius-l3-xl: 20px;
+  --b-radius-l2-xl: 12px;
+  --b-radius-l1-xl: 8px;
+
+  --b-radius-l3-xxl: 28px;
+  --b-radius-l2-xxl: 20px;
+  --b-radius-l1-xxl: 16px;
+}

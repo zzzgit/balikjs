@@ -1,0 +1,206 @@
+import {
+  splitProps,
+  mergeProps,
+  createSignal,
+  createMemo,
+  createEffect,
+  onCleanup,
+} from 'solid-js'
+import { Calendar } from 'lucide-solid'
+import { BottomSheet } from '../BottomSheet/BottomSheet.jsx'
+import { PickerView } from '../PickerView/PickerView.jsx'
+import { bem } from '../utils/bem.js'
+import { cn } from '../utils/cn.js'
+import styles from './DatePicker.module.css'
+
+const MONTH_NAMES_SHORT = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+]
+
+function daysInMonth(year, month) {
+  return new Date(year, month + 1, 0).getDate()
+}
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v))
+}
+
+const DEFAULT_PROPS = {
+  title: 'Select Date',
+  placeholder: 'Select Date',
+  value: null,
+  disabled: false,
+}
+
+/**
+ * iOS-style date picker with three wheel columns and a built-in trigger button.
+ *
+ * The wheel UI is delegated to {@link PickerView}; the sheet chrome
+ * (backdrop, grabber, animation) to {@link BottomSheet}.
+ *
+ * @param {{
+ *   value?: Date | null
+ *   onValueChange?: (date: Date | null) => void
+ *   onConfirm?: (date: Date) => void
+ *   onCancel?: () => void
+ *   min?: Date
+ *   max?: Date
+ *   title?: string
+ *   placeholder?: string
+ *   disabled?: boolean
+ *   class?: string
+ * }} props
+ */
+export function DatePicker(props) {
+  const [local] = splitProps(
+    mergeProps(DEFAULT_PROPS, props),
+    [
+      'value', 'onValueChange', 'onConfirm', 'onCancel',
+      'min', 'max', 'title', 'placeholder', 'disabled', 'class',
+    ],
+  )
+
+  const now = new Date()
+  const minDate = local.min || new Date(now.getFullYear() - 100, 0, 1)
+  const maxDate = local.max || new Date(now.getFullYear() + 10, 11, 31)
+
+  const minYear = minDate.getFullYear()
+  const maxYear = maxDate.getFullYear()
+
+  const [open, setOpen] = createSignal(false)
+  const [selectedYear, setSelectedYear] = createSignal(now.getFullYear())
+  const [selectedMonth, setSelectedMonth] = createSignal(now.getMonth())
+  const [selectedDay, setSelectedDay] = createSignal(now.getDate())
+
+  const maxDay = createMemo(() => daysInMonth(selectedYear(), selectedMonth()))
+
+  // Keep the day in range when the month shrinks (e.g. Jan 31 → Feb).
+  createEffect(() => {
+    const m = maxDay()
+    if (selectedDay() > m) setSelectedDay(m)
+  })
+
+  createEffect(() => {
+    if (!open()) return
+    const onKey = (e) => { if (e.key === 'Escape') cancel() }
+    document.addEventListener('keydown', onKey)
+    onCleanup(() => document.removeEventListener('keydown', onKey))
+  })
+
+  const columns = createMemo(() => {
+    const y = selectedYear()
+    return [
+      {
+        flex: 1.1,
+        items: Array.from({ length: maxYear - minYear + 1 }, (_, i) => ({
+          label: String(minYear + i),
+          value: minYear + i,
+        })),
+      },
+      {
+        circular: true,
+        items: MONTH_NAMES_SHORT.map((label, m) => ({
+          label,
+          value: m,
+          disabled:
+            (y === minYear && m < minDate.getMonth()) ||
+            (y === maxYear && m > maxDate.getMonth()),
+        })),
+      },
+      {
+        flex: 0.9,
+        circular: true,
+        items: Array.from({ length: maxDay() }, (_, i) => ({
+          label: String(i + 1).padStart(2, '0'),
+          value: i + 1,
+        })),
+      },
+    ]
+  })
+
+  const pickerValue = () => [selectedYear(), selectedMonth(), selectedDay()]
+
+  const handlePickerChange = ([y, m, d]) => {
+    setSelectedYear(y)
+    setSelectedMonth(m)
+    setSelectedDay(clamp(d, 1, daysInMonth(y, m)))
+  }
+
+  const weekday = createMemo(() => {
+    const d = new Date(selectedYear(), selectedMonth(), selectedDay())
+    return d.toLocaleDateString('en-US', { weekday: 'long' })
+  })
+
+  const displayLabel = () => {
+    const v = local.value
+    if (!v) return local.placeholder
+    return `${MONTH_NAMES_SHORT[v.getMonth()]} ${v.getDate()}, ${v.getFullYear()}`
+  }
+
+  function openSheet() {
+    if (local.disabled) return
+    const d = local.value || now
+    setSelectedYear(d.getFullYear())
+    setSelectedMonth(d.getMonth())
+    setSelectedDay(Math.min(d.getDate(), daysInMonth(d.getFullYear(), d.getMonth())))
+    setOpen(true)
+  }
+
+  function confirm() {
+    const date = new Date(selectedYear(), selectedMonth(), selectedDay())
+    local.onValueChange?.(date)
+    local.onConfirm?.(date)
+    setOpen(false)
+  }
+
+  function cancel() {
+    local.onCancel?.()
+    setOpen(false)
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        class={cn(
+          bem('balik-date-picker-trigger'),
+          styles.trigger,
+          local.disabled && styles.triggerDisabled,
+          local.class,
+        )}
+        disabled={local.disabled}
+        onClick={openSheet}
+        data-part="trigger"
+      >
+        <span class={cn(styles.triggerText, !local.value && styles.triggerPlaceholder)}>
+          {displayLabel()}
+        </span>
+        <Calendar class={styles.triggerIcon} size={18} stroke-width={1.5} />
+      </button>
+
+      <BottomSheet
+        open={open()}
+        class={styles.sheet}
+        onOpenChange={(d) => { if (!d.open) cancel() }}
+      >
+        <div class={styles.header}>
+          <button type="button" class={styles.headerButton} onClick={cancel}>Cancel</button>
+          <span class={styles.headerTitle}>{local.title}</span>
+          <button type="button" class={styles.headerButton} onClick={confirm}>Confirm</button>
+        </div>
+        <div class={styles.pickerBody} data-part="picker-body">
+          <PickerView
+            class={styles.columns}
+            columns={columns()}
+            value={pickerValue()}
+            onValueChange={handlePickerChange}
+          />
+          <p class={styles.weekday} data-part="weekday">{weekday()}</p>
+        </div>
+      </BottomSheet>
+    </>
+  )
+}
+
+export default DatePicker

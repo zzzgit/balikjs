@@ -1,0 +1,101 @@
+.base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--b-radius-l1-md);
+  background: transparent;
+  color: var(--color-neutral-11);
+  cursor: pointer;
+  transition:
+    color var(--b-transition-fast),
+    background-color var(--b-transition-fast);
+}
+
+@media (hover: hover) {
+  .base:hover {
+    color: var(--b-fg);
+    background-color: var(--b-surface-raised-hover);
+  }
+}
+
+.base:active {
+  color: var(--b-fg);
+  background-color: var(--b-color-pressed);
+}
+
+.base:focus-visible {
+  outline: 2px solid var(--color-accent-8);
+  outline-offset: 2px;
+}
+
+.base svg {
+  display: block;
+  pointer-events: none;
+}
+
+.sizeXs {
+  width: var(--b-comp-height-xs);
+  height: var(--b-comp-height-xs);
+  border-radius: var(--b-radius-l1-xs);
+}
+
+.sizeXs svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sizeSm {
+  width: var(--b-comp-height-sm);
+  height: var(--b-comp-height-sm);
+}
+
+.sizeSm svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sizeMd {
+  width: var(--b-comp-height-md);
+  height: var(--b-comp-height-md);
+}
+
+.sizeMd svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sizeLg {
+  width: var(--b-comp-height-lg);
+  height: var(--b-comp-height-lg);
+}
+
+.sizeLg svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sizeXl {
+  width: var(--b-comp-height-xl);
+  height: var(--b-comp-height-xl);
+}
+
+.sizeXl svg {
+  width: 24px;
+  height: 24px;
+}
+
+.size2xl {
+  width: var(--b-comp-height-xxl);
+  height: var(--b-comp-height-xxl);
+}
+
+.size2xl svg {
+  width: 32px;
+  height: 32px;
+}
+
+.rounded {
+  border-radius: 50%;
+}

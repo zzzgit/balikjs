@@ -1,0 +1,44 @@
+/* ══════════════════════════════════════════════
+   Typography
+   ══════════════════════════════════════════════ */
+:root {
+  --b-font-size-xs: 10px;
+  --b-font-size-sm: 12px;
+  --b-font-size-md: 14px;
+  --b-font-size-lg: 16px;
+  --b-font-size-xl: 20px;
+  --b-font-size-xxl: 24px;
+
+  /* ── Font weights ──
+     The library uses exactly three weights. Components must reference
+     these tokens — never hardcode numeric weights. */
+  --b-font-weight-regular: 400;
+  --b-font-weight-medium: 500;   /* labels, tags, nav items, emphasis */
+  --b-font-weight-semibold: 600; /* titles, selected states, headings */
+
+  /* ── Type roles ──
+     Semantic size/weight/line-height triples. Every piece of text in a
+     component should map to one of these roles:
+
+     title    — surface headings: Dialog, BottomSheet, Drawer, Picker,
+                DatePicker headers, Empty state title
+     body     — default reading text, list items, input values
+     label    — interactive/form labels: Field label, buttons, nav items
+     caption  — secondary/supporting text: helper text, timestamps,
+                weekday hints, badge text */
+  --b-text-title-size: var(--b-font-size-lg);
+  --b-text-title-weight: var(--b-font-weight-semibold);
+  --b-text-title-line-height: 24px;
+
+  --b-text-body-size: var(--b-font-size-md);
+  --b-text-body-weight: var(--b-font-weight-regular);
+  --b-text-body-line-height: 20px;
+
+  --b-text-label-size: var(--b-font-size-md);
+  --b-text-label-weight: var(--b-font-weight-medium);
+  --b-text-label-line-height: 20px;
+
+  --b-text-caption-size: var(--b-font-size-sm);
+  --b-text-caption-weight: var(--b-font-weight-regular);
+  --b-text-caption-line-height: 16px;
+}

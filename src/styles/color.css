@@ -1,0 +1,115 @@
+@import './theme.css';
+@import '@radix-ui/colors/red.css';
+@import '@radix-ui/colors/red-alpha.css';
+@import '@radix-ui/colors/green.css';
+@import '@radix-ui/colors/green-alpha.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/amber-alpha.css';
+
+:root {
+  /* App background — Radix step 1 (the most recessive color in both modes;
+     the neutral scale flips automatically in dark mode via the dark imports). */
+  --b-bg: var(--color-neutral-1);
+  --b-fg: var(--color-neutral-12);
+
+  /* Surfaces (Radix semantic steps, consistent across light/dark):
+     step 2 = subtle surface (cards, sheets, panels, popovers)
+     step 3 = raised controls (solid inputs, toggles, chips)
+     step 4 = hover/focus of raised controls */
+  --b-surface: var(--color-neutral-2);
+  --b-surface-raised: var(--color-neutral-3);
+  --b-surface-raised-hover: var(--color-neutral-4);
+
+  /* Pressed-state feedback (touch): rows/items vs. controls */
+  --b-color-pressed: var(--b-surface-raised);        /* tappable rows, list items */
+  --b-color-pressed-accent: var(--color-accent-3);   /* buttons, controls */
+
+  /* Muted / quiet gray — loading, empty, and secondary surfaces */
+  --b-color-muted: var(--color-neutral-alpha-7);
+  --b-color-muted-subtle: var(--color-neutral-alpha-5);
+
+  /* Info (accent) */
+  --color-info-1: var(--color-accent-1);
+  --color-info-2: var(--color-accent-2);
+  --color-info-3: var(--color-accent-3);
+  --color-info-4: var(--color-accent-4);
+  --color-info-5: var(--color-accent-5);
+  --color-info-6: var(--color-accent-6);
+  --color-info-7: var(--color-accent-7);
+  --color-info-8: var(--color-accent-8);
+  --color-info-9: var(--color-accent-9);
+  --color-info-10: var(--color-accent-10);
+  --color-info-11: var(--color-accent-11);
+  --color-info-12: var(--color-accent-12);
+
+  /* Danger (red) */
+  --color-danger-1: var(--red-1);
+  --color-danger-2: var(--red-2);
+  --color-danger-3: var(--red-3);
+  --color-danger-4: var(--red-4);
+  --color-danger-5: var(--red-5);
+  --color-danger-6: var(--red-6);
+  --color-danger-7: var(--red-7);
+  --color-danger-8: var(--red-8);
+  --color-danger-9: var(--red-9);
+  --color-danger-10: var(--red-10);
+  --color-danger-11: var(--red-11);
+  --color-danger-12: var(--red-12);
+
+  /* Success (green) */
+  --color-success-1: var(--green-1);
+  --color-success-2: var(--green-2);
+  --color-success-3: var(--green-3);
+  --color-success-4: var(--green-4);
+  --color-success-5: var(--green-5);
+  --color-success-6: var(--green-6);
+  --color-success-7: var(--green-7);
+  --color-success-8: var(--green-8);
+  --color-success-9: var(--green-9);
+  --color-success-10: var(--green-10);
+  --color-success-11: var(--green-11);
+  --color-success-12: var(--green-12);
+
+  /* Warning (amber) */
+  --color-warning-1: var(--amber-1);
+  --color-warning-2: var(--amber-2);
+  --color-warning-3: var(--amber-3);
+  --color-warning-4: var(--amber-4);
+  --color-warning-5: var(--amber-5);
+  --color-warning-6: var(--amber-6);
+  --color-warning-7: var(--amber-7);
+  --color-warning-8: var(--amber-8);
+  --color-warning-9: var(--amber-9);
+  --color-warning-10: var(--amber-10);
+  --color-warning-11: var(--amber-11);
+  --color-warning-12: var(--amber-12);
+
+  /* Neutral Alpha Overlay (used for shadows/elevation) */
+  --color-neutral-alpha-1: var(--mauve-a1);
+  --color-neutral-alpha-2: var(--mauve-a2);
+  --color-neutral-alpha-3: var(--mauve-a3);
+  --color-neutral-alpha-4: var(--mauve-a4);
+  --color-neutral-alpha-5: var(--mauve-a5);
+  --color-neutral-alpha-6: var(--mauve-a6);
+  --color-neutral-alpha-7: var(--mauve-a7);
+  --color-neutral-alpha-8: var(--mauve-a8);
+  --color-neutral-alpha-9: var(--mauve-a9);
+  --color-neutral-alpha-10: var(--mauve-a10);
+  --color-neutral-alpha-11: var(--mauve-a11);
+  --color-neutral-alpha-12: var(--mauve-a12);
+
+  /* Disabled State */
+  --color-disabled-bg: var(--b-surface-raised);
+  --color-disabled-fg: var(--color-neutral-9);
+  --color-disabled-border: var(--color-neutral-7);
+
+  /* Focus State */
+  --color-focus-bg: var(--b-surface-raised-hover);
+  --color-focus-border: var(--color-accent-8);
+}
+
+/* Dark mode: the neutral scale flips automatically via the Radix dark import.
+   Keep the page at step 1 (like light mode); only force pure-white text. */
+:root.dark {
+  --b-fg: #ffffff;
+}

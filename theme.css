@@ -1,0 +1,38 @@
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/amber-alpha.css';
+@import '@radix-ui/colors/mauve.css';
+@import '@radix-ui/colors/mauve-alpha.css';
+@import '@radix-ui/colors/amber-dark.css';
+@import '@radix-ui/colors/amber-alpha-dark.css';
+@import '@radix-ui/colors/mauve-dark.css';
+@import '@radix-ui/colors/mauve-alpha-dark.css';
+
+:root {
+  /* Accent (amber) */
+  --color-accent-1: var(--amber-1);
+  --color-accent-2: var(--amber-2);
+  --color-accent-3: var(--amber-3);
+  --color-accent-4: var(--amber-4);
+  --color-accent-5: var(--amber-5);
+  --color-accent-6: var(--amber-6);
+  --color-accent-7: var(--amber-7);
+  --color-accent-8: var(--amber-8);
+  --color-accent-9: var(--amber-9);
+  --color-accent-10: var(--amber-10);
+  --color-accent-11: var(--amber-11);
+  --color-accent-12: var(--amber-12);
+
+  /* Neutral (mauve) */
+  --color-neutral-1: var(--mauve-1);
+  --color-neutral-2: var(--mauve-2);
+  --color-neutral-3: var(--mauve-3);
+  --color-neutral-4: var(--mauve-4);
+  --color-neutral-5: var(--mauve-5);
+  --color-neutral-6: var(--mauve-6);
+  --color-neutral-7: var(--mauve-7);
+  --color-neutral-8: var(--mauve-8);
+  --color-neutral-9: var(--mauve-9);
+  --color-neutral-10: var(--mauve-10);
+  --color-neutral-11: var(--mauve-11);
+  --color-neutral-12: var(--mauve-12);
+}

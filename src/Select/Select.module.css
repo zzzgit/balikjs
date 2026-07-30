@@ -1,0 +1,170 @@
+.root {
+  width: 100%;
+}
+
+.triggerBase {
+  display: flex;
+  align-items: center;
+  gap: var(--b-spacing-sm);
+  width: 100%;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--_trigger-border-color);
+  border-radius: var(--_border-radius);
+  font-family: inherit;
+  outline: none;
+  box-shadow: none;
+  appearance: none;
+  touch-action: manipulation;
+  transition: background-color var(--b-transition-fast),
+    border-color var(--b-transition-fast),
+    color var(--b-transition-fast);
+  cursor: pointer;
+  text-align: start;
+  color: var(--b-fg);
+  background-color: var(--b-surface);
+
+  --_color-border: var(--color-neutral-7);
+  --_trigger-border-color: var(--_color-border);
+}
+
+.triggerBase:active:not(:disabled) {
+  background-color: var(--color-accent-3);
+  border-color: var(--color-accent-9);
+}
+
+.triggerBase[data-placeholder-shown] {
+  color: var(--color-neutral-11);
+}
+
+.triggerBase:disabled {
+  background-color: var(--color-disabled-bg);
+  border-color: var(--color-disabled-border);
+  color: var(--color-disabled-fg);
+}
+
+.triggerBase:disabled .indicator {
+  color: var(--color-disabled-fg);
+}
+
+.triggerSizeXs {
+  height: var(--b-comp-height-xs);
+  line-height: var(--b-comp-line-height-xs);
+  padding: var(--b-comp-padding-y-xs) var(--b-comp-padding-x-xs);
+  font-size: var(--b-comp-font-size-xs);
+  --_border-radius: var(--b-radius-l1-xs);
+}
+
+.triggerSizeSm {
+  height: var(--b-comp-height-sm);
+  line-height: var(--b-comp-line-height-sm);
+  padding: var(--b-comp-padding-y-sm) var(--b-comp-padding-x-sm);
+  font-size: var(--b-comp-font-size-sm);
+  --_border-radius: var(--b-radius-l1-sm);
+}
+
+.triggerSizeMd {
+  height: var(--b-comp-height-md);
+  line-height: var(--b-comp-line-height-md);
+  padding: var(--b-comp-padding-y-md) var(--b-comp-padding-x-md);
+  font-size: var(--b-comp-font-size-md);
+  --_border-radius: var(--b-radius-l1-md);
+}
+
+.triggerSizeLg {
+  height: var(--b-comp-height-lg);
+  line-height: var(--b-comp-line-height-lg);
+  padding: var(--b-comp-padding-y-lg) var(--b-comp-padding-x-lg);
+  font-size: var(--b-comp-font-size-lg);
+  --_border-radius: var(--b-radius-l1-lg);
+}
+
+.triggerSizeXl {
+  height: var(--b-comp-height-xl);
+  line-height: var(--b-comp-line-height-xl);
+  padding: var(--b-comp-padding-y-xl) var(--b-comp-padding-x-xl);
+  font-size: var(--b-comp-font-size-xl);
+  --_border-radius: var(--b-radius-l1-xl);
+}
+
+.indicator {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  transition: transform var(--b-transition-fast);
+  color: var(--b-fg);
+}
+
+.filterWrapper {
+  padding: 8px 16px;
+  flex-shrink: 0;
+}
+
+.filterInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--color-neutral-6);
+  border-radius: var(--b-radius-l1-md);
+  font-size: var(--b-comp-font-size-md);
+  font-family: inherit;
+  outline: none;
+  background-color: var(--b-surface);
+  color: var(--b-fg);
+  transition: border-color var(--b-transition-fast);
+}
+
+.filterInput:focus {
+  border-color: var(--color-accent-8);
+}
+
+.filterInput::placeholder {
+  color: var(--color-neutral-11);
+}
+
+.list {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.sheet :global([data-part="content"]) {
+  padding: 0;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.list :global([data-part="item"]) {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  font-size: var(--b-comp-font-size-lg);
+  cursor: pointer;
+  color: var(--b-fg);
+  transition: background-color var(--b-transition-fast);
+}
+
+.list :global([data-part="item"]:active) {
+  background-color: var(--b-color-pressed);
+}
+
+.list :global([data-part="item"][data-state="checked"]) {
+  color: var(--color-accent-11);
+  font-weight: var(--b-font-weight-semibold);
+  background-color: var(--color-accent-3);
+}
+
+.list :global([data-part="item"][data-state="checked"]::after) {
+  content: '✓';
+  margin-left: auto;
+  font-size: 0.85em;
+}
+
+.list :global([data-part="item"][data-disabled]) {
+  color: var(--color-disabled-fg);
+  pointer-events: none;
+}

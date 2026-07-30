@@ -1,0 +1,54 @@
+{
+  "name": "@balikjs/mobile",
+  "version": "0.1.11",
+  "description": "A mobile-first UI component library built on top of Ark UI for Solid.js",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "balik": "./bin/balik.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "exports": {
+    ".": {
+      "solid": "./dist/index.js",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.config.showcase.js",
+    "build": "vite build",
+    "prepublishOnly": "npm run build",
+    "build:watch": "vite build --watch",
+    "theme": "node scripts/theme.js",
+    "test": "BALIK_BEM=true vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "@ark-ui/solid": "^5.37.1",
+    "lucide-solid": "^1.27.0",
+    "solid-js": "^1.9.0"
+  },
+  "devDependencies": {
+    "@ark-ui/solid": "^5.37.1",
+    "@radix-ui/colors": "^3.0.0",
+    "@solidjs/router": "^1.0.0",
+    "@solidjs/testing-library": "^0.8.0",
+    "jsdom": "^25.0.0",
+    "lucide-solid": "^1.27.0",
+    "solid-js": "^1.9.0",
+    "vite": "^6.0.0",
+    "vite-plugin-solid": "^2.11.0",
+    "vitest": "^3.0.0"
+  }
+}

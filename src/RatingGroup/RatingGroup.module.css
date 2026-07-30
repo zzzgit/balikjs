@@ -1,0 +1,48 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b-spacing-xs);
+}
+
+.label {
+  font-size: var(--b-comp-font-size-sm);
+  font-weight: var(--b-font-weight-medium);
+  color: var(--color-neutral-11);
+}
+
+.control {
+  display: inline-flex;
+  gap: var(--b-spacing-xxs);
+}
+
+.item {
+  color: var(--color-neutral-6);
+  cursor: pointer;
+  line-height: 0;
+  transition: color var(--b-transition-fast);
+  touch-action: manipulation;
+}
+
+@media (hover: hover) {
+  .item:hover {
+    color: var(--color-warning-9);
+  }
+}
+
+.item:active:not([data-disabled]) {
+  color: var(--color-warning-9);
+}
+
+.item[data-highlighted] {
+  color: var(--color-warning-9);
+}
+
+.item[data-checked] {
+  color: var(--color-warning-9);
+}
+
+.item[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}

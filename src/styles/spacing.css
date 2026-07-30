@@ -1,0 +1,12 @@
+/* ══════════════════════════════════════════════
+   Spacing
+   ══════════════════════════════════════════════ */
+:root {
+  --b-spacing-xxs: 2px;
+  --b-spacing-xs: 4px;
+  --b-spacing-sm: 8px;
+  --b-spacing-md: 12px;
+  --b-spacing-lg: 16px;
+  --b-spacing-xl: 24px;
+  --b-spacing-xxl: 32px;
+}

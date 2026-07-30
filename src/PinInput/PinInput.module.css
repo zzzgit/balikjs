@@ -1,0 +1,85 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b-spacing-sm);
+}
+
+.label {
+  font-size: var(--b-comp-font-size-sm);
+  font-weight: var(--b-font-weight-medium);
+  color: var(--color-neutral-11);
+}
+
+.control {
+  display: flex;
+  gap: var(--b-spacing-sm);
+}
+
+.input {
+  width: var(--b-comp-height-md);
+  text-align: center;
+  font-family: inherit;
+  font-weight: var(--b-font-weight-semibold);
+  border: 1px solid var(--color-neutral-7);
+  border-radius: var(--b-radius-l1-md);
+  background-color: var(--b-surface);
+  color: var(--b-fg);
+  outline: none;
+  padding: 0;
+  appearance: none;
+  touch-action: manipulation;
+  transition: border-color var(--b-transition-fast),
+    background-color var(--b-transition-fast),
+    box-shadow var(--b-transition-fast);
+}
+
+.input:focus {
+  border-color: var(--color-accent-8);
+  background-color: var(--color-accent-3);
+  box-shadow: 0 0 0 2px var(--color-accent-4);
+}
+
+.input:disabled {
+  background-color: var(--color-disabled-bg);
+  border-color: var(--color-neutral-7);
+  color: var(--color-neutral-9);
+  cursor: not-allowed;
+}
+
+.input[data-invalid] {
+  border-color: var(--color-danger-9);
+}
+
+.input[data-invalid]:focus {
+  box-shadow: 0 0 0 2px var(--color-danger-4);
+}
+
+.sizeXs {
+  composes: b-sz-primary-xs from '../styles/sizing.module.css';
+  width: var(--b-comp-height-xs);
+  border-radius: var(--b-radius-l1-xs);
+}
+
+.sizeSm {
+  composes: b-sz-primary-sm from '../styles/sizing.module.css';
+  width: var(--b-comp-height-sm);
+  border-radius: var(--b-radius-l1-sm);
+}
+
+.sizeMd {
+  composes: b-sz-primary-md from '../styles/sizing.module.css';
+  width: var(--b-comp-height-md);
+  border-radius: var(--b-radius-l1-md);
+}
+
+.sizeLg {
+  composes: b-sz-primary-lg from '../styles/sizing.module.css';
+  width: var(--b-comp-height-lg);
+  border-radius: var(--b-radius-l1-lg);
+}
+
+.sizeXl {
+  composes: b-sz-primary-xl from '../styles/sizing.module.css';
+  width: var(--b-comp-height-xl);
+  border-radius: var(--b-radius-l1-xl);
+}

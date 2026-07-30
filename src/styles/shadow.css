@@ -1,0 +1,10 @@
+:root {
+  /* Two-layer shadows: a tight ambient layer (small blur, low alpha) plus a
+     soft key layer (large blur, higher alpha) for natural depth. */
+  --b-shadow-sm: 0 1px 2px var(--color-neutral-alpha-6),
+    0 2px 4px var(--color-neutral-alpha-7);
+  --b-shadow-md: 0 1px 3px var(--color-neutral-alpha-6),
+    0 4px 16px var(--color-neutral-alpha-8);
+  --b-shadow-lg: 0 2px 6px var(--color-neutral-alpha-6),
+    0 12px 32px var(--color-neutral-alpha-10);
+}

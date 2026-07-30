@@ -1,0 +1,60 @@
+.list {
+  position: relative;
+  display: flex;
+  border-bottom: 1px solid var(--color-neutral-7);
+}
+
+.trigger {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 var(--b-container-padding-md);
+  border: none;
+  background: transparent;
+  color: var(--color-neutral-11);
+  font-size: var(--b-comp-font-size-md);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: none;
+}
+
+.trigger[data-selected] {
+  color: var(--color-accent-11);
+}
+
+.trigger:active:not([data-disabled]) {
+  color: var(--color-accent-11);
+}
+
+.trigger[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.indicator {
+  position: absolute;
+  bottom: -1px;
+  width: var(--width);
+  height: var(--height);
+  background-color: var(--b-surface);
+  border: 1px solid var(--color-neutral-7);
+  border-bottom-color: var(--b-surface);
+  border-radius: var(--b-radius-l1-md) var(--b-radius-l1-md) 0 0;
+}
+
+/* Underline mode: thin accent bar at bottom */
+[data-tabs-variant="underline"] .indicator {
+  height: 1px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-accent-9);
+  border-radius: 0;
+}
+
+.content {
+  padding-top: var(--b-container-padding-sm);
+}

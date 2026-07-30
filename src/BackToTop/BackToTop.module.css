@@ -1,0 +1,44 @@
+.base {
+  position: fixed;
+  right: var(--b-spacing-lg);
+  bottom: var(--b-spacing-xl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-accent-9);
+  color: var(--b-bg);
+  box-shadow: var(--b-shadow-md);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  z-index: 90;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  transition: opacity var(--b-transition-normal), transform var(--b-transition-normal);
+}
+
+.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.base:active {
+  background-color: var(--color-accent-8);
+}
+
+.base:focus-visible {
+  outline: 2px solid var(--color-accent-8);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+}

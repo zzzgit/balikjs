@@ -1,0 +1,33 @@
+.icon {
+  color: var(--color-disabled-fg);
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--color-disabled-fg);
+}
+
+@media (hover: hover) {
+  .clear:hover {
+    color: var(--color-fg);
+  }
+}
+
+.clear svg {
+  width: 1.3em;
+  height: 1.3em;
+  display: block;
+}
+
+.input::-webkit-search-decoration,
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-results-button,
+.input::-webkit-search-results-decoration {
+  display: none;
+}

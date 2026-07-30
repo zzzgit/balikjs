@@ -1,0 +1,51 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b-spacing-xs);
+}
+
+.compact {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--b-spacing-xs);
+}
+
+.label {
+  font-size: var(--b-font-size-sm);
+  font-weight: var(--b-font-weight-medium);
+  color: var(--color-neutral-11);
+}
+
+.compactLabel {
+  flex-shrink: 0;
+  margin-right: var(--b-spacing-sm);
+}
+
+.inputWrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: var(--b-spacing-xs);
+}
+
+.required {
+  color: var(--color-danger-9);
+  margin-left: var(--b-spacing-xxs);
+}
+
+.errorText {
+  font-size: var(--b-font-size-xs);
+  color: var(--color-danger-9);
+  margin: 0;
+  flex-basis: 100%;
+}
+
+.helperText {
+  font-size: var(--b-font-size-xs);
+  color: var(--color-neutral-9);
+  margin: 0;
+  flex-basis: 100%;
+}

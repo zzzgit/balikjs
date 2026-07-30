@@ -1,0 +1,9 @@
+.currency {
+  font-weight: var(--b-font-weight-medium);
+  color: var(--color-fg);
+}
+
+.suffix {
+  font-weight: var(--b-font-weight-medium);
+  color: var(--color-fg);
+}

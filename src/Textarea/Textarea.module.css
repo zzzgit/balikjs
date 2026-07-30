@@ -1,0 +1,89 @@
+.base {
+  display: block;
+  width: 100%;
+  min-height: var(--_min-height);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--_border-color, transparent);
+  border-radius: var(--_border-radius);
+  font-family: inherit;
+  outline: none;
+  box-shadow: none;
+  appearance: none;
+  touch-action: manipulation;
+  transition: background-color var(--b-transition-fast),
+    border-color var(--b-transition-fast),
+    color var(--b-transition-fast);
+  resize: vertical;
+
+  --_color-border: var(--color-neutral-7);
+}
+
+.base::placeholder {
+  color: var(--color-disabled-fg);
+}
+
+.base:disabled {
+  background-color: var(--color-disabled-bg);
+  border-color: var(--color-disabled-border);
+  color: var(--color-disabled-fg);
+}
+
+.solid {
+  --_border-color: transparent;
+  background-color: var(--b-surface-raised);
+}
+
+.solid:focus {
+  background-color: var(--color-focus-bg);
+}
+
+.outline {
+  --_border-color: var(--_color-border);
+  background-color: var(--b-surface);
+}
+
+.outline:focus {
+  background-color: var(--color-focus-bg);
+  border-color: var(--color-focus-border);
+}
+
+.sizeXs {
+  --_min-height: 72px;
+  padding: var(--b-comp-padding-y-xs) var(--b-comp-padding-x-xs);
+  font-size: var(--b-comp-font-size-xs);
+  line-height: var(--b-comp-line-height-xs);
+  --_border-radius: var(--b-radius-l1-xs);
+}
+
+.sizeSm {
+  --_min-height: 80px;
+  padding: var(--b-comp-padding-y-sm) var(--b-comp-padding-x-sm);
+  font-size: var(--b-comp-font-size-sm);
+  line-height: var(--b-comp-line-height-sm);
+  --_border-radius: var(--b-radius-l1-sm);
+}
+
+.sizeMd {
+  --_min-height: 88px;
+  padding: var(--b-comp-padding-y-md) var(--b-comp-padding-x-md);
+  font-size: var(--b-comp-font-size-md);
+  line-height: var(--b-comp-line-height-md);
+  --_border-radius: var(--b-radius-l1-md);
+}
+
+.sizeLg {
+  --_min-height: 96px;
+  padding: var(--b-comp-padding-y-lg) var(--b-comp-padding-x-lg);
+  font-size: var(--b-comp-font-size-lg);
+  line-height: var(--b-comp-line-height-lg);
+  --_border-radius: var(--b-radius-l1-lg);
+}
+
+.sizeXl {
+  --_min-height: 112px;
+  padding: var(--b-comp-padding-y-xl) var(--b-comp-padding-x-xl);
+  font-size: var(--b-comp-font-size-xl);
+  line-height: var(--b-comp-line-height-xl);
+  --_border-radius: var(--b-radius-l1-xl);
+}

@@ -1,0 +1,119 @@
+import { splitProps, mergeProps, createSignal } from 'solid-js'
+import { ark } from '@ark-ui/solid/factory'
+import { bem } from '../utils/bem.js'
+import { cn } from '../utils/cn.js'
+import styles from './Input.module.css'
+
+const variants = {
+  solid: styles.solid,
+  outline: styles.outline,
+  singleline: styles.singleline,
+}
+
+const sizes = {
+  xs: styles.sizeXs,
+  sm: styles.sizeSm,
+  md: styles.sizeMd,
+  lg: styles.sizeLg,
+  xl: styles.sizeXl,
+}
+
+const DEFAULT_PROPS = {
+  variant: 'outline',
+  size: 'md',
+  disabled: false,
+}
+
+/**
+ * @param {import('solid-js').JSX.InputHTMLAttributes<HTMLInputElement> & {
+ *   variant?: 'solid' | 'outline' | 'singleline'
+ *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+ *   prefix?: import('solid-js').JSX.Element
+ *   suffix?: import('solid-js').JSX.Element
+ *   class?: string
+ *   inputClassName?: string
+ * }} props
+ */
+export function Input(props) {
+  const [local, rest] = splitProps(
+    mergeProps(DEFAULT_PROPS, props),
+    ['variant', 'size', 'class', 'inputClassName', 'type', 'prefix', 'suffix', 'disabled'],
+  )
+
+  const [showPassword, setShowPassword] = createSignal(false)
+  const isPassword = local.type === 'password'
+
+  // Edge elements (prefix / suffix / password toggle) sit at the boundary,
+  // so the matching side padding is reduced via the hasPrefix / hasSuffix
+  // modifier classes (see Input.module.css).
+  const hasPrefix = local.prefix != null
+  const hasSuffix = local.suffix != null || isPassword
+
+  const wrapperClass = cn(
+    bem('balik-input', local.variant, local.size),
+    styles.base,
+    variants[local.variant],
+    sizes[local.size],
+    local.disabled && styles.disabled,
+    hasPrefix && styles.hasPrefix,
+    hasSuffix && styles.hasSuffix,
+    local.class,
+  )
+
+  return (
+    <div class={wrapperClass} data-part="root">
+      {local.prefix != null && (
+        <span
+          class={cn(bem('balik-input__affix'), styles.affix)}
+          data-part="affix"
+        >
+          {local.prefix}
+        </span>
+      )}
+      <ark.input
+        {...rest}
+        disabled={local.disabled}
+        type={isPassword ? (showPassword() ? 'text' : 'password') : local.type}
+        class={cn(
+          bem('balik-input__input'),
+          styles.input,
+          local.inputClassName,
+        )}
+      />
+      {isPassword && local.suffix == null ? (
+        <button
+          type="button"
+          data-part="password-toggle"
+          class={cn(bem('balik-input__password-toggle'), styles.passwordToggle)}
+          onClick={() => setShowPassword((v) => !v)}
+          tabIndex={-1}
+          aria-label={showPassword() ? 'Hide password' : 'Show password'}
+        >
+          {showPassword() ? (
+            <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
+          ) : (
+            <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          )}
+        </button>
+      ) : local.suffix != null ? (
+        <span
+          class={cn(bem('balik-input__affix'), styles.affix)}
+          data-part="affix"
+        >
+          {local.suffix}
+        </span>
+      ) : null}
+    </div>
+  )
+}
+
+Input.Original = ark
+
+export default Input

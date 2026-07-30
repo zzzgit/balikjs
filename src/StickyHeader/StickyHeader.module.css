@@ -1,0 +1,9 @@
+.base {
+  position: sticky;
+  z-index: var(--b-z-index-dropdown);
+  background-color: var(--b-surface);
+}
+
+.shadow {
+  box-shadow: var(--b-shadow-sm);
+}

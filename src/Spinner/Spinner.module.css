@@ -1,0 +1,35 @@
+.base {
+  color: var(--color-accent-9);
+  animation: spinner-spin 0.6s linear infinite;
+}
+
+.sizeXs {
+  width: 14px;
+  height: 14px;
+}
+
+.sizeSm {
+  width: 18px;
+  height: 18px;
+}
+
+.sizeMd {
+  width: 24px;
+  height: 24px;
+}
+
+.sizeLg {
+  width: 32px;
+  height: 32px;
+}
+
+.sizeXl {
+  width: 40px;
+  height: 40px;
+}
+
+@keyframes spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

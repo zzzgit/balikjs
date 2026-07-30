@@ -1,0 +1,23 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.root[data-orientation="horizontal"] {
+  flex-direction: row;
+  gap: 20px;
+}
+
+.label {
+  font-size: var(--b-comp-font-size-sm);
+  font-weight: var(--b-font-weight-semibold);
+  color: var(--b-fg);
+  margin-bottom: var(--b-spacing-sm);
+}
+
+.root[data-orientation="horizontal"] .label {
+  margin-bottom: 0;
+  align-self: center;
+  margin-inline-end: var(--b-spacing-xs);
+}

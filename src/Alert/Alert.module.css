@@ -1,0 +1,101 @@
+.base {
+  --_alert-tint: transparent;
+  --_alert-accent: transparent;
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--b-spacing-sm);
+  padding: var(--b-container-padding-sm) var(--b-container-padding-sm);
+  border-radius: var(--b-radius-l2-sm);
+  background-color: var(--_alert-tint);
+  border-left: 3px solid var(--_alert-accent);
+  animation: alertIn var(--b-transition-normal);
+}
+
+@keyframes alertIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--_alert-accent);
+}
+
+.icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--b-text-label-size);
+  font-weight: var(--b-text-label-weight);
+  line-height: var(--b-text-label-line-height);
+  color: var(--b-fg);
+}
+
+.description {
+  margin: var(--b-spacing-xxs) 0 0;
+  font-size: var(--b-text-caption-size);
+  font-weight: var(--b-text-caption-weight);
+  line-height: var(--b-text-caption-line-height);
+  color: var(--color-neutral-11);
+}
+
+.close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -1px -4px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--b-radius-l1-sm);
+  background: transparent;
+  color: var(--color-neutral-10);
+  cursor: pointer;
+}
+
+.close svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.intentInfo {
+  --_alert-tint: var(--color-info-3);
+  --_alert-accent: var(--color-info-9);
+}
+
+.intentSuccess {
+  --_alert-tint: var(--color-success-3);
+  --_alert-accent: var(--color-success-9);
+}
+
+.intentWarning {
+  --_alert-tint: var(--color-warning-3);
+  --_alert-accent: var(--color-warning-9);
+}
+
+.intentDanger {
+  --_alert-tint: var(--color-danger-3);
+  --_alert-accent: var(--color-danger-9);
+}

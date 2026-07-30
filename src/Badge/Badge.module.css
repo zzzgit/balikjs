@@ -1,0 +1,141 @@
+.base {
+  --_badge-bg: transparent;
+  --_badge-fg: transparent;
+  --_badge-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--b-spacing-xs);
+  border: 1px solid var(--_badge-border);
+  border-radius: var(--b-radius-round);
+  background-color: var(--_badge-bg);
+  color: var(--_badge-fg);
+  font-family: inherit;
+  font-weight: var(--b-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ── Size ── */
+
+.sizeXs {
+  height: var(--b-comp-secondary-height-xs);
+  min-width: calc(2 * var(--b-comp-secondary-height-xs));
+  padding: 0 6px;
+  font-size: var(--b-font-size-xs);
+}
+
+.sizeSm {
+  height: var(--b-comp-secondary-height-sm);
+  min-width: calc(2 * var(--b-comp-secondary-height-sm));
+  padding: 0 7px;
+  font-size: var(--b-font-size-xs);
+}
+
+.sizeMd {
+  height: var(--b-comp-secondary-height-md);
+  min-width: calc(2 * var(--b-comp-secondary-height-md));
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.sizeLg {
+  height: var(--b-comp-secondary-height-lg);
+  min-width: calc(2 * var(--b-comp-secondary-height-lg));
+  padding: 0 9px;
+  font-size: var(--b-font-size-sm);
+}
+
+.sizeXl {
+  height: var(--b-comp-secondary-height-xl);
+  min-width: calc(2 * var(--b-comp-secondary-height-xl));
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.size2xl {
+  height: var(--b-comp-secondary-height-xxl);
+  min-width: calc(2 * var(--b-comp-secondary-height-xxl));
+  padding: 0 14px;
+  font-size: var(--b-font-size-lg);
+}
+
+/* ── Intent: solid ── */
+
+.solidDefault {
+  --_badge-bg: var(--color-neutral-7);
+  --_badge-fg: var(--b-fg);
+  --_badge-border: var(--color-neutral-7);
+}
+
+.solidDanger {
+  --_badge-bg: var(--color-danger-3);
+  --_badge-fg: var(--color-danger-11);
+  --_badge-border: var(--color-danger-3);
+}
+
+.solidSuccess {
+  --_badge-bg: var(--color-success-3);
+  --_badge-fg: var(--color-success-11);
+  --_badge-border: var(--color-success-3);
+}
+
+.solidWarning {
+  --_badge-bg: var(--color-warning-3);
+  --_badge-fg: var(--color-warning-11);
+  --_badge-border: var(--color-warning-3);
+}
+
+.solidInfo {
+  --_badge-bg: var(--color-info-3);
+  --_badge-fg: var(--color-info-11);
+  --_badge-border: var(--color-info-3);
+}
+
+.solidIntent {
+  --_badge-bg: var(--color-accent-3);
+  --_badge-fg: var(--color-accent-11);
+  --_badge-border: var(--color-accent-3);
+}
+
+/* ── Intent: outline ── */
+
+.outlineDefault {
+  --_badge-fg: var(--color-neutral-11);
+  --_badge-border: var(--color-neutral-7);
+}
+
+.outlineDanger {
+  --_badge-fg: var(--color-danger-11);
+  --_badge-border: var(--color-danger-7);
+}
+
+.outlineSuccess {
+  --_badge-fg: var(--color-success-11);
+  --_badge-border: var(--color-success-7);
+}
+
+.outlineWarning {
+  --_badge-fg: var(--color-warning-11);
+  --_badge-border: var(--color-warning-7);
+}
+
+.outlineInfo {
+  --_badge-fg: var(--color-info-11);
+  --_badge-border: var(--color-info-7);
+}
+
+.outlineIntent {
+  --_badge-fg: var(--color-accent-11);
+  --_badge-border: var(--color-accent-7);
+}
+
+/* ── Dot ── */
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}

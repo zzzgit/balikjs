@@ -1,0 +1,63 @@
+.positioner {
+  z-index: var(--b-z-index-dropdown);
+}
+
+.content {
+  padding: var(--b-container-padding-sm);
+  background-color: var(--b-surface);
+  border-radius: var(--b-radius-l2-md);
+  box-shadow: var(--b-shadow-lg);
+  border: 1px solid var(--color-neutral-6);
+  outline: none;
+  animation: popoverIn var(--b-transition-fast);
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.arrowTip {
+  --arrow-size: 8px;
+  --arrow-background: var(--b-surface);
+}
+
+.closeTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--b-radius-l1-md);
+  background: transparent;
+  color: var(--color-neutral-11);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.title {
+  margin: 0;
+  padding-right: 24px;
+  font-size: var(--b-comp-font-size-md);
+  font-weight: var(--b-font-weight-semibold);
+  color: var(--b-fg);
+}
+
+.description {
+  margin: 0;
+  margin-top: 4px;
+  font-size: var(--b-comp-font-size-sm);
+  color: var(--color-neutral-11);
+  line-height: 1.5;
+}

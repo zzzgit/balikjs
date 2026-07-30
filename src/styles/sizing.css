@@ -1,0 +1,67 @@
+/* ══════════════════════════════════════════════
+   Abstract Size Level Sequences
+   ══════════════════════════════════════════════ */
+:root {
+  --b-level-primary-xs:   32px;
+  --b-level-primary-sm:   36px;
+  --b-level-primary-md:   40px;
+  --b-level-primary-lg:   44px;
+  --b-level-primary-xl:   48px;
+  --b-level-primary-xxl:  64px;
+
+  --b-level-secondary-xs:   16px;
+  --b-level-secondary-sm:   18px;
+  --b-level-secondary-md:   20px;
+  --b-level-secondary-lg:   22px;
+  --b-level-secondary-xl:   24px;
+  --b-level-secondary-xxl:  32px;
+}
+
+/* ══════════════════════════════════════════════
+   Primary Component Sizing
+   ══════════════════════════════════════════════ */
+:root {
+  --b-comp-height-xs:  var(--b-level-primary-xs);
+  --b-comp-height-sm:  var(--b-level-primary-sm);
+  --b-comp-height-md:  var(--b-level-primary-md);
+  --b-comp-height-lg:  var(--b-level-primary-lg);
+  --b-comp-height-xl:  var(--b-level-primary-xl);
+  --b-comp-height-xxl: var(--b-level-primary-xxl);
+
+  --b-comp-font-size-xs: 12px;
+  --b-comp-font-size-sm: 14px;
+  --b-comp-font-size-md: 14px;
+  --b-comp-font-size-lg: 16px;
+  --b-comp-font-size-xl: 18px;
+  --b-comp-font-size-xxl: 20px;
+
+  --b-comp-line-height-xs: 16px;
+  --b-comp-line-height-sm: 20px;
+  --b-comp-line-height-md: 20px;
+  --b-comp-line-height-lg: 24px;
+  --b-comp-line-height-xl: 28px;
+  --b-comp-line-height-xxl: 30px;
+
+  --b-comp-padding-y-xs: 7px;
+  --b-comp-padding-y-sm: 7px;
+  --b-comp-padding-y-md: 9px;
+  --b-comp-padding-y-lg: 9px;
+  --b-comp-padding-y-xl: 9px;
+  --b-comp-padding-y-xxl: 16px;
+
+  --b-comp-padding-x-xs: 8px;
+  --b-comp-padding-x-sm: 12px;
+  --b-comp-padding-x-md: 16px;
+  --b-comp-padding-x-lg: 20px;
+  --b-comp-padding-x-xl: 24px;
+  --b-comp-padding-x-xxl: 32px;
+
+  /* Secondary Component Height Tokens */
+  --b-comp-secondary-height-xs:  var(--b-level-secondary-xs);
+  --b-comp-secondary-height-sm:  var(--b-level-secondary-sm);
+  --b-comp-secondary-height-md:  var(--b-level-secondary-md);
+  --b-comp-secondary-height-lg:  var(--b-level-secondary-lg);
+  --b-comp-secondary-height-xl:  var(--b-level-secondary-xl);
+  --b-comp-secondary-height-xxl: var(--b-level-secondary-xxl);
+}
+

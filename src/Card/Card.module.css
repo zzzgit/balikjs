@@ -1,0 +1,4 @@
+.base {
+  background-color: var(--b-surface);
+  border-radius: var(--b-radius-l2-md);
+}

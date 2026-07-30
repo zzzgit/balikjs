@@ -1,0 +1,46 @@
+/* ─────────────────────────────────────────────────
+   Radius Theme Presets
+   ─────────────────────────────────────────────────
+   
+   Import this file to override border-radius tokens via
+   the data-balik-theme attribute on any ancestor element.
+   
+   Usage:
+     <div data-balik-theme="pill">
+       <Button>Fully rounded</Button>
+     </div>
+   
+   Presets: sharp (0), compact (subtle), pill (fully rounded)
+   Default: rounded (built into :root tokens in radius.css)
+
+   Unlike the default theme — where L1/L2/L3 all scale with size
+   via the concentric formula — presets intentionally use uniform
+   values: sharp and pill are degenerate cases (0 / ∞), and compact
+   deliberately flattens the scale for high-density UIs.
+   ───────────────────────────────────────────────── */
+[data-balik-theme='sharp'] {
+  --b-radius-l3-xs: 0; --b-radius-l2-xs: 0; --b-radius-l1-xs: 0;
+  --b-radius-l3-sm: 0; --b-radius-l2-sm: 0; --b-radius-l1-sm: 0;
+  --b-radius-l3-md: 0; --b-radius-l2-md: 0; --b-radius-l1-md: 0;
+  --b-radius-l3-lg: 0; --b-radius-l2-lg: 0; --b-radius-l1-lg: 0;
+  --b-radius-l3-xl: 0; --b-radius-l2-xl: 0; --b-radius-l1-xl: 0;
+  --b-radius-l3-xxl: 0; --b-radius-l2-xxl: 0; --b-radius-l1-xxl: 0;
+}
+
+[data-balik-theme='compact'] {
+  --b-radius-l3-xs: 8px; --b-radius-l2-xs: 4px; --b-radius-l1-xs: 2px;
+  --b-radius-l3-sm: 8px; --b-radius-l2-sm: 4px; --b-radius-l1-sm: 2px;
+  --b-radius-l3-md: 8px; --b-radius-l2-md: 4px; --b-radius-l1-md: 2px;
+  --b-radius-l3-lg: 8px; --b-radius-l2-lg: 4px; --b-radius-l1-lg: 2px;
+  --b-radius-l3-xl: 8px; --b-radius-l2-xl: 4px; --b-radius-l1-xl: 2px;
+  --b-radius-l3-xxl: 8px; --b-radius-l2-xxl: 4px; --b-radius-l1-xxl: 2px;
+}
+
+[data-balik-theme='pill'] {
+  --b-radius-l3-xs: 24px; --b-radius-l2-xs: var(--b-radius-round); --b-radius-l1-xs: var(--b-radius-round);
+  --b-radius-l3-sm: 24px; --b-radius-l2-sm: var(--b-radius-round); --b-radius-l1-sm: var(--b-radius-round);
+  --b-radius-l3-md: 24px; --b-radius-l2-md: var(--b-radius-round); --b-radius-l1-md: var(--b-radius-round);
+  --b-radius-l3-lg: 24px; --b-radius-l2-lg: var(--b-radius-round); --b-radius-l1-lg: var(--b-radius-round);
+  --b-radius-l3-xl: 24px; --b-radius-l2-xl: var(--b-radius-round); --b-radius-l1-xl: var(--b-radius-round);
+  --b-radius-l3-xxl: 24px; --b-radius-l2-xxl: var(--b-radius-round); --b-radius-l1-xxl: var(--b-radius-round);
+}

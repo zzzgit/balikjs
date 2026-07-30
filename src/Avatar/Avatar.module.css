@@ -1,0 +1,74 @@
+.base {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-accent-3);
+  color: var(--color-accent-11);
+  font-family: inherit;
+  font-weight: var(--b-font-weight-semibold);
+  text-transform: uppercase;
+  overflow: hidden;
+  user-select: none;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.fallback {
+  line-height: 1;
+}
+
+.sizeXs {
+  width: var(--b-comp-height-xs);
+  height: var(--b-comp-height-xs);
+  font-size: var(--b-comp-font-size-sm);
+}
+
+.sizeSm {
+  width: var(--b-comp-height-sm);
+  height: var(--b-comp-height-sm);
+  font-size: var(--b-comp-font-size-lg);
+}
+
+.sizeMd {
+  width: var(--b-comp-height-md);
+  height: var(--b-comp-height-md);
+  font-size: var(--b-comp-font-size-xl);
+}
+
+.sizeLg {
+  width: var(--b-comp-height-lg);
+  height: var(--b-comp-height-lg);
+  font-size: var(--b-comp-font-size-xxl);
+}
+
+.sizeXl {
+  width: var(--b-comp-height-xl);
+  height: var(--b-comp-height-xl);
+  font-size: 22px;
+}
+
+.size2xl {
+  width: var(--b-comp-height-xxl);
+  height: var(--b-comp-height-xxl);
+  font-size: 28px;
+}
+
+.male {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.female {
+  background-color: #fce4ec;
+  color: #c62828;
+}

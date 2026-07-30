@@ -1,0 +1,23 @@
+@import './color.css';
+@import './radius.css';
+@import './sizing.css';
+@import './typography.css';
+@import './spacing.css';
+@import './transition.css';
+@import './shadow.css';
+
+:root {
+  --b-font-family: system-ui, -apple-system, sans-serif;
+  --b-line-height: 1.5;
+
+  /* Container Padding Tokens (4pt Grid) */
+  --b-container-padding-sm: 12px;
+  --b-container-padding-md: 16px;
+  --b-container-padding-lg: 24px;
+  --b-container-padding-xl: 32px;
+
+  --b-z-index-base: 0;
+  --b-z-index-dropdown: 100;
+  --b-z-index-modal: 200;
+  --b-z-index-toast: 300;
+}
