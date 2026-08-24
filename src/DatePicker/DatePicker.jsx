@@ -26,11 +26,21 @@ function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v))
 }
 
+const sizes = {
+  xs: styles.sizeXs,
+  sm: styles.sizeSm,
+  md: styles.sizeMd,
+  lg: styles.sizeLg,
+  xl: styles.sizeXl,
+}
+
 const DEFAULT_PROPS = {
   title: 'Select Date',
   placeholder: 'Select Date',
   value: null,
   disabled: false,
+  invalid: false,
+  size: 'md',
 }
 
 /**
@@ -48,7 +58,9 @@ const DEFAULT_PROPS = {
  *   max?: Date
  *   title?: string
  *   placeholder?: string
+ *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
  *   disabled?: boolean
+ *   invalid?: boolean
  *   class?: string
  * }} props
  */
@@ -57,7 +69,7 @@ export function DatePicker(props) {
     mergeProps(DEFAULT_PROPS, props),
     [
       'value', 'onValueChange', 'onConfirm', 'onCancel',
-      'min', 'max', 'title', 'placeholder', 'disabled', 'class',
+      'min', 'max', 'title', 'placeholder', 'size', 'disabled', 'invalid', 'class',
     ],
   )
 
@@ -164,9 +176,11 @@ export function DatePicker(props) {
       <button
         type="button"
         class={cn(
-          bem('balik-date-picker-trigger'),
+          bem('balik-date-picker-trigger', local.size),
           styles.trigger,
+          sizes[local.size],
           local.disabled && styles.triggerDisabled,
+          local.invalid && styles.invalid,
           local.class,
         )}
         disabled={local.disabled}

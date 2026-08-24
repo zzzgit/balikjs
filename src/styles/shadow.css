@@ -7,4 +7,5 @@
     0 4px 16px var(--color-neutral-alpha-8);
   --b-shadow-lg: 0 2px 6px var(--color-neutral-alpha-6),
     0 12px 32px var(--color-neutral-alpha-10);
+  --b-shadow-up: 0 -8px 32px var(--color-neutral-alpha-10);
 }

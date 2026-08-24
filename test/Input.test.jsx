@@ -1,6 +1,8 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup } from '@solidjs/testing-library'
 import { Input } from '../src/Input/Input.jsx'
+import { Field } from '../src/Field/Field.jsx'
+import styles from '../src/Input/Input.module.css'
 
 afterEach(cleanup)
 
@@ -93,5 +95,36 @@ describe('Input', () => {
     render(() => <Input inputClassName="custom-input" placeholder="text" />)
     const input = screen.getByPlaceholderText('text')
     expect(input.className).toContain('custom-input')
+  })
+
+  it('applies invalid state from invalid prop', () => {
+    render(() => <Input invalid placeholder="email" />)
+    const input = screen.getByPlaceholderText('email')
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    expect(input.getAttribute('data-invalid')).toBe('')
+    const wrapper = input.closest('[data-part="root"]')
+    expect(wrapper.classList.contains(styles.invalid)).toBe(true)
+  })
+
+  it('applies invalid state from Field context', () => {
+    render(() => (
+      <Field label="Email" error="Invalid email">
+        <Input placeholder="email" />
+      </Field>
+    ))
+    const input = screen.getByPlaceholderText('email')
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    const wrapper = input.closest('[data-part="root"]')
+    expect(wrapper.classList.contains(styles.invalid)).toBe(true)
+  })
+
+  it('applies disabled state from Field context', () => {
+    render(() => (
+      <Field label="Email" disabled>
+        <Input placeholder="email" />
+      </Field>
+    ))
+    const input = screen.getByPlaceholderText('email')
+    expect(input.disabled).toBe(true)
   })
 })

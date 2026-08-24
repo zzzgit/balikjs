@@ -2,6 +2,9 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup } from '@solidjs/testing-library'
 import { createListCollection } from '@ark-ui/solid'
 import { SelectPc } from '../src/SelectPc/Select.jsx'
+import { Select } from '../src/Select/Select.jsx'
+import pcStyles from '../src/SelectPc/SelectPc.module.css'
+import mobileStyles from '../src/Select/Select.module.css'
 
 afterEach(cleanup)
 
@@ -50,5 +53,22 @@ describe('SelectPc', () => {
     const trigger = screen.getByText('disabled')
     const button = trigger.closest('button')
     expect(button.disabled).toBe(true)
+  })
+
+  it('applies invalid class', () => {
+    render(() => <SelectPc collection={collection} invalid placeholder="invalid" />)
+    const trigger = screen.getByText('invalid')
+    const button = trigger.closest('button')
+    expect(button.classList.contains(pcStyles.invalid)).toBe(true)
+  })
+})
+
+describe('Select', () => {
+  it('renders trigger and applies invalid class', () => {
+    render(() => <Select collection={collection} invalid placeholder="Choose" />)
+    const trigger = screen.getByText('Choose')
+    const button = trigger.closest('button')
+    expect(button).toBeTruthy()
+    expect(button.classList.contains(mobileStyles.invalid)).toBe(true)
   })
 })

@@ -66,12 +66,10 @@
   white-space: nowrap;
 }
 
-.root[data-disabled] .thumb {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-disabled-border);
-  cursor: not-allowed;
+.root[data-disabled] {
+  opacity: var(--b-disabled-opacity);
 }
 
-.root[data-disabled] .range {
-  background-color: var(--color-disabled-border);
+.root[data-disabled] .thumb {
+  cursor: not-allowed;
 }

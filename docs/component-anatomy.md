@@ -2213,6 +2213,7 @@ The backdrop and sheet animation are handled by BottomSheet.
 | `max` | `Date` | 10 years ahead | Maximum selectable date |
 | `title` | `string` | `'Select Date'` | Header title text |
 | `placeholder` | `string` | `'Select Date'` | Trigger text when no value selected |
+| `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Trigger size (same scale as `Input`) |
 | `disabled` | `boolean` | `false` | Disable the trigger button |
 | `class` | `string` | — | Additional CSS class on trigger |
 
@@ -2220,12 +2221,12 @@ The backdrop and sheet animation are handled by BottomSheet.
 
 | Token | Value |
 |---|---|
-| `height` | `var(--b-comp-height-md)` (40px) |
 | Sequence | Primary (4px step) |
+| `size` variants | `xs`–`xl`, default `md` (40px) |
 | `border-width` | 1px |
-| `border-radius` | `var(--b-radius-l1-md)` |
+| `border-radius` | `var(--b-radius-l1-{size})` (l1 family) |
 
-The trigger button follows the Primary component sizing formula. The picker panel is a fixed-position bottom sheet; wheel items are 40px tall with a 40px highlight bar.
+The trigger button follows the Primary component sizing formula and supports the same `size` variants as `Input` (`xs`–`xl`, default `md`). Per-size tokens come from `--b-comp-height-*`, `--b-comp-padding-*-*`, `--b-comp-font-size-*`, and `--b-radius-l1-*`. The picker panel is a fixed-position bottom sheet; wheel items are 40px tall with a 40px highlight bar.
 
 ### Escape hatches
 

@@ -11,6 +11,7 @@
 
 .root[data-disabled] {
   cursor: not-allowed;
+  opacity: var(--b-disabled-opacity);
 }
 
 .control {
@@ -35,17 +36,6 @@
   background-color: var(--color-accent-9);
   border-color: var(--color-accent-8);
   color: var(--b-bg);
-}
-
-.root[data-disabled] .control {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-disabled-border);
-  color: var(--b-bg);
-}
-
-.root[data-disabled] .control[data-state="checked"],
-.root[data-disabled] .control[data-state="indeterminate"] {
-  color: var(--color-disabled-fg);
 }
 
 .root[data-invalid] .control {
@@ -79,10 +69,6 @@
   font-size: var(--_ctrl-font-size, var(--b-comp-font-size-md));
   line-height: var(--_ctrl-line-height, var(--b-comp-line-height-md));
   color: var(--b-fg);
-}
-
-.root[data-disabled] .label {
-  color: var(--color-disabled-fg);
 }
 
 /* ─── Size Overrides ─── */

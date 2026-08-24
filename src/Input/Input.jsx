@@ -1,5 +1,6 @@
-import { splitProps, mergeProps, createSignal } from 'solid-js'
+import { splitProps, mergeProps, createSignal, createMemo } from 'solid-js'
 import { ark } from '@ark-ui/solid/factory'
+import { useFieldContext } from '@ark-ui/solid'
 import { bem } from '../utils/bem.js'
 import { cn } from '../utils/cn.js'
 import styles from './Input.module.css'
@@ -22,6 +23,7 @@ const DEFAULT_PROPS = {
   variant: 'outline',
   size: 'md',
   disabled: false,
+  invalid: false,
 }
 
 /**
@@ -30,6 +32,7 @@ const DEFAULT_PROPS = {
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
  *   prefix?: import('solid-js').JSX.Element
  *   suffix?: import('solid-js').JSX.Element
+ *   invalid?: boolean
  *   class?: string
  *   inputClassName?: string
  * }} props
@@ -37,11 +40,17 @@ const DEFAULT_PROPS = {
 export function Input(props) {
   const [local, rest] = splitProps(
     mergeProps(DEFAULT_PROPS, props),
-    ['variant', 'size', 'class', 'inputClassName', 'type', 'prefix', 'suffix', 'disabled'],
+    ['variant', 'size', 'class', 'inputClassName', 'type', 'prefix', 'suffix', 'disabled', 'invalid'],
   )
 
   const [showPassword, setShowPassword] = createSignal(false)
   const isPassword = local.type === 'password'
+
+  // Field context (when rendered inside <Field>) provides disabled/invalid.
+  const field = useFieldContext()
+  const read = (v) => (typeof v === 'function' ? v() : v)
+  const effectiveDisabled = () => read(local.disabled) || (field?.()?.disabled ?? false)
+  const effectiveInvalid = () => read(local.invalid) || (field?.()?.invalid ?? false)
 
   // Edge elements (prefix / suffix / password toggle) sit at the boundary,
   // so the matching side padding is reduced via the hasPrefix / hasSuffix
@@ -49,19 +58,22 @@ export function Input(props) {
   const hasPrefix = local.prefix != null
   const hasSuffix = local.suffix != null || isPassword
 
-  const wrapperClass = cn(
-    bem('balik-input', local.variant, local.size),
-    styles.base,
-    variants[local.variant],
-    sizes[local.size],
-    local.disabled && styles.disabled,
-    hasPrefix && styles.hasPrefix,
-    hasSuffix && styles.hasSuffix,
-    local.class,
+  const wrapperClass = createMemo(() =>
+    cn(
+      bem('balik-input', local.variant, local.size),
+      styles.base,
+      variants[local.variant],
+      sizes[local.size],
+      effectiveDisabled() && styles.disabled,
+      effectiveInvalid() && styles.invalid,
+      hasPrefix && styles.hasPrefix,
+      hasSuffix && styles.hasSuffix,
+      local.class,
+    ),
   )
 
   return (
-    <div class={wrapperClass} data-part="root">
+    <div class={wrapperClass()} data-part="root">
       {local.prefix != null && (
         <span
           class={cn(bem('balik-input__affix'), styles.affix)}
@@ -72,7 +84,9 @@ export function Input(props) {
       )}
       <ark.input
         {...rest}
-        disabled={local.disabled}
+        disabled={effectiveDisabled()}
+        aria-invalid={effectiveInvalid() || undefined}
+        data-invalid={effectiveInvalid() ? '' : undefined}
         type={isPassword ? (showPassword() ? 'text' : 'password') : local.type}
         class={cn(
           bem('balik-input__input'),

@@ -72,6 +72,16 @@ export function DatePickerShowcase() {
         </div>
       </div>
 
+      <h2>Sizes</h2>
+      {['xs', 'sm', 'md', 'lg', 'xl'].map((size) => (
+        <div class="showcase-demo-row" style={{ 'max-width': '300px' }}>
+          <DatePicker
+            value={presetDate()}
+            size={size}
+          />
+        </div>
+      ))}
+
       <h2>Usage</h2>
       <pre class="showcase-code">{`import { DatePicker } from '@balikjs/mobile'
 

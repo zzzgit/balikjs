@@ -1,6 +1,10 @@
 # Components Color System Specification
 
-Version 2.1.0
+Version 2.2.0
+
+### Revision Notes (v2.2)
+
+- **Outline variants are now background-transparent.** Button, Input, Textarea, and SelectPc outline variants no longer set a base `background-color` (previously `--b-bg` for Button, `--b-surface` for Input/Textarea/SelectPc); the page background shows through by default. Interaction feedback is unchanged — Button outline active still uses `--_color-tint-bg`, and Input/Textarea/SelectPc focus still uses `--color-focus-bg`. Tag and Badge outline variants were already transparent and remain unchanged.
 
 ### Revision Notes (v2.1)
 
@@ -205,7 +209,6 @@ Core components (Button, Input, Textarea, SearchInput, Select, SelectPc) define 
 }
 
 .outline {
-  background-color: var(--b-bg);
   border-color: var(--_color-border);
   color: var(--b-fg);
 }
@@ -224,7 +227,7 @@ The three independent dimensions remain:
 
 ### 4.1 Role (Visual Weight)
 
-- **Outline** (Default) — Neutral background (`neutral-1`) + accent border (`accent-9`). Secondary emphasis.
+- **Outline** (Default) — Transparent background + accent border (`accent-9`). Secondary emphasis.
 - **Solid** — Accent fill (`accent-9`) + white text (`neutral-1`). Primary call-to-action emphasis. *(Renamed from "Primary" in v2.)*
 
 ### 4.2 Intent (Semantic Meaning)

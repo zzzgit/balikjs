@@ -29,7 +29,7 @@
 }
 
 .triggerBase:active:not(:disabled) {
-  background-color: var(--color-accent-3);
+  background-color: var(--b-color-pressed-accent);
   border-color: var(--color-accent-9);
 }
 
@@ -38,13 +38,15 @@
 }
 
 .triggerBase:disabled {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-disabled-border);
-  color: var(--color-disabled-fg);
+  opacity: var(--b-disabled-opacity);
 }
 
-.triggerBase:disabled .indicator {
-  color: var(--color-disabled-fg);
+.triggerBase.invalid {
+  border-color: var(--color-danger-7);
+}
+
+.triggerBase.invalid:focus-visible {
+  border-color: var(--color-danger-8);
 }
 
 .triggerSizeXs {

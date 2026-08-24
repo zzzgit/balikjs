@@ -85,10 +85,9 @@
   display: block;
 }
 
-@media (hover: hover) {
-  .passwordToggle:hover {
-    color: var(--color-fg);
-  }
+.passwordToggle:active {
+  color: var(--b-fg);
+  background-color: var(--b-color-pressed);
 }
 
 .passwordToggle:focus-visible {
@@ -106,7 +105,6 @@
 }
 
 .outline {
-  background-color: var(--b-surface);
   border-color: var(--_color-border);
 }
 
@@ -128,10 +126,30 @@
 }
 
 .disabled {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-disabled-border);
-  color: var(--color-disabled-fg);
+  opacity: var(--b-disabled-opacity);
   cursor: not-allowed;
+}
+
+/* Error state — drives the border through the same --_color-border hook the
+   outline/singleline variants use, so it keeps working on focus. */
+.invalid {
+  --_color-border: var(--color-danger-7);
+}
+
+.invalid:focus-within {
+  --_color-border: var(--color-danger-8);
+}
+
+.invalid:not(.singleline) {
+  border-color: var(--color-danger-7);
+}
+
+.invalid:not(.singleline):focus-within {
+  border-color: var(--color-danger-8);
+}
+
+.invalid.singleline:focus-within {
+  border-bottom-color: var(--color-danger-8);
 }
 
 .sizeXs {

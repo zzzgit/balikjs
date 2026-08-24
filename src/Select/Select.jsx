@@ -63,6 +63,7 @@ function SelectContent(props) {
 const DEFAULT_PROPS = {
   size: 'md',
   disabled: false,
+  invalid: false,
   filter: false,
 }
 
@@ -78,6 +79,7 @@ const DEFAULT_PROPS = {
  *   collection?: import('@ark-ui/solid').ListCollection<{ label: string, value: string, disabled?: boolean }>
  *   placeholder?: string
  *   disabled?: boolean
+ *   invalid?: boolean
  *   filter?: boolean
  *   filterPlaceholder?: string
  * }} props
@@ -85,7 +87,7 @@ const DEFAULT_PROPS = {
 export function Select(props) {
   const [local, rest] = splitProps(
     mergeProps(DEFAULT_PROPS, props),
-    ['size', 'class', 'collection', 'placeholder', 'disabled', 'filter', 'filterPlaceholder', 'defaultValue'],
+    ['size', 'class', 'collection', 'placeholder', 'disabled', 'invalid', 'filter', 'filterPlaceholder', 'defaultValue'],
   )
 
   return (
@@ -100,6 +102,7 @@ export function Select(props) {
           bem('balik-select', local.size),
           styles.triggerBase,
           triggerSizes[local.size],
+          local.invalid && styles.invalid,
           local.class,
         )}
       >

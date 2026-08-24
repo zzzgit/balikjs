@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--b-z-index-modal);
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: var(--b-bg-overlay-soft);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--b-transition-overlay-exit);
@@ -34,7 +34,7 @@
   }
   /* Soft lift above the sheet's top edge; the lower shadow is occluded by
      the sheet's own background, only the upward blur is visible. */
-  box-shadow: var(--b-shadow-lg);
+  box-shadow: var(--b-shadow-up);
   display: flex;
   flex-direction: column;
   transform: translateY(100%);

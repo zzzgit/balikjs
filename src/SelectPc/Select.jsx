@@ -22,6 +22,7 @@ const DEFAULT_PROPS = {
   variant: 'outline',
   size: 'md',
   disabled: false,
+  invalid: false,
   filter: false,
 }
 
@@ -32,6 +33,7 @@ const DEFAULT_PROPS = {
  *   collection?: import('@ark-ui/solid').ListCollection<{ label: string, value: string, disabled?: boolean }>
  *   placeholder?: string
  *   disabled?: boolean
+ *   invalid?: boolean
  *   filter?: boolean
  *   filterPlaceholder?: string
  * }} props
@@ -41,7 +43,7 @@ export function SelectPc(props) {
   const userOnOpenChange = merged.onOpenChange
   const [local, rest] = splitProps(
     merged,
-    ['variant', 'size', 'class', 'collection', 'placeholder', 'disabled', 'filter', 'filterPlaceholder', 'defaultValue'],
+    ['variant', 'size', 'class', 'collection', 'placeholder', 'disabled', 'invalid', 'filter', 'filterPlaceholder', 'defaultValue'],
   )
 
   const [keyword, setKeyword] = createSignal('')
@@ -77,6 +79,7 @@ export function SelectPc(props) {
             styles.triggerBase,
             triggerVariants[local.variant],
             triggerSizes[local.size],
+            local.invalid && styles.invalid,
             local.class,
           )}
         >

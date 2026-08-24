@@ -10,13 +10,13 @@
   border: none;
   background: none;
   padding: 0;
+  border-radius: var(--b-radius-l1-sm);
   color: var(--color-disabled-fg);
 }
 
-@media (hover: hover) {
-  .clear:hover {
-    color: var(--color-fg);
-  }
+.clear:active {
+  color: var(--b-fg);
+  background-color: var(--b-color-pressed);
 }
 
 .clear svg {

@@ -98,7 +98,11 @@
   --color-neutral-alpha-11: var(--mauve-a11);
   --color-neutral-alpha-12: var(--mauve-a12);
 
-  /* Disabled State */
+  /* Disabled State — uniform 50% opacity fade applied on top of any variant,
+     so disabled stays visually distinct from muted styles and each intent
+     keeps its hue. The gray aliases below remain for muted text and demo
+     borders. */
+  --b-disabled-opacity: 0.5;
   --color-disabled-bg: var(--b-surface-raised);
   --color-disabled-fg: var(--color-neutral-9);
   --color-disabled-border: var(--color-neutral-7);
@@ -106,6 +110,10 @@
   /* Focus State */
   --color-focus-bg: var(--b-surface-raised-hover);
   --color-focus-border: var(--color-accent-8);
+
+  /* Overlay scrims — modal vs sheet */
+  --b-bg-overlay: rgba(0, 0, 0, 0.4);
+  --b-bg-overlay-soft: rgba(0, 0, 0, 0.35);
 }
 
 /* Dark mode: the neutral scale flips automatically via the Radix dark import.

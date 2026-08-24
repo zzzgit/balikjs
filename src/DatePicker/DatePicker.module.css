@@ -2,11 +2,11 @@
   position: relative;
   width: 100%;
   height: var(--b-comp-height-md);
-  padding: var(--b-comp-padding-y-md) var(--b-comp-padding-x-md);
-  padding-right: calc(var(--b-comp-padding-x-md) + 24px);
+  padding: var(--_pad-y, var(--b-comp-padding-y-md)) var(--_pad-x, var(--b-comp-padding-x-md));
+  padding-right: calc(var(--_pad-x, var(--b-comp-padding-x-md)) + 24px);
   background-color: var(--b-surface);
   border: 1px solid var(--color-neutral-7);
-  border-radius: var(--b-radius-l1-md);
+  border-radius: var(--_border-radius, var(--b-radius-l1-md));
   color: var(--b-fg);
   font-size: var(--b-comp-font-size-md);
   font-family: inherit;
@@ -20,21 +20,72 @@
     border-color var(--b-transition-fast);
 }
 
+.sizeXs {
+  height: var(--b-comp-height-xs);
+  line-height: var(--b-comp-line-height-xs);
+  --_pad-y: var(--b-comp-padding-y-xs);
+  --_pad-x: var(--b-comp-padding-x-xs);
+  font-size: var(--b-comp-font-size-xs);
+  --_border-radius: var(--b-radius-l1-xs);
+}
+
+.sizeSm {
+  height: var(--b-comp-height-sm);
+  line-height: var(--b-comp-line-height-sm);
+  --_pad-y: var(--b-comp-padding-y-sm);
+  --_pad-x: var(--b-comp-padding-x-sm);
+  font-size: var(--b-comp-font-size-sm);
+  --_border-radius: var(--b-radius-l1-sm);
+}
+
+.sizeMd {
+  height: var(--b-comp-height-md);
+  line-height: var(--b-comp-line-height-md);
+  --_pad-y: var(--b-comp-padding-y-md);
+  --_pad-x: var(--b-comp-padding-x-md);
+  font-size: var(--b-comp-font-size-md);
+  --_border-radius: var(--b-radius-l1-md);
+}
+
+.sizeLg {
+  height: var(--b-comp-height-lg);
+  line-height: var(--b-comp-line-height-lg);
+  --_pad-y: var(--b-comp-padding-y-lg);
+  --_pad-x: var(--b-comp-padding-x-lg);
+  font-size: var(--b-comp-font-size-lg);
+  --_border-radius: var(--b-radius-l1-lg);
+}
+
+.sizeXl {
+  height: var(--b-comp-height-xl);
+  line-height: var(--b-comp-line-height-xl);
+  --_pad-y: var(--b-comp-padding-y-xl);
+  --_pad-x: var(--b-comp-padding-x-xl);
+  font-size: var(--b-comp-font-size-xl);
+  --_border-radius: var(--b-radius-l1-xl);
+}
+
 .trigger:focus-visible {
   box-shadow: 0 0 0 2px var(--color-accent-11);
 }
 
 .trigger:active:not(:disabled) {
-  background-color: var(--color-accent-3);
+  background-color: var(--b-color-pressed-accent);
   border-color: var(--color-accent-9);
 }
 
 .trigger:disabled,
 .triggerDisabled {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-disabled-border);
-  color: var(--color-disabled-fg);
+  opacity: var(--b-disabled-opacity);
   cursor: not-allowed;
+}
+
+.trigger.invalid {
+  border-color: var(--color-danger-7);
+}
+
+.trigger.invalid:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-danger-8);
 }
 
 .triggerText {
@@ -51,7 +102,7 @@
 
 .triggerIcon {
   position: absolute;
-  right: var(--b-comp-padding-x-md);
+  right: var(--_pad-x, var(--b-comp-padding-x-md));
   top: 50%;
   transform: translateY(-50%);
   color: var(--color-neutral-11);

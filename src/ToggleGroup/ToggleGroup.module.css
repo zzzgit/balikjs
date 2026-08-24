@@ -30,9 +30,7 @@
 
 .item[aria-disabled="true"],
 .item[data-disabled] {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-neutral-7);
-  color: var(--color-neutral-9);
+  opacity: var(--b-disabled-opacity);
   cursor: not-allowed;
 }
 

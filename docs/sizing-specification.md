@@ -287,7 +287,7 @@ For **icon** affixes (those containing an `svg`) and the password visibility tog
 For a trailing icon where text flows right up to the icon, reserve space by increasing the trailing padding instead:
 
 ```css
-padding-right: calc(var(--b-comp-padding-x-md) + 24px);
+padding-right: calc(var(--_pad-x) + 24px);
 ```
 
-This is the trailing-edge complement to the leading-edge reduction above.
+The DatePicker trigger defines per-size `--_pad-x` tokens (from `--b-comp-padding-x-*`) via its size classes; the icon itself is positioned at `right: var(--_pad-x)`. This is the trailing-edge complement to the leading-edge reduction above.

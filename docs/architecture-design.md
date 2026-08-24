@@ -439,7 +439,7 @@ All color tokens are based on Radix Colors 12-step scales with a semantic alias 
 |------|---------|---------|
 | 1 | App / panel bg | `body`, `Card`, `Drawer` |
 | 2 | Subtle bg | Hovered list items |
-| 3–4 | Component bg (normal/hover) | Button outline hover, Input solid bg |
+| 3–4 | Component bg (normal/hover) | Input solid bg, raised-control focus |
 | 5 | Component bg (active) | Button active tint |
 | 6–7 | Borders (subtle/normal) | Input outline border, dividers |
 | 8 | Borders (hover/active) | Input focus border |

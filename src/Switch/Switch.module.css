@@ -11,6 +11,7 @@
 
 .root[data-disabled] {
   cursor: not-allowed;
+  opacity: var(--b-disabled-opacity);
 }
 
 .control {
@@ -25,14 +26,6 @@
 
 .control[data-state="checked"] {
   background-color: var(--color-accent-9);
-}
-
-.root[data-disabled] .control {
-  background-color: var(--color-neutral-5);
-}
-
-.root[data-disabled] .control[data-state="checked"] {
-  background-color: var(--color-disabled-border);
 }
 
 .root[data-invalid] .control {
@@ -56,23 +49,10 @@
   transform: translateX(var(--_sw-thumb-travel, var(--b-comp-secondary-height-md)));
 }
 
-.root[data-disabled] .thumb {
-  background-color: var(--color-neutral-8);
-  box-shadow: none;
-}
-
-.root[data-disabled] .thumb[data-state="checked"] {
-  background-color: var(--b-surface);
-}
-
 .label {
   font-size: var(--_sw-font-size, var(--b-comp-font-size-md));
   line-height: var(--_sw-line-height, var(--b-comp-line-height-md));
   color: var(--b-fg);
-}
-
-.root[data-disabled] .label {
-  color: var(--color-disabled-fg);
 }
 
 /* ─── Size Overrides ─── */

@@ -15,9 +15,7 @@
 }
 
 .base:disabled {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-disabled-border);
-  color: var(--color-disabled-fg);
+  opacity: var(--b-disabled-opacity);
   cursor: not-allowed;
 }
 
@@ -37,7 +35,6 @@
 }
 
 .outline {
-  background-color: var(--b-bg);
   border-color: var(--_color-border);
   color: var(--b-fg);
   --_spinner-color: var(--_spinner);

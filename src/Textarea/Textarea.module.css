@@ -24,9 +24,7 @@
 }
 
 .base:disabled {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-disabled-border);
-  color: var(--color-disabled-fg);
+  opacity: var(--b-disabled-opacity);
 }
 
 .solid {
@@ -40,7 +38,6 @@
 
 .outline {
   --_border-color: var(--_color-border);
-  background-color: var(--b-surface);
 }
 
 .outline:focus {
