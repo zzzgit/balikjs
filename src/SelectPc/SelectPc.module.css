@@ -56,8 +56,8 @@
 }
 
 .triggerVariantOutline:focus-visible {
-  background-color: var(--color-focus-bg);
-  border-color: var(--color-focus-border);
+  background-color: var(--b-focus-bg);
+  border-color: var(--b-focus-border);
 }
 
 .triggerSizeXs {

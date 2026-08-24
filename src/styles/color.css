@@ -148,8 +148,9 @@
   --color-disabled-border: var(--color-neutral-alpha-7);
 
   /* Focus State */
-  --color-focus-bg: var(--b-surface-raised-hover);
-  --color-focus-border: var(--color-accent-8);
+  --b-focus-bg: var(--b-surface-raised-hover);
+  --b-focus-border: var(--color-accent-8);
+  --b-focus-ring: var(--color-accent-8);
 
   /* Overlay scrims — modal vs sheet. Neutral-alpha so they adapt to the
      theme; dark mode overrides to a stronger dark scrim since the content

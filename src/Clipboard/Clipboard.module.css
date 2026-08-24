@@ -28,7 +28,7 @@
 
 .base:focus-visible {
   color: var(--b-fg);
-  outline: 2px solid var(--color-focus-border);
+  outline: 2px solid var(--b-focus-ring);
   outline-offset: 2px;
   background-color: transparent;
 }

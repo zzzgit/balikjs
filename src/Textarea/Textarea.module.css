@@ -33,7 +33,7 @@
 }
 
 .solid:focus {
-  background-color: var(--color-focus-bg);
+  background-color: var(--b-focus-bg);
 }
 
 .outline {
@@ -41,8 +41,8 @@
 }
 
 .outline:focus {
-  background-color: var(--color-focus-bg);
-  border-color: var(--color-focus-border);
+  background-color: var(--b-focus-bg);
+  border-color: var(--b-focus-border);
 }
 
 .sizeXs {
