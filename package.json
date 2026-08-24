@@ -39,6 +39,9 @@
     "lucide-solid": "^1.27.0",
     "solid-js": "^1.9.0"
   },
+  "dependencies": {
+    "@zag-js/focus-trap": "^1.41.2"
+  },
   "devDependencies": {
     "@ark-ui/solid": "^5.37.1",
     "@radix-ui/colors": "^3.0.0",

@@ -14,7 +14,7 @@ export default defineConfig({
       formats: ['es'],
     },
     rollupOptions: {
-      external: ['solid-js', 'solid-js/web', 'solid-js/store', '@ark-ui/solid', '@ark-ui/solid/factory', 'lucide-solid'],
+      external: ['solid-js', 'solid-js/web', 'solid-js/store', '@ark-ui/solid', '@ark-ui/solid/factory', 'lucide-solid', '@zag-js/focus-trap'],
       output: {
         // Mirror the src/ module structure in dist/ so consumers'
         // bundlers can drop unused component files wholesale — far more

@@ -1,5 +1,6 @@
 import { splitProps, mergeProps, createEffect, createSignal, on } from 'solid-js'
 import { Portal } from 'solid-js/web'
+import { trapFocus } from '@zag-js/focus-trap'
 import { bem } from '../utils/bem.js'
 import { cn } from '../utils/cn.js'
 import { useScrollLock } from '../utils/useScrollLock.js'
@@ -104,6 +105,23 @@ export function BottomSheet(props) {
 
   // Lock body scroll when open.
   useScrollLock(() => local.open)
+
+  // Focus-trap the sheet while it is open. `@zag-js/focus-trap` keeps a module
+  // level trap stack shared with Ark UI's dialog focus trap: activating this
+  // trap pauses the parent dialog's trap (so a portaled sheet's filter input
+  // can hold focus on iOS), and deactivating it resumes the dialog's trap.
+  createEffect(on(() => local.open, (open) => {
+    if (!open) return
+    const destroy = trapFocus(sheetEl, {
+      initialFocus: false,
+      escapeDeactivates: false,
+      clickOutsideDeactivates: false,
+      allowOutsideClick: true,
+      returnFocusOnDeactivate: true,
+    })
+    onCleanup(destroy)
+  }))
+
   createEffect(on(() => local.open, (open) => {
     if (open) {
       local.onOpen?.()
