@@ -55,6 +55,7 @@ export function SelectPc(props) {
   )
 
   const [keyword, setKeyword] = createSignal('')
+  const read = (v) => (typeof v === 'function' ? v() : v)
   const items = () => local.collection?.items ?? []
   const filteredItems = createMemo(() => {
     const k = keyword().toLowerCase()
@@ -70,7 +71,7 @@ export function SelectPc(props) {
       class={styles.root}
       {...rest}
       collection={local.collection}
-      disabled={local.disabled}
+      disabled={read(local.disabled)}
       closeOnSelect
       lazyMount
       unmountOnExit
@@ -83,12 +84,12 @@ export function SelectPc(props) {
       <ArkSelect.Control>
         <ArkSelect.Trigger
           class={cn(
-            bem('balik-select', local.variant, local.intent, local.size),
+            bem('balik-select', read(local.variant), read(local.intent), read(local.size)),
             styles.triggerBase,
-            triggerVariants[local.variant],
-            triggerSizes[local.size],
-            triggerIntents[local.intent],
-            local.invalid && styles.invalid,
+            triggerVariants[read(local.variant)],
+            triggerSizes[read(local.size)],
+            triggerIntents[read(local.intent)],
+            read(local.invalid) && styles.invalid,
             local.class,
           )}
         >

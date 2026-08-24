@@ -90,19 +90,21 @@ export function Select(props) {
     ['size', 'class', 'collection', 'placeholder', 'disabled', 'invalid', 'filter', 'filterPlaceholder', 'defaultValue'],
   )
 
+  const read = (v) => (typeof v === 'function' ? v() : v)
+
   return (
     <div class={styles.root}>
     <ArkSelect.Root
       collection={local.collection}
-      disabled={local.disabled}
+      disabled={read(local.disabled)}
       {...rest}
     >
       <ArkSelect.Trigger
         class={cn(
-          bem('balik-select', local.size),
+          bem('balik-select', read(local.size)),
           styles.triggerBase,
-          triggerSizes[local.size],
-          local.invalid && styles.invalid,
+          triggerSizes[read(local.size)],
+          read(local.invalid) && styles.invalid,
           local.class,
         )}
       >
