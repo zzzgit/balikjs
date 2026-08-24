@@ -210,7 +210,7 @@ import styles from './Button.module.css'
 
 function Button(props) {
   return (
-    <ark.button class={cn(styles.base, styles.solid, sizes[size])}>
+    <ark.button class={cn(styles.base, roles[variant], intents[intent], sizes[size])}>
       {props.children}
     </ark.button>
   )
@@ -249,6 +249,7 @@ All design tokens are defined as CSS custom properties. The system uses a layere
 
 ```
 index.css → tokens.css → color.css → theme.css
+              ├── semantic.css
               ├── radius.css
               ├── sizing.css
               ├── typography.css
@@ -260,8 +261,9 @@ index.css → tokens.css → color.css → theme.css
 Each layer depends only on the one below it:
 
 - **`theme.css`** (base palette) — Imports Radix Colors for accent and neutral gray. Defines `--color-accent-{1-12}` and `--color-neutral-{1-12}`. The only file modified when switching themes. Generated interactively via `npm run theme`.
-- **`color.css`** (semantic colors) — Imports `theme.css` + Radix Colors for red/green/amber. Defines `--color-info/danger/success/warning-{1-12}`, `--color-neutral-alpha-{1-12}` (alpha overlay tokens for shadows/elevation), and global inheritable tokens `--b-bg`/`--b-fg`.
-- **`tokens.css`** (aggregator) — Imports `color.css`, `radius.css`, `sizing.css`, `typography.css`, `spacing.css`, `transition.css`, `shadow.css`. Defines remaining tokens: container padding, z-index, font family, line height.
+- **`color.css`** (semantic colors) — Imports `theme.css` + Radix Colors for red/green/amber. Defines `--color-info/danger/success/warning-{1-12}`, `--color-neutral-alpha-{1-12}` (alpha overlay tokens for shadows/elevation), global inheritable tokens `--b-bg`/`--b-fg`, the disabled/focus tokens, and the overlay scrims.
+- **`semantic.css`** (semantic layer) — Sits between the raw palette steps and the components. Defines the container-aware background hierarchy (`--b-bg-page/panel/control`), text hierarchy (`--b-text-primary/secondary/subtle`), border hierarchy (`--b-border`/`--b-border-strong`), and the **palette variant matrix** — each palette (accent/neutral/danger/success/warning) exposes `solid`/`surface`/`subtle`/`outline` variants with alpha hover/active states.
+- **`tokens.css`** (aggregator) — Imports `color.css`, `semantic.css`, `radius.css`, `sizing.css`, `typography.css`, `spacing.css`, `transition.css`, `shadow.css`. Defines remaining tokens: container padding, z-index, font family, line height.
 - **`radius.css`** — Border radius tokens (`--b-radius-l{1/2/3}-{size}`, `--b-radius-round`). Theme presets are in the standalone `radius-presets.css` (not imported by default).
 - **`sizing.css`** — Abstract size levels (`--b-level-*`) and component sizing tokens (`--b-comp-*`).
 - **`typography.css`** — Font size scale (`--b-font-size-{xs~xxl}`).
@@ -316,8 +318,9 @@ src/
 ├── index.js                    # Library entry: re-exports components + imports styles
 ├── styles/
 │   ├── index.css               # Main CSS entry: @import tokens + global resets
-│   ├── tokens.css               # Aggregator: @import color + radius + sizing + typography + spacing + transition + shadow
-│   ├── color.css                # @import theme.css + semantic colors + --b-bg/--b-fg
+│   ├── tokens.css               # Aggregator: @import color + semantic + radius + sizing + typography + spacing + transition + shadow
+│   ├── color.css                # @import theme.css + semantic colors + --b-bg/--b-fg + disabled/scrim/focus tokens
+│   ├── semantic.css             # Semantic layer: bg/text/border hierarchy + palette variant matrix
 │   ├── radius.css               # Border radius tokens (L1/L2/L3)
 │   ├── radius-presets.css       # Optional theme presets (sharp, compact, pill) — not imported by default
 │   ├── shadow.css               # Shadow/elevation tokens (--b-shadow-{sm,md,lg})
@@ -424,8 +427,30 @@ All color tokens are based on Radix Colors 12-step scales with a semantic alias 
 
 | Token | Value | Role |
 |-------|-------|------|
-| `--b-bg` | `var(--color-neutral-1)` | Global background (set on `body`) |
+| `--b-bg` | `var(--b-bg-page)` | Global background (set on `body`) |
 | `--b-fg` | `var(--color-neutral-12)` | Global foreground (set on `body`) |
+
+**Semantic Layer (`semantic.css`) — see `color-specification.md §2.6–2.8`:**
+
+The semantic layer gives components stable, mount-agnostic names. Highlights:
+
+- **Background hierarchy:** `--b-bg-page` → `--b-bg-panel` → `--b-bg-control` (container-aware; `--b-surface` aliases `--b-bg-panel`).
+- **Text hierarchy:** `--b-text-primary` / `--b-text-secondary` / `--b-text-subtle`.
+- **Border hierarchy:** `--b-border` / `--b-border-strong`.
+- **Palette variant matrix:** each palette (accent/neutral/danger/success/warning) exposes `solid` / `surface` / `subtle` / `outline` variants (e.g. `--b-accent-solid-bg`, `--b-accent-subtle-bg`, `--b-accent-outline-border`) with alpha hover/active states.
+
+**Disabled / Scrim / Focus tokens (`color.css`):**
+
+| Token | Value | Role |
+|-------|-------|------|
+| `--b-disabled-opacity` | `0.5` | Uniform fade on top of any variant |
+| `--color-disabled-fg` | `--color-neutral-alpha-8` | Disabled text |
+| `--color-disabled-border` | `--color-neutral-alpha-7` | Disabled border |
+| `--b-bg-overlay` | `--color-neutral-alpha-10` | Modal scrim (dark: `rgba(0,0,0,.6)`) |
+| `--b-bg-overlay-soft` | `--color-neutral-alpha-9` | Sheet scrim (dark: `rgba(0,0,0,.5)`) |
+| `--b-focus-bg` | `--b-surface-raised-hover` | Field focus background |
+| `--b-focus-border` | `--color-accent-8` | Field focus border |
+| `--b-focus-ring` | `--color-accent-8` | Focus ring for outline-only controls |
 
 **Neutral Alpha Overlay Tokens:**
 

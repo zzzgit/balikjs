@@ -101,7 +101,7 @@ await confirm({ danger: true, children: 'Delete?' })
 </button>
 ```
 
-Alternatively, when `solid={true}`:
+Alternatively, when `variant="solid"`:
 
 ```html
 <button class="balik-button balik-button--solid balik-button--default balik-button--md ...">
@@ -115,6 +115,18 @@ Alternatively, when `solid={true}`:
 |---|---|---|
 | `<Button>` | `<ark.button>` (factory) | children → button content |
 
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'outline'` \| `'solid'` | `'outline'` | Visual weight. A solid + neutral is coerced to `default` (solid neutral is indistinguishable from solid accent). |
+| `intent` | `'default'` \| `'neutral'` \| `'danger'` | `'default'` | Semantic meaning. `default` uses the accent palette; `neutral` uses the neutral palette. |
+| `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Size variant |
+| `loading` | `boolean` | `false` | Shows spinner overlay + `aria-disabled`. See the known-issue note in source. |
+| `disabled` | `boolean` | `false` | Native disabled |
+
+> **API note:** the legacy `solid` and `danger` boolean props were replaced by `variant="solid"` and `intent="danger"`. The class reflects both: `balik-button--{variant}--{intent}--{size}`.
+
 ### Escape hatch
 
 None needed — the `ark.button` factory is a native `<button>`. All HTML button attributes pass through.
@@ -125,8 +137,9 @@ None needed — the `ark.button` factory is a native `<button>`. All HTML button
 import { Button } from '@balikjs/mobile'
 
 <Button>Click</Button>
-<Button solid>Solid</Button>
-<Button danger>Danger</Button>
+<Button variant="solid">Solid</Button>
+<Button intent="danger">Danger</Button>
+<Button intent="neutral" variant="solid">Neutral solid (coerced to default)</Button>
 <Button loading>Loading</Button>
 <Button disabled size="lg">Disabled Large</Button>
 ```
@@ -212,12 +225,11 @@ import { Textarea } from '@balikjs/mobile'
      data-open role="dialog" aria-modal="true">
   <div class="...grabberArea..." data-part="grabber" />   <!-- BottomSheet grabber -->
   <div class="...content..." data-part="content">         <!-- BottomSheet content -->
-    <div class="...header...">                            <!-- custom header -->
-      <button>Cancel</button>
-      <span class="...headerTitle...">Title</span>         <!-- title (centered) -->
+    <div class="...filterWrapper...">                     <!-- when filter: -->
+      <input class="...filterInput..." placeholder="Search..." />
     </div>
     <div class="...list...">                               <!-- scrollable list -->
-      <div class="...item..." data-selected>Apple</div>   <!-- ArkSelect.Item -->
+      <div class="...item..." data-state="checked">Apple</div>  <!-- ArkSelect.Item -->
       <div class="...item...">Banana</div>
     </div>
   </div>
@@ -232,7 +244,7 @@ import { Textarea } from '@balikjs/mobile'
 | `<ArkSelect.ValueText>` | `ArkSelect.ValueText` | — |
 | indicator `<span>` | — (custom) | — |
 | `<BottomSheet>` | — (custom) | Portal-based backdrop + slide-up sheet |
-| header `<div>` | — (custom) | Cancel button + centered title |
+| filter input (when `filter`) | — (custom) | live keyword filter over the collection |
 | items | `ArkSelect.Item` × `For` | — |
 | `<ArkSelect.HiddenSelect>` | `ArkSelect.HiddenSelect` | — |
 
@@ -241,7 +253,9 @@ import { Textarea } from '@balikjs/mobile'
 | Slot | Where |
 |---|---|
 | `placeholder` | trigger placeholder text |
-| `title` | sheet header title |
+| `filterPlaceholder` | filter input placeholder (when `filter`) |
+
+The mobile Select sheet uses BottomSheet and **never auto-focuses its filter**; its content is focus-trapped via the shared `@zag-js/focus-trap` stack while open, so a Select sheet opened inside a modal Dialog pauses the dialog's focus trap (the filter input can hold focus on iOS).
 
 All other slots (trigger icon, item content, etc.) are internal.
 
@@ -275,8 +289,9 @@ const items = new ListCollection([
   { label: 'Banana', value: 'banana' },
 ])
 
-<Select collection={items} placeholder="Pick a fruit" title="Choose Fruit" />
-<Select collection={items} size="sm" disabled />
+<Select collection={items} placeholder="Pick a fruit" />
+<Select collection={items} filter placeholder="Pick a fruit" filterPlaceholder="Search..." />
+<Select collection={items} size="sm" disabled invalid />
 ```
 
 ---
@@ -317,6 +332,15 @@ const items = new ListCollection([
 |---|---|
 | `placeholder` | trigger placeholder text |
 
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'outline'` | `'outline'` | Trigger visual style |
+| `intent` | `'default'` \| `'neutral'` \| `'accent'` | `'default'` | Trigger border color. `default` keeps the neutral border (consistent with balik's neutral-bordered form controls); `accent` uses the accent outline border. |
+| `invalid` | `boolean` | `false` | Danger border + `aria-invalid`/`data-invalid`; propagated from a parent `Field` context |
+| `disabled` | `boolean` | `false` | Native disabled |
+
 ### Escape hatch
 
 **`SelectPc.Original`** — the full Ark UI `Select` namespace (same underlying primitive as mobile Select).
@@ -333,6 +357,8 @@ const items = new ListCollection([
 
 <SelectPc collection={items} placeholder="Pick a fruit" />
 <SelectPc collection={items} size="lg" variant="outline" />
+<SelectPc collection={items} intent="accent" />
+<SelectPc collection={items} invalid />
 <SelectPc collection={items} disabled />
 ```
 
@@ -516,6 +542,13 @@ import { RadioGroup, Radio } from '@balikjs/mobile'
 |---|---|
 | `{children}` | `Switch.Label` content (rendered only when children is truthy) |
 
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` \| `'2xl'` | `'md'` | Size variant |
+| `intent` | `'default'` \| `'danger'` | `'default'` | Checked-track color. The track is on/off, so only the checked color varies — `default` uses the accent solid fill, `danger` the danger solid fill. `neutral` is intentionally absent (a gray track reads as disabled). |
+
 ### Escape hatch
 
 **`Switch.Original`** — the full Ark UI `Switch` namespace:
@@ -546,6 +579,7 @@ const [dark] = createSignal(true)
 <Switch disabled>Locked</Switch>
 <Switch size="sm" />
 <Switch invalid required>Must agree</Switch>
+<Switch intent="danger">Destructive</Switch>
 ```
 
 ---
@@ -993,6 +1027,8 @@ Compound component wrapping Ark UI `ToggleGroup`. A set of toggleable buttons wh
 | `<ToggleGroup>` | `onValueChange` | `(d: { value: string[] }) => void` | — | Change callback |
 | `<ToggleGroup>` | `multiple` | `boolean` | `false` | Allow multiple selection |
 | `<ToggleGroup>` | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Size variant |
+| `<ToggleGroup>` | `intent` | `'default'` \| `'neutral'` \| `'accent'` | `'default'` | Selected-pill border/emphasis. `default` keeps the neutral border (consistent with balik's neutral-bordered form controls). |
+| `<ToggleGroup>` | `invalid` | `boolean` | `false` | Danger border + `aria-invalid`/`data-invalid`; also propagated from a parent `Field` context |
 | `<ToggleGroupItem>` | `value` | `string` (required) | — | Item identifier |
 | `<ToggleGroupItem>` | `disabled` | `boolean` | — | Disable item |
 
@@ -1018,6 +1054,12 @@ const [value, setValue] = createSignal(['a'])
   <ToggleGroupItem value="ts" disabled>TypeScript</ToggleGroupItem>
 </ToggleGroup>
 
+// Intent + invalid
+<ToggleGroup intent="accent" invalid value={['all']}>
+  <ToggleGroupItem value="all">All</ToggleGroupItem>
+  <ToggleGroupItem value="mine">Mine</ToggleGroupItem>
+</ToggleGroup>
+
 // Sizes
 <ToggleGroup size="sm" value={['all']}>
   <ToggleGroupItem value="sm">SM</ToggleGroupItem>
@@ -1030,20 +1072,21 @@ const [value, setValue] = createSignal(['a'])
 
 ## FilterGroup
 
-A generic multi-select filter bar rendered as independent pill chips, backed by `@ark-ui/solid`'s `ToggleGroup`. An "All" chip is always visible beside the toggle chips. Selecting any chip clears "All"; clearing everything falls back to "All".
+A generic multi-select filter bar rendered as independent pill chips, built on the **`Button`** component (`variant`/`intent`). An "All" chip is always visible beside the toggle chips. Selecting any chip clears "All"; clearing everything falls back to "All".
+
+> **Design note:** FilterGroup renders its pills through `Button` (not `ToggleGroup`) to reuse Button's variant/intent styling and the neutral/outline/solid state language. The multi-select add/remove logic is reimplemented here instead of delegating to ToggleGroup's selection machinery. ToggleGroup still exists for consumers who want a plain segmented control.
 
 ### DOM structure
 
 ```html
 <div>                                                            <!-- outer wrapper -->
   <div class="balik-filter-group__group ...">                    <!-- full-width flex row (sticky when sticky prop set) -->
-    <button class="balik-filter-group__item ..."                 <!-- "All" pill (fixed) -->
-            data-state="on|off">
+    <button class="balik-button balik-button--solid ... pill">  <!-- "All" pill: Button, solid+default when active -->
       All
     </button>
-    <div class="balik-filter-group__list ...">                   <!-- ToggleGroup.Root: flex: 1 1 auto, hidden-scrollbar container -->
-      <button class="balik-filter-group__item ..."               <!-- ToggleGroup.Item pill -->
-              data-state="on|off">
+    <div class="balik-filter-group__list ...">                   <!-- flex: 1 1 auto, hidden-scrollbar container -->
+      <button class="balik-button balik-button--outline ... pill"   <!-- Button pill: outline+default when selected -->
+              data-state="on">
         Option
       </button>
       ...
@@ -1052,23 +1095,23 @@ A generic multi-select filter bar rendered as independent pill chips, backed by 
 </div>
 ```
 
-Every chip (the "All" button and each `ToggleGroup.Item`) is an independent rounded pill (`border-radius: var(--b-radius-round)`) with a `gap` between chips. Selected chips use a solid accent fill; unselected chips are outlined ghosts. The chips never wrap. The second-to-last chips live in their own scroll container (`.list`, `overflow-x: auto`, scrollbar hidden) which is placed next to the "All" chip in a larger full-width flex row (`.group`, `width: 100%; align-items: center`) — so the "All" chip stays fixed while the remaining chips slide horizontally. When the `sticky` prop is set, the whole row sticks to the top of the page while scrolling vertically.
+Every chip (the "All" button and each pill) is an independent rounded pill (`border-radius: var(--b-radius-round)`) with a `gap` between chips. The "All" chip uses `variant="solid" intent="default"` when active, `variant="outline" intent="neutral"` otherwise; the item pills use `variant="outline" intent="default"` when selected and `intent="neutral"` otherwise. The chips never wrap. The pills live in their own scroll container (`.list`, `overflow-x: auto`, scrollbar hidden) next to the "All" chip in a larger full-width flex row (`.group`, `width: 100%; align-items: center`) — so the "All" chip stays fixed while the remaining chips slide horizontally. When the `sticky` prop is set, the whole row sticks to the top of the page while scrolling vertically.
 
 ### Anatomy mapping
 
 | balik | base | Slot |
 |-------|------|------|
-| `<FilterGroup>` | `ToggleGroup` (ark) + `<button>` | `{children}` → — |
+| `<FilterGroup>` | `Button` × pills + `<button>` | `{children}` → — |
 
 ### Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `class` | `string` | — | CSS class for the outer wrapper `<div>` |
-| `groupClass` | `string` | — | CSS class for `<ToggleGroup>` |
-| `buttonClass` | `string` | — | CSS class for "All" button and all `ToggleGroup.Item` |
-| `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Size variant (passed to ToggleGroup, and cascaded to "All" button via CSS module wrapper) |
-| `items` | `{ value: string, label: string }[]` | `[]` | Array of filter options rendered as `ToggleGroup.Item` |
+| `groupClass` | `string` | — | CSS class for the pills scroll container |
+| `buttonClass` | `string` | — | CSS class applied to every pill (the "All" button and each item) |
+| `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Size variant (passed to every Button pill) |
+| `items` | `{ value: string, label: string, disabled?: boolean }[]` | `[]` | Array of filter options rendered as pills |
 | `allLabel` | `string` | `'All'` | Label text for the "All" button |
 | `value` | `string[]` | `[]` | Controlled selected values (`[]` = "All" active) |
 | `defaultValue` | `string[]` | `[]` | Initial selected values when uncontrolled (used when `value` is not provided) |
@@ -1154,6 +1197,8 @@ BottomSheet is a **free-form presentation layer** — exactly three parts: backd
 | `backdropBlur` | `boolean` | `true` | Apply backdrop blur |
 | `class` | `string` | — | Class for the sheet container |
 | `contentClass` | `string` | — | Class for the content container |
+
+> **Focus behavior:** while open, BottomSheet focus-traps its content via the shared `@zag-js/focus-trap` stack (`trapFocus`). When the sheet is opened inside a modal Dialog, activating the sheet's trap pauses the parent dialog's focus trap (Ark uses the same stack), and deactivating it resumes the dialog's trap. This keeps a portaled sheet's interactive content (e.g. a Select filter input) focusable on iOS. `initialFocus` is `false` (no auto-focus) and `allowOutsideClick` is `true` (backdrop tap still dismisses).
 
 ### Escape hatch
 
@@ -1935,8 +1980,8 @@ Multi-step wizard / onboarding component. Wraps Ark UI `Steps`. Uses `useStepsIt
   <div class="...completedContent...">                   <!-- Steps.CompletedContent -->
     All steps completed!
   </div>
-  <button class="...prevTrigger...">Previous</button>   <!-- Steps.PrevTrigger -->
-  <button class="...nextTrigger...">Next</button>       <!-- Steps.NextTrigger -->
+  <button class="balik-button balik-button--outline balik-button--neutral ...">Previous</button>  <!-- Steps.PrevTrigger → Button (outline/neutral/sm) -->
+  <button class="balik-button balik-button--solid balik-button--default ...">Next</button>       <!-- Steps.NextTrigger → Button (solid/default/sm) -->
 </div>
 ```
 
@@ -1952,9 +1997,11 @@ Multi-step wizard / onboarding component. Wraps Ark UI `Steps`. Uses `useStepsIt
 | `<StepsSeparator>` | `Steps.Separator` | connector line between steps |
 | `<StepsContent>` | `Steps.Content` | panel for a step |
 | `<StepsCompletedContent>` | `Steps.CompletedContent` | panel when all steps done |
-| `<StepsPrevTrigger>` | `Steps.PrevTrigger` | previous step button |
-| `<StepsNextTrigger>` | `Steps.NextTrigger` | next step button |
+| `<StepsPrevTrigger>` | `Steps.PrevTrigger` | previous step button — rendered through `Button` (`asChild`) |
+| `<StepsNextTrigger>` | `Steps.NextTrigger` | next step button — rendered through `Button` (`asChild`) |
 | `<StepsProgress>` | `Steps.Progress` | progress indicator |
+
+> **Note:** `StepsPrevTrigger` / `StepsNextTrigger` reuse the shared `Button` via `asChild`. Prev = `variant="outline" intent="neutral" size="sm"`; Next = `variant="solid" size="sm"`. Any extra props (e.g. `onClick`) pass through to the underlying button. `StepsTrigger` (the clickable step header) keeps its custom indicator+title markup and is **not** a Button.
 
 ### Props
 
@@ -2215,6 +2262,8 @@ The backdrop and sheet animation are handled by BottomSheet.
 | `placeholder` | `string` | `'Select Date'` | Trigger text when no value selected |
 | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Trigger size (same scale as `Input`) |
 | `disabled` | `boolean` | `false` | Disable the trigger button |
+| `invalid` | `boolean` | `false` | Danger border on trigger (also propagated from a parent `Field` context) |
+| `closeOnBackdrop` | `boolean` | `false` | Close on backdrop tap. Default `false` — the picker requires explicit Cancel/Confirm. When `true`, backdrop tap dismisses. |
 | `class` | `string` | — | Additional CSS class on trigger |
 
 ### Sizing
@@ -2505,7 +2554,7 @@ Small status label. No Ark UI dependency. Renders a `<span>` with optional leadi
 ### DOM structure
 
 ```html
-<span data-part="root" class="balik-badge balik-badge--solid ...">
+<span data-part="root" class="balik-badge balik-badge--subtle balik-badge--neutral balik-badge--md ...">
   <span data-part="dot" aria-hidden="true" />   <!-- when dot -->
   New
 </span>
@@ -2521,9 +2570,9 @@ Small status label. No Ark UI dependency. Renders a `<span>` with optional leadi
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `variant` | `'solid'` \| `'surface'` \| `'subtle'` \| `'outline'` | `'subtle'` | Fill style (4-variant matrix) |
+| `intent` | `'neutral'` \| `'accent'` \| `'danger'` \| `'success'` \| `'warning'` \| `'default'` \| `'info'` \| `'intent'` | `'default'` | Color intent. `default` maps to `neutral`; `info`/`intent` map to `accent` (legacy names still resolve). |
 | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` \| `'2xl'` | `'md'` | Size variant |
-| `intent` | `'default'` \| `'danger'` \| `'success'` \| `'warning'` \| `'info'` \| `'intent'` | `'default'` | Color intent |
-| `solid` | `boolean` | `true` | `true` = filled, `false` = outline |
 | `dot` | `boolean` | `false` | Show leading status dot |
 | `class` | `string` | — | Additional CSS class |
 | `children` | `JSX.Element` | — | Badge text/content |
@@ -2535,7 +2584,8 @@ import { Badge } from '@balikjs/mobile'
 
 <Badge>New</Badge>
 <Badge intent="danger" dot>Failed</Badge>
-<Badge intent="success" solid={false}>Verified</Badge>
+<Badge intent="success" variant="outline">Verified</Badge>
+<Badge intent="accent" variant="surface" dot>Online</Badge>
 <Badge size="sm">Beta</Badge>
 ```
 
@@ -2635,7 +2685,7 @@ Small label chip. No Ark UI dependency. Renders a `<span>` with optional trailin
 ### DOM structure
 
 ```html
-<span data-part="root" class="balik-tag balik-tag--solid ...">
+<span data-part="root" class="balik-tag balik-tag--subtle balik-tag--neutral balik-tag--sm ...">
   React
   <button type="button" data-part="close" class="...close ..." aria-label="Close">×</button>
 </span>
@@ -2651,8 +2701,8 @@ Small label chip. No Ark UI dependency. Renders a `<span>` with optional trailin
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `variant` | `'solid'` \| `'outline'` | `'solid'` | Fill style |
-| `intent` | `'default'` \| `'success'` \| `'warning'` \| `'danger'` \| `'info'` | `'default'` | Color intent |
+| `variant` | `'solid'` \| `'surface'` \| `'subtle'` \| `'outline'` | `'subtle'` | Fill style (4-variant matrix) |
+| `intent` | `'neutral'` \| `'accent'` \| `'danger'` \| `'success'` \| `'warning'` \| `'default'` \| `'info'` | `'default'` | Color intent. `default` maps to `neutral`; `info` maps to `accent` (legacy names still resolve). |
 | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` \| `'2xl'` | `'sm'` | Size variant |
 | `closable` | `boolean` | `false` | Show trailing × close button |
 | `onClose` | `() => void` | — | Called when the close button is clicked (click is `stopPropagation`-ed) |
@@ -2676,6 +2726,7 @@ const [tags, setTags] = createSignal(['React', 'Solid'])
 
 <Tag intent="success">Done</Tag>
 <Tag intent="danger" variant="outline">Expired</Tag>
+<Tag intent="accent" variant="surface">New</Tag>
 ```
 
 ---

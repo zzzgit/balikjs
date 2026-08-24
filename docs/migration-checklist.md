@@ -42,7 +42,7 @@ Status legend: ✅ done · 🔲 open · ⚠️ partial
 | 21 | **Dead-token cleanup** | `--color-disabled-bg` unused by components; `--b-text-primary`/`--b-pressed`/`--b-pressed-accent` are vocabulary-only aliases. | ✅ |
 | 22 | **CloseButton `data-part` override** | `data-part="root"` is set after `{...rest}`, silently swallowing a consumer-supplied `data-part` (e.g. Tag's `close`). Reorder or document. | ✅ |
 | 23 | **Steps nav triggers** | Hand-rolled buttons; consider reusing `Button` (`variant`/`intent`) for consistency. | ✅ |
-| 24 | **Docs** | `color-specification.md` / `architecture-design.md` / `component-anatomy.md` don't cover the semantic layer, variant matrix, alpha disabled/scrim tokens, or the Button/Badge/Tag/FilterGroup/SelectPc/ToggleGroup APIs. | 🔲 |
+| 24 | **Docs** | `color-specification.md` / `architecture-design.md` / `component-anatomy.md` don't cover the semantic layer, variant matrix, alpha disabled/scrim tokens, or the Button/Badge/Tag/FilterGroup/SelectPc/ToggleGroup APIs. | ✅ |
 
 ---
 
