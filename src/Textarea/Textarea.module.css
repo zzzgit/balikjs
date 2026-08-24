@@ -16,11 +16,11 @@
     color var(--b-transition-fast);
   resize: vertical;
 
-  --_color-border: var(--color-neutral-7);
+  --_color-border: var(--b-border-strong);
 }
 
 .base::placeholder {
-  color: var(--color-disabled-fg);
+  color: var(--b-text-subtle);
 }
 
 .base:disabled {

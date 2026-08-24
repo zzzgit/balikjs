@@ -25,14 +25,14 @@
   width: 100%;
   height: 4px;
   border-radius: 2px;
-  background-color: var(--color-neutral-7);
+  background-color: var(--b-border-strong);
 }
 
 .range {
   position: absolute;
   height: 100%;
   border-radius: 2px;
-  background-color: var(--color-accent-9);
+  background-color: var(--b-accent-solid-bg);
 }
 
 .thumb {
@@ -48,7 +48,7 @@
 }
 
 .thumb:focus-visible {
-  box-shadow: 0 0 0 3px var(--color-accent-3);
+  box-shadow: 0 0 0 3px var(--b-accent-subtle-bg);
 }
 
 .indicator {

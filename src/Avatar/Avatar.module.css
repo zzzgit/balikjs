@@ -5,7 +5,7 @@
   justify-content: center;
   flex-shrink: 0;
   border-radius: 50%;
-  background-color: var(--color-accent-3);
+  background-color: var(--b-accent-subtle-bg);
   color: var(--color-accent-11);
   font-family: inherit;
   font-weight: var(--b-font-weight-semibold);

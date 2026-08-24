@@ -55,7 +55,7 @@
   font-size: var(--b-text-caption-size);
   font-weight: var(--b-text-caption-weight);
   line-height: var(--b-text-caption-line-height);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
 }
 
 .close {

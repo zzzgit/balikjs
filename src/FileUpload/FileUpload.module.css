@@ -7,7 +7,7 @@
 .label {
   font-size: var(--b-comp-font-size-sm);
   font-weight: var(--b-font-weight-medium);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
 }
 
 .dropzone {
@@ -17,7 +17,7 @@
   justify-content: center;
   gap: var(--b-spacing-sm);
   padding: var(--b-spacing-xl);
-  border: 2px dashed var(--color-neutral-7);
+  border: 2px dashed var(--b-border-strong);
   border-radius: var(--b-radius-l2-md);
   background-color: var(--b-surface);
   cursor: pointer;
@@ -53,7 +53,7 @@
 
 .dropzoneText {
   font-size: var(--b-font-size-sm);
-  color: var(--color-neutral-9);
+  color: var(--b-text-subtle);
   text-align: center;
 }
 
@@ -97,7 +97,7 @@
 .itemPreviewFallback {
   width: 20px;
   height: 20px;
-  color: var(--color-neutral-9);
+  color: var(--b-text-subtle);
 }
 
 .itemInfo {
@@ -115,7 +115,7 @@
 
 .itemSizeText {
   font-size: var(--b-font-size-xs);
-  color: var(--color-neutral-9);
+  color: var(--b-text-subtle);
   margin-top: var(--b-spacing-xxs);
 }
 
@@ -128,7 +128,7 @@
   flex-shrink: 0;
   border: none;
   background: none;
-  color: var(--color-neutral-9);
+  color: var(--b-text-subtle);
   cursor: pointer;
   border-radius: var(--b-radius-l1-md);
   padding: 0;
@@ -155,7 +155,7 @@
   padding: var(--b-spacing-sm) var(--b-spacing-md);
   border: 1px solid var(--color-accent-7);
   border-radius: var(--b-radius-l2-md);
-  background-color: var(--color-accent-9);
+  background-color: var(--b-accent-solid-bg);
   color: var(--b-bg);
   font-size: var(--b-font-size-sm);
   font-weight: var(--b-font-weight-medium);
@@ -185,10 +185,10 @@
   align-items: center;
   gap: var(--b-spacing-xs);
   padding: var(--b-spacing-sm) var(--b-spacing-md);
-  border: 1px solid var(--color-neutral-7);
+  border: 1px solid var(--b-border-strong);
   border-radius: var(--b-radius-l2-md);
   background-color: var(--b-surface);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
   font-size: var(--b-font-size-sm);
   cursor: pointer;
   transition: border-color var(--b-transition-fast),

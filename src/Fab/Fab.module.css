@@ -6,7 +6,7 @@
   height: 56px;
   border: none;
   border-radius: 50%;
-  background-color: var(--color-accent-9);
+  background-color: var(--b-accent-solid-bg);
   color: var(--b-bg);
   box-shadow: var(--b-shadow-md);
   cursor: pointer;
@@ -73,7 +73,7 @@
 }
 
 .item:active {
-  background-color: var(--color-neutral-11);
+  background-color: var(--b-text-secondary);
 }
 
 .itemIcon {

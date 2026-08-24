@@ -14,7 +14,7 @@
 
 .range {
   height: 100%;
-  background-color: var(--color-accent-9);
+  background-color: var(--b-accent-solid-bg);
   border-radius: 999px;
   transition: width var(--b-transition-normal);
 }
@@ -41,13 +41,13 @@
 
 .label {
   font-size: var(--b-font-size-sm);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
   font-weight: var(--b-font-weight-medium);
 }
 
 .valueText {
   font-size: var(--b-font-size-sm);
-  color: var(--color-neutral-9);
+  color: var(--b-text-subtle);
 }
 
 .sizeXs .track,

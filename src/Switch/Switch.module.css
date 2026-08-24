@@ -20,12 +20,12 @@
   height: var(--_sw-track-height, var(--b-comp-secondary-height-md));
   flex-shrink: 0;
   border-radius: var(--_sw-track-radius, calc(var(--b-comp-secondary-height-md) / 2));
-  background-color: var(--color-neutral-7);
+  background-color: var(--b-border-strong);
   transition: background-color var(--b-transition-fast);
 }
 
 .control[data-state="checked"] {
-  background-color: var(--color-accent-9);
+  background-color: var(--b-accent-solid-bg);
 }
 
 .root[data-invalid] .control {

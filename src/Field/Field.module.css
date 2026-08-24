@@ -15,7 +15,7 @@
 .label {
   font-size: var(--b-font-size-sm);
   font-weight: var(--b-font-weight-medium);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
 }
 
 .compactLabel {
@@ -45,7 +45,7 @@
 
 .helperText {
   font-size: var(--b-font-size-xs);
-  color: var(--color-neutral-9);
+  color: var(--b-text-subtle);
   margin: 0;
   flex-basis: 100%;
 }

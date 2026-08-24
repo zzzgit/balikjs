@@ -13,7 +13,7 @@
 
 .control {
   height: var(--_sp-height);
-  border: 1px solid var(--color-neutral-7);
+  border: 1px solid var(--b-border-strong);
   border-radius: var(--b-radius-l2-md);
   background-color: var(--b-surface);
   color: var(--b-fg);
@@ -29,7 +29,7 @@
   left: 12%;
   right: 12%;
   bottom: 16px;
-  border-top: 1px solid var(--color-neutral-6);
+  border-top: 1px solid var(--b-border);
   pointer-events: none;
 }
 
@@ -38,10 +38,10 @@
   align-items: center;
   justify-content: center;
   padding: var(--b-comp-padding-y-sm) var(--b-comp-padding-x-md);
-  border: 1px solid var(--color-neutral-7);
+  border: 1px solid var(--b-border-strong);
   border-radius: var(--b-radius-l1-md);
   background-color: var(--b-surface);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
   font-size: var(--b-comp-font-size-sm);
   font-weight: var(--b-font-weight-medium);
   font-family: inherit;

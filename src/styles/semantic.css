@@ -1,0 +1,52 @@
+/*
+ * Semantic token layer.
+ *
+ * Sits between the raw palette steps (theme.css / color.css) and the
+ * components. Components reference semantics (--b-border, --b-text-secondary,
+ * --b-accent-solid-bg, …) rather than raw steps, so a style survives wherever
+ * it is mounted and dark mode flips everything consistently.
+ *
+ * Hierarchy:
+ *   - backgrounds  page → panel → control (container-aware)
+ *   - text         primary → secondary → subtle
+ *   - borders      --b-border (subtle) → --b-border-strong
+ *   - disabled     uniform --b-disabled-opacity fade; the gray aliases are
+ *                  alpha so they read identically over any background
+ *
+ * Modeled on Park UI / Radix Themes.
+ */
+
+:root {
+  /* === Background hierarchy (container-aware) === */
+  --b-bg-page: var(--color-neutral-1);        /* app page background */
+  --b-bg-panel: var(--color-neutral-2);       /* cards, sheets, popovers, dialogs */
+  --b-bg-control: var(--color-neutral-3);     /* form controls, raised controls */
+  --b-bg-control-hover: var(--color-neutral-4);
+
+  /* Back-compat aliases (color.css) resolve through the hierarchy above:
+     --b-bg → --b-bg-page, --b-surface → --b-bg-panel, etc. */
+
+  /* === Text hierarchy === */
+  --b-text-primary: var(--color-neutral-12);
+  --b-text-secondary: var(--color-neutral-11);
+  --b-text-subtle: var(--color-neutral-9);
+
+  /* === Border hierarchy === */
+  --b-border: var(--color-neutral-6);
+  --b-border-strong: var(--color-neutral-7);
+
+  /* === Accent fills / tints === */
+  --b-accent-solid-bg: var(--color-accent-9);
+  --b-accent-solid-fg: var(--b-bg-page);
+  --b-accent-subtle-bg: var(--color-accent-3);
+  --b-accent-subtle-fg: var(--color-accent-11);
+
+  /* === Pressed / active state (touch) — aliases === */
+  --b-pressed: var(--b-color-pressed);
+  --b-pressed-accent: var(--b-color-pressed-accent);
+
+  /* === Disabled — uniform 50% opacity fade ===
+     Applied on top of any variant so disabled stays visually distinct from
+     the muted text tokens and each intent keeps its hue. */
+  --b-disabled-opacity: 0.5;
+}

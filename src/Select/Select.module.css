@@ -24,17 +24,17 @@
   color: var(--b-fg);
   background-color: var(--b-surface);
 
-  --_color-border: var(--color-neutral-7);
+  --_color-border: var(--b-border-strong);
   --_trigger-border-color: var(--_color-border);
 }
 
 .triggerBase:active:not(:disabled) {
   background-color: var(--b-color-pressed-accent);
-  border-color: var(--color-accent-9);
+  border-color: var(--b-accent-solid-bg);
 }
 
 .triggerBase[data-placeholder-shown] {
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
 }
 
 .triggerBase:disabled {
@@ -106,7 +106,7 @@
   width: 100%;
   height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--color-neutral-6);
+  border: 1px solid var(--b-border);
   border-radius: var(--b-radius-l1-md);
   font-size: var(--b-comp-font-size-md);
   font-family: inherit;
@@ -121,7 +121,7 @@
 }
 
 .filterInput::placeholder {
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
 }
 
 .list {
@@ -157,7 +157,7 @@
 .list :global([data-part="item"][data-state="checked"]) {
   color: var(--color-accent-11);
   font-weight: var(--b-font-weight-semibold);
-  background-color: var(--color-accent-3);
+  background-color: var(--b-accent-subtle-bg);
 }
 
 .list :global([data-part="item"][data-state="checked"]::after) {

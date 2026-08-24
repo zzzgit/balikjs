@@ -1,5 +1,5 @@
 .base {
-  color: var(--color-accent-9);
+  color: var(--b-accent-solid-bg);
   animation: spinner-spin 0.6s linear infinite;
 }
 

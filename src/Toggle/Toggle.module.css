@@ -3,10 +3,10 @@
   align-items: center;
   justify-content: center;
   padding: var(--b-spacing-sm) var(--b-spacing-md);
-  border: 1px solid var(--color-neutral-7);
+  border: 1px solid var(--b-border-strong);
   border-radius: var(--b-radius-l1-md);
   background-color: var(--b-surface);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
   font-size: var(--b-font-size-sm);
   font-weight: var(--b-font-weight-medium);
   cursor: pointer;
@@ -27,7 +27,7 @@
 }
 
 .root[data-pressed] {
-  background-color: var(--color-accent-9);
+  background-color: var(--b-accent-solid-bg);
   border-color: var(--color-accent-8);
   color: var(--b-bg);
 }

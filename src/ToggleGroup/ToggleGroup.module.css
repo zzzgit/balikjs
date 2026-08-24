@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid var(--color-neutral-7);
+  border: 1px solid var(--b-border-strong);
   font-family: inherit;
   background-color: var(--b-surface);
   color: var(--b-fg);
@@ -35,7 +35,7 @@
 }
 
 .item[data-state="on"] {
-  background-color: var(--color-accent-9);
+  background-color: var(--b-accent-solid-bg);
   border-color: var(--color-accent-8);
   color: var(--b-bg);
 }

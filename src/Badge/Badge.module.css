@@ -64,9 +64,9 @@
 /* ── Intent: solid ── */
 
 .solidDefault {
-  --_badge-bg: var(--color-neutral-7);
+  --_badge-bg: var(--b-border-strong);
   --_badge-fg: var(--b-fg);
-  --_badge-border: var(--color-neutral-7);
+  --_badge-border: var(--b-border-strong);
 }
 
 .solidDanger {
@@ -94,16 +94,16 @@
 }
 
 .solidIntent {
-  --_badge-bg: var(--color-accent-3);
+  --_badge-bg: var(--b-accent-subtle-bg);
   --_badge-fg: var(--color-accent-11);
-  --_badge-border: var(--color-accent-3);
+  --_badge-border: var(--b-accent-subtle-bg);
 }
 
 /* ── Intent: outline ── */
 
 .outlineDefault {
-  --_badge-fg: var(--color-neutral-11);
-  --_badge-border: var(--color-neutral-7);
+  --_badge-fg: var(--b-text-secondary);
+  --_badge-border: var(--b-border-strong);
 }
 
 .outlineDanger {

@@ -24,7 +24,7 @@ function StarHalf() {
       <defs>
         <linearGradient id="half-gradient" x1="0" x2="1" y1="0" y2="0">
           <stop offset="50%" stop-color="currentColor" />
-          <stop offset="50%" stop-color="var(--color-neutral-6)" />
+          <stop offset="50%" stop-color="var(--b-border)" />
         </linearGradient>
       </defs>
       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" fill="url(#half-gradient)" />

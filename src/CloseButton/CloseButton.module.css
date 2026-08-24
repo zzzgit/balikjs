@@ -6,7 +6,7 @@
   border: none;
   border-radius: var(--b-radius-l1-md);
   background: transparent;
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
   cursor: pointer;
   transition:
     color var(--b-transition-fast),

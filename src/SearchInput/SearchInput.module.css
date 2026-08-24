@@ -1,5 +1,5 @@
 .icon {
-  color: var(--color-disabled-fg);
+  color: var(--b-text-subtle);
 }
 
 .clear {
@@ -11,7 +11,7 @@
   background: none;
   padding: 0;
   border-radius: var(--b-radius-l1-sm);
-  color: var(--color-disabled-fg);
+  color: var(--b-text-subtle);
 }
 
 .clear:active {

@@ -58,12 +58,12 @@
 }
 
 .intentDefault {
-  --_color-solid: var(--color-accent-9);
+  --_color-solid: var(--b-accent-solid-bg);
   --_color-solid-active: var(--color-accent-8);
-  --_color-border: var(--color-accent-9);
+  --_color-border: var(--b-accent-solid-bg);
   --_color-border-active: var(--color-accent-10);
-  --_color-tint-bg: var(--color-accent-3);
-  --_spinner: var(--color-accent-9);
+  --_color-tint-bg: var(--b-accent-subtle-bg);
+  --_spinner: var(--b-accent-solid-bg);
 }
 
 .intentDanger {

@@ -13,7 +13,7 @@
     border-color var(--b-transition-fast),
     color var(--b-transition-fast);
 
-  --_color-border: var(--color-neutral-7);
+  --_color-border: var(--b-border-strong);
 }
 
 .input {
@@ -32,14 +32,14 @@
 }
 
 .input::placeholder {
-  color: var(--color-disabled-fg);
+  color: var(--b-text-subtle);
 }
 
 .affix {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  color: var(--color-disabled-fg);
+  color: var(--b-text-subtle);
   user-select: none;
 }
 
@@ -75,7 +75,7 @@
   background: none;
   border: none;
   border-radius: var(--b-radius-l1-sm);
-  color: var(--color-disabled-fg);
+  color: var(--b-text-subtle);
   cursor: pointer;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .passwordToggle:focus-visible {
-  outline: 2px solid var(--color-accent-9);
+  outline: 2px solid var(--b-accent-solid-bg);
   outline-offset: 1px;
 }
 

@@ -11,7 +11,7 @@
     color var(--b-transition-fast),
     border-color var(--b-transition-fast);
 
-  --_current-bg: var(--color-accent-9);
+  --_current-bg: var(--b-accent-solid-bg);
   --_current-fg: var(--color-accent-11);
   --_current-border: var(--color-accent-8);
 }
@@ -29,7 +29,7 @@
 }
 
 .intentDefault {
-  --_current-bg: var(--color-neutral-7);
+  --_current-bg: var(--b-border-strong);
   --_current-fg: var(--b-fg);
   --_current-border: var(--color-accent-8);
 }

@@ -8,7 +8,7 @@
   font-family: inherit;
   cursor: pointer;
   outline: none;
-  color: var(--color-disabled-fg);
+  color: var(--b-text-subtle);
   background-color: transparent;
   user-select: none;
   touch-action: manipulation;
@@ -19,7 +19,7 @@
 @media (hover: hover) {
   .base:hover {
     color: var(--b-fg);
-    background-color: var(--color-neutral-6);
+    background-color: var(--b-border);
   }
 }
 

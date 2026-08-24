@@ -9,16 +9,16 @@
 :root {
   /* App background — Radix step 1 (the most recessive color in both modes;
      the neutral scale flips automatically in dark mode via the dark imports). */
-  --b-bg: var(--color-neutral-1);
+  --b-bg: var(--b-bg-page);
   --b-fg: var(--color-neutral-12);
 
   /* Surfaces (Radix semantic steps, consistent across light/dark):
      step 2 = subtle surface (cards, sheets, panels, popovers)
      step 3 = raised controls (solid inputs, toggles, chips)
      step 4 = hover/focus of raised controls */
-  --b-surface: var(--color-neutral-2);
-  --b-surface-raised: var(--color-neutral-3);
-  --b-surface-raised-hover: var(--color-neutral-4);
+  --b-surface: var(--b-bg-panel);
+  --b-surface-raised: var(--b-bg-control);
+  --b-surface-raised-hover: var(--b-bg-control-hover);
 
   /* Pressed-state feedback (touch): rows/items vs. controls */
   --b-color-pressed: var(--b-surface-raised);        /* tappable rows, list items */
@@ -56,6 +56,20 @@
   --color-danger-11: var(--red-11);
   --color-danger-12: var(--red-12);
 
+  /* Danger alpha (red) */
+  --color-danger-alpha-1: var(--red-a1);
+  --color-danger-alpha-2: var(--red-a2);
+  --color-danger-alpha-3: var(--red-a3);
+  --color-danger-alpha-4: var(--red-a4);
+  --color-danger-alpha-5: var(--red-a5);
+  --color-danger-alpha-6: var(--red-a6);
+  --color-danger-alpha-7: var(--red-a7);
+  --color-danger-alpha-8: var(--red-a8);
+  --color-danger-alpha-9: var(--red-a9);
+  --color-danger-alpha-10: var(--red-a10);
+  --color-danger-alpha-11: var(--red-a11);
+  --color-danger-alpha-12: var(--red-a12);
+
   /* Success (green) */
   --color-success-1: var(--green-1);
   --color-success-2: var(--green-2);
@@ -69,6 +83,20 @@
   --color-success-10: var(--green-10);
   --color-success-11: var(--green-11);
   --color-success-12: var(--green-12);
+
+  /* Success alpha (green) */
+  --color-success-alpha-1: var(--green-a1);
+  --color-success-alpha-2: var(--green-a2);
+  --color-success-alpha-3: var(--green-a3);
+  --color-success-alpha-4: var(--green-a4);
+  --color-success-alpha-5: var(--green-a5);
+  --color-success-alpha-6: var(--green-a6);
+  --color-success-alpha-7: var(--green-a7);
+  --color-success-alpha-8: var(--green-a8);
+  --color-success-alpha-9: var(--green-a9);
+  --color-success-alpha-10: var(--green-a10);
+  --color-success-alpha-11: var(--green-a11);
+  --color-success-alpha-12: var(--green-a12);
 
   /* Warning (amber) */
   --color-warning-1: var(--amber-1);
@@ -84,6 +112,20 @@
   --color-warning-11: var(--amber-11);
   --color-warning-12: var(--amber-12);
 
+  /* Warning alpha (amber) */
+  --color-warning-alpha-1: var(--amber-a1);
+  --color-warning-alpha-2: var(--amber-a2);
+  --color-warning-alpha-3: var(--amber-a3);
+  --color-warning-alpha-4: var(--amber-a4);
+  --color-warning-alpha-5: var(--amber-a5);
+  --color-warning-alpha-6: var(--amber-a6);
+  --color-warning-alpha-7: var(--amber-a7);
+  --color-warning-alpha-8: var(--amber-a8);
+  --color-warning-alpha-9: var(--amber-a9);
+  --color-warning-alpha-10: var(--amber-a10);
+  --color-warning-alpha-11: var(--amber-a11);
+  --color-warning-alpha-12: var(--amber-a12);
+
   /* Neutral Alpha Overlay (used for shadows/elevation) */
   --color-neutral-alpha-1: var(--mauve-a1);
   --color-neutral-alpha-2: var(--mauve-a2);
@@ -98,14 +140,13 @@
   --color-neutral-alpha-11: var(--mauve-a11);
   --color-neutral-alpha-12: var(--mauve-a12);
 
-  /* Disabled State — uniform 50% opacity fade applied on top of any variant,
-     so disabled stays visually distinct from muted styles and each intent
-     keeps its hue. The gray aliases below remain for muted text and demo
-     borders. */
+  /* Disabled State — uniform 50% opacity fade applied on top of any variant.
+     The gray aliases are alpha-based so they read identically over any
+     background (page, panel, sheet). */
   --b-disabled-opacity: 0.5;
-  --color-disabled-bg: var(--b-surface-raised);
-  --color-disabled-fg: var(--color-neutral-9);
-  --color-disabled-border: var(--color-neutral-7);
+  --color-disabled-bg: var(--color-neutral-alpha-3);
+  --color-disabled-fg: var(--color-neutral-alpha-8);
+  --color-disabled-border: var(--color-neutral-alpha-7);
 
   /* Focus State */
   --color-focus-bg: var(--b-surface-raised-hover);

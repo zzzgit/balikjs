@@ -22,7 +22,7 @@
   justify-content: center;
   flex-shrink: 0;
   border-radius: var(--_ctrl-radius, var(--b-radius-l1-md));
-  border: 1px solid var(--color-neutral-7);
+  border: 1px solid var(--b-border-strong);
   background-color: var(--b-surface);
   color: transparent;
   transition: background-color var(--b-transition-fast),
@@ -33,7 +33,7 @@
 
 .control[data-state="checked"],
 .control[data-state="indeterminate"] {
-  background-color: var(--color-accent-9);
+  background-color: var(--b-accent-solid-bg);
   border-color: var(--color-accent-8);
   color: var(--b-bg);
 }
@@ -50,7 +50,7 @@
 
 .control:active:not([data-disabled]) {
   background-color: var(--b-color-pressed-accent);
-  border-color: var(--color-accent-9);
+  border-color: var(--b-accent-solid-bg);
 }
 
 .indicator {

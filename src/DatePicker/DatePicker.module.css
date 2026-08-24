@@ -5,7 +5,7 @@
   padding: var(--_pad-y, var(--b-comp-padding-y-md)) var(--_pad-x, var(--b-comp-padding-x-md));
   padding-right: calc(var(--_pad-x, var(--b-comp-padding-x-md)) + 24px);
   background-color: var(--b-surface);
-  border: 1px solid var(--color-neutral-7);
+  border: 1px solid var(--b-border-strong);
   border-radius: var(--_border-radius, var(--b-radius-l1-md));
   color: var(--b-fg);
   font-size: var(--b-comp-font-size-md);
@@ -71,7 +71,7 @@
 
 .trigger:active:not(:disabled) {
   background-color: var(--b-color-pressed-accent);
-  border-color: var(--color-accent-9);
+  border-color: var(--b-accent-solid-bg);
 }
 
 .trigger:disabled,
@@ -97,7 +97,7 @@
 }
 
 .triggerPlaceholder {
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
 }
 
 .triggerIcon {
@@ -105,7 +105,7 @@
   right: var(--_pad-x, var(--b-comp-padding-x-md));
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
   pointer-events: none;
 }
 
@@ -125,7 +125,7 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--b-container-padding-md);
-  border-bottom: 1px solid var(--color-neutral-6);
+  border-bottom: 1px solid var(--b-border);
   flex-shrink: 0;
   position: sticky;
   top: 0;
@@ -169,7 +169,7 @@
   font-size: var(--b-text-caption-size);
   font-weight: var(--b-text-caption-weight);
   line-height: var(--b-text-caption-line-height);
-  color: var(--color-neutral-11);
+  color: var(--b-text-secondary);
   margin: 0;
   padding: 8px 0 0;
 }
