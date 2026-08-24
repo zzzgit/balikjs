@@ -1,6 +1,7 @@
 import { splitProps, mergeProps, createContext, useContext, createSignal, onMount, onCleanup } from 'solid-js'
 import { Steps as ArkSteps, useStepsItemContext } from '@ark-ui/solid'
 import { Check } from 'lucide-solid'
+import { Button } from '../Button/Button.jsx'
 import { bem } from '../utils/bem.js'
 import { cn } from '../utils/cn.js'
 import styles from './Steps.module.css'
@@ -133,7 +134,14 @@ function StepsPrevTrigger(props) {
   const [local, rest] = splitProps(props, ['class', 'children'])
 
   return (
-    <ArkSteps.PrevTrigger {...rest} class={cn(styles.prevTrigger, local.class)}>
+    <ArkSteps.PrevTrigger
+      asChild={Button}
+      variant="outline"
+      intent="neutral"
+      size="sm"
+      class={cn(styles.navTrigger, local.class)}
+      {...rest}
+    >
       {local.children || 'Previous'}
     </ArkSteps.PrevTrigger>
   )
@@ -143,7 +151,13 @@ function StepsNextTrigger(props) {
   const [local, rest] = splitProps(props, ['class', 'children'])
 
   return (
-    <ArkSteps.NextTrigger {...rest} class={cn(styles.nextTrigger, local.class)}>
+    <ArkSteps.NextTrigger
+      asChild={Button}
+      variant="solid"
+      size="sm"
+      class={cn(styles.navTrigger, local.class)}
+      {...rest}
+    >
       {local.children || 'Next'}
     </ArkSteps.NextTrigger>
   )

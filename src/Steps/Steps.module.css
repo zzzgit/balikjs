@@ -110,38 +110,9 @@
   gap: var(--b-spacing-sm);
 }
 
-.prevTrigger,
-.nextTrigger {
-  padding: var(--b-spacing-sm) var(--b-spacing-md);
-  border: 1px solid var(--b-border-strong);
-  border-radius: var(--b-radius-l2-md);
-  background-color: var(--b-surface);
-  color: var(--b-text-secondary);
-  font-size: var(--b-font-size-sm);
-  font-weight: var(--b-font-weight-medium);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color var(--b-transition-fast);
-}
-
-.prevTrigger:active:not(:disabled) {
-  background-color: var(--b-color-pressed-accent);
-}
-
-.nextTrigger {
-  background-color: var(--b-accent-solid-bg);
-  border-color: var(--color-accent-8);
-  color: var(--b-bg);
-}
-
-.nextTrigger:active:not(:disabled) {
-  background-color: var(--color-accent-8);
-}
-
-.prevTrigger:disabled,
-.nextTrigger:disabled {
-  opacity: var(--b-disabled-opacity);
-  cursor: not-allowed;
+.navTrigger {
+  /* Steps nav reuses the shared Button; this class is reserved for
+     layout-level overrides (e.g. flex sizing) without restyling the button. */
 }
 
 /* Vertical layout */
