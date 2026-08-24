@@ -18,11 +18,18 @@ const triggerSizes = {
   xl: styles.triggerSizeXl,
 }
 
+const triggerIntents = {
+  default: null,
+  neutral: styles.triggerIntentNeutral,
+  accent: styles.triggerIntentAccent,
+}
+
 const DEFAULT_PROPS = {
   variant: 'outline',
   size: 'md',
   disabled: false,
   invalid: false,
+  intent: 'default',
   filter: false,
 }
 
@@ -30,6 +37,7 @@ const DEFAULT_PROPS = {
  * @param {import('solid-js').JSX.HTMLAttributes<HTMLDivElement> & {
  *   variant?: 'outline'
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+ *   intent?: 'default' | 'neutral' | 'accent'
  *   collection?: import('@ark-ui/solid').ListCollection<{ label: string, value: string, disabled?: boolean }>
  *   placeholder?: string
  *   disabled?: boolean
@@ -43,7 +51,7 @@ export function SelectPc(props) {
   const userOnOpenChange = merged.onOpenChange
   const [local, rest] = splitProps(
     merged,
-    ['variant', 'size', 'class', 'collection', 'placeholder', 'disabled', 'invalid', 'filter', 'filterPlaceholder', 'defaultValue'],
+    ['variant', 'size', 'class', 'collection', 'placeholder', 'disabled', 'invalid', 'intent', 'filter', 'filterPlaceholder', 'defaultValue'],
   )
 
   const [keyword, setKeyword] = createSignal('')
@@ -75,10 +83,11 @@ export function SelectPc(props) {
       <ArkSelect.Control>
         <ArkSelect.Trigger
           class={cn(
-            bem('balik-select', local.variant, local.size),
+            bem('balik-select', local.variant, local.intent, local.size),
             styles.triggerBase,
             triggerVariants[local.variant],
             triggerSizes[local.size],
+            triggerIntents[local.intent],
             local.invalid && styles.invalid,
             local.class,
           )}

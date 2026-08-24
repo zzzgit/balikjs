@@ -1,6 +1,20 @@
 .root {
   display: inline-flex;
   gap: 0;
+  --_tg-border: var(--b-border-strong);
+}
+
+/* Intent controls the segmented-control outline and inter-item dividers. */
+.intentNeutral {
+  --_tg-border: var(--b-neutral-outline-border);
+}
+
+.intentAccent {
+  --_tg-border: var(--b-accent-outline-border);
+}
+
+.invalid {
+  --_tg-border: var(--b-danger-outline-border) !important;
 }
 
 .item {
@@ -8,7 +22,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid var(--b-border-strong);
+  border: 1px solid var(--_tg-border);
   font-family: inherit;
   background-color: var(--b-surface);
   color: var(--b-fg);
@@ -25,7 +39,7 @@
 }
 
 .item:not([disabled]):active {
-  background-color: var(--color-accent-4);
+  background-color: var(--b-accent-subtle-bg-active);
 }
 
 .item[aria-disabled="true"],
@@ -41,8 +55,8 @@
 }
 
 .item[data-state="on"]:not([disabled]):active {
-  background-color: var(--color-accent-10);
-  border-color: var(--color-accent-10);
+  background-color: var(--b-accent-solid-bg-hover);
+  border-color: var(--b-accent-solid-bg-hover);
 }
 
 .root .item:first-child {

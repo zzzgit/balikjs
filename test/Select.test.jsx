@@ -61,6 +61,13 @@ describe('SelectPc', () => {
     const button = trigger.closest('button')
     expect(button.classList.contains(pcStyles.invalid)).toBe(true)
   })
+
+  it('applies intent class', () => {
+    render(() => <SelectPc collection={collection} intent="neutral" placeholder="neutral" />)
+    const trigger = screen.getByText('neutral')
+    const button = trigger.closest('button')
+    expect(button.classList.contains(pcStyles.triggerIntentNeutral)).toBe(true)
+  })
 })
 
 describe('Select', () => {

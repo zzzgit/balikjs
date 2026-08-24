@@ -63,7 +63,7 @@
 
 .copied:active {
   color: var(--color-success-9);
-  background-color: var(--color-success-3);
+  background-color: var(--b-success-subtle-bg);
 }
 
 .sizeXs {

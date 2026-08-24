@@ -81,21 +81,21 @@
 }
 
 .intentInfo {
-  --_alert-tint: var(--color-info-3);
+  --_alert-tint: var(--b-accent-subtle-bg);
   --_alert-accent: var(--color-info-9);
 }
 
 .intentSuccess {
-  --_alert-tint: var(--color-success-3);
+  --_alert-tint: var(--b-success-subtle-bg);
   --_alert-accent: var(--color-success-9);
 }
 
 .intentWarning {
-  --_alert-tint: var(--color-warning-3);
+  --_alert-tint: var(--b-warning-subtle-bg);
   --_alert-accent: var(--color-warning-9);
 }
 
 .intentDanger {
-  --_alert-tint: var(--color-danger-3);
+  --_alert-tint: var(--b-danger-subtle-bg);
   --_alert-accent: var(--color-danger-9);
 }

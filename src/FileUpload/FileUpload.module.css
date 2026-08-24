@@ -41,7 +41,7 @@
 .dropzoneIcon {
   width: 32px;
   height: 32px;
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
 }
 
 .dropzoneText {
@@ -100,7 +100,7 @@
 
 .itemName {
   font-size: var(--b-font-size-sm);
-  color: var(--color-neutral-12);
+  color: var(--b-text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -131,7 +131,7 @@
 
 .itemDeleteTrigger:active {
   color: var(--color-danger-9);
-  background-color: var(--color-danger-3);
+  background-color: var(--b-danger-subtle-bg);
 }
 
 .trigger {
@@ -177,7 +177,7 @@
 }
 
 .clearTrigger:active {
-  border-color: var(--color-danger-7);
+  border-color: var(--b-danger-outline-border);
   color: var(--color-danger-9);
 }
 

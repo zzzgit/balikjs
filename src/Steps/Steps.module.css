@@ -39,7 +39,7 @@
 
 .itemTrigger[data-complete] .itemTitle,
 .itemTrigger[data-current] .itemTitle {
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
   font-weight: var(--b-font-weight-semibold);
 }
 
@@ -69,7 +69,7 @@
 .itemTrigger[data-complete] .indicator {
   border-color: var(--color-accent-8);
   background-color: var(--b-accent-subtle-bg);
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
 }
 
 .separator {

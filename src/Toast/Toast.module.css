@@ -138,17 +138,17 @@
 }
 
 .intentSuccess .icon {
-  color: var(--color-success-11);
+  color: var(--b-success-subtle-fg);
 }
 
 .intentWarning .icon {
-  color: var(--color-warning-11);
+  color: var(--b-warning-subtle-fg);
 }
 
 .intentDanger .icon {
-  color: var(--color-danger-11);
+  color: var(--b-danger-subtle-fg);
 }
 
 .intentInfo .icon {
-  color: var(--color-info-11);
+  color: var(--b-accent-subtle-fg);
 }

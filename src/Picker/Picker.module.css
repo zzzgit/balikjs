@@ -33,7 +33,7 @@
   border: none;
   font-size: var(--b-text-label-size);
   font-weight: var(--b-text-label-weight);
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;

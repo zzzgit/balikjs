@@ -66,7 +66,7 @@
 }
 
 .trigger:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-accent-11);
+  box-shadow: 0 0 0 2px var(--b-accent-subtle-fg);
 }
 
 .trigger:active:not(:disabled) {
@@ -81,11 +81,11 @@
 }
 
 .trigger.invalid {
-  border-color: var(--color-danger-7);
+  border-color: var(--b-danger-outline-border);
 }
 
 .trigger.invalid:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-danger-8);
+  box-shadow: 0 0 0 2px var(--b-danger-outline-border-hover);
 }
 
 .triggerText {
@@ -154,7 +154,7 @@
   border: none;
   font-size: var(--b-text-label-size);
   font-weight: var(--b-text-label-weight);
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;

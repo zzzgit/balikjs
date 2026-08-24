@@ -6,7 +6,7 @@
   flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--b-accent-subtle-bg);
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
   font-family: inherit;
   font-weight: var(--b-font-weight-semibold);
   text-transform: uppercase;

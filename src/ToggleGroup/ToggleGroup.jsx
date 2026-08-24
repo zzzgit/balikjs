@@ -1,5 +1,5 @@
 import { splitProps, mergeProps } from 'solid-js'
-import { ToggleGroup as ArkToggleGroup } from '@ark-ui/solid'
+import { ToggleGroup as ArkToggleGroup, useFieldContext } from '@ark-ui/solid'
 import { cn } from '../utils/cn.js'
 import { bem } from '../utils/bem.js'
 import styles from './ToggleGroup.module.css'
@@ -12,29 +12,47 @@ const sizes = {
   xl: styles.sizeXl,
 }
 
+const intents = {
+  default: null,
+  neutral: styles.intentNeutral,
+  accent: styles.intentAccent,
+}
+
 const DEFAULT_PROPS = {
   size: 'md',
+  intent: 'default',
+  invalid: false,
 }
 
 /**
  * @param {import('@ark-ui/solid').ToggleGroupRootProps & {
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+ *   intent?: 'default' | 'neutral' | 'accent'
+ *   invalid?: boolean
  *   class?: string
  * }} props
  */
 export function ToggleGroup(props) {
   const [local, rest] = splitProps(
     mergeProps(DEFAULT_PROPS, props),
-    ['class', 'children', 'size', 'defaultValue'],
+    ['class', 'children', 'size', 'defaultValue', 'intent', 'invalid'],
   )
+
+  const field = useFieldContext()
+  const read = (v) => (typeof v === 'function' ? v() : v)
+  const effectiveInvalid = () => read(local.invalid) || (field?.()?.invalid ?? false)
 
   return (
     <ArkToggleGroup.Root
       {...rest}
+      aria-invalid={effectiveInvalid() || undefined}
+      data-invalid={effectiveInvalid() ? '' : undefined}
       class={cn(
-        bem('balik-toggle-group'),
+        bem('balik-toggle-group', read(local.intent)),
         styles.root,
-        sizes[local.size],
+        intents[read(local.intent)],
+        sizes[read(local.size)],
+        effectiveInvalid() && styles.invalid,
         local.class,
       )}
     >

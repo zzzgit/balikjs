@@ -30,11 +30,11 @@
 }
 
 .item[data-active] {
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
 }
 
 .item:active {
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
 }
 
 .icon {

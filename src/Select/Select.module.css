@@ -42,11 +42,11 @@
 }
 
 .triggerBase.invalid {
-  border-color: var(--color-danger-7);
+  border-color: var(--b-danger-outline-border);
 }
 
 .triggerBase.invalid:focus-visible {
-  border-color: var(--color-danger-8);
+  border-color: var(--b-danger-outline-border-hover);
 }
 
 .triggerSizeXs {
@@ -155,7 +155,7 @@
 }
 
 .list :global([data-part="item"][data-state="checked"]) {
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
   font-weight: var(--b-font-weight-semibold);
   background-color: var(--b-accent-subtle-bg);
 }

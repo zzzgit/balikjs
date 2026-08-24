@@ -36,7 +36,7 @@
 .input:focus {
   border-color: var(--color-accent-8);
   background-color: var(--b-accent-subtle-bg);
-  box-shadow: 0 0 0 2px var(--color-accent-4);
+  box-shadow: 0 0 0 2px var(--b-accent-subtle-bg-active);
 }
 
 .input:disabled {

@@ -35,15 +35,24 @@
 }
 
 .triggerBase.invalid {
-  border-color: var(--color-danger-7);
+  border-color: var(--b-danger-outline-border);
 }
 
 .triggerBase.invalid:focus-visible {
-  border-color: var(--color-danger-8);
+  border-color: var(--b-danger-outline-border-hover);
 }
 
 .triggerVariantOutline {
   --_trigger-border-color: var(--_color-border);
+}
+
+/* Intent drives the trigger border; invalid overrides with the danger one. */
+.triggerIntentNeutral {
+  --_color-border: var(--b-neutral-outline-border);
+}
+
+.triggerIntentAccent {
+  --_color-border: var(--b-accent-outline-border);
 }
 
 .triggerVariantOutline:focus-visible {
@@ -164,7 +173,7 @@
 }
 
 .item[data-selected] {
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
   font-weight: var(--b-font-weight-semibold);
 }
 

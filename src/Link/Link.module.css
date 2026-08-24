@@ -1,5 +1,5 @@
 .base {
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
   text-decoration: none;
   cursor: pointer;
   font-weight: var(--b-font-weight-medium);

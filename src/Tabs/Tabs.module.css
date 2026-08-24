@@ -23,11 +23,11 @@
 }
 
 .trigger[data-selected] {
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
 }
 
 .trigger:active:not([data-disabled]) {
-  color: var(--color-accent-11);
+  color: var(--b-accent-subtle-fg);
 }
 
 .trigger[data-disabled] {

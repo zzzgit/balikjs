@@ -133,23 +133,23 @@
 /* Error state — drives the border through the same --_color-border hook the
    outline/singleline variants use, so it keeps working on focus. */
 .invalid {
-  --_color-border: var(--color-danger-7);
+  --_color-border: var(--b-danger-outline-border);
 }
 
 .invalid:focus-within {
-  --_color-border: var(--color-danger-8);
+  --_color-border: var(--b-danger-outline-border-hover);
 }
 
 .invalid:not(.singleline) {
-  border-color: var(--color-danger-7);
+  border-color: var(--b-danger-outline-border);
 }
 
 .invalid:not(.singleline):focus-within {
-  border-color: var(--color-danger-8);
+  border-color: var(--b-danger-outline-border-hover);
 }
 
 .invalid.singleline:focus-within {
-  border-bottom-color: var(--color-danger-8);
+  border-bottom-color: var(--b-danger-outline-border-hover);
 }
 
 .sizeXs {
