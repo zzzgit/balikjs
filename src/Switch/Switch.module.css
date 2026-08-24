@@ -25,7 +25,14 @@
 }
 
 .control[data-state="checked"] {
-  background-color: var(--b-accent-solid-bg);
+  background-color: var(--_sw-checked-bg, var(--b-accent-solid-bg));
+}
+
+/* Intent — the track is on/off, so only the checked color varies.
+   `neutral` is intentionally absent (a gray track reads as disabled);
+   keep `default` (accent) and `danger`. */
+.intentDanger {
+  --_sw-checked-bg: var(--b-danger-solid-bg);
 }
 
 .root[data-invalid] .control {

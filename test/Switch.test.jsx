@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup } from '@solidjs/testing-library'
 import { Switch } from '../src/Switch/Switch.jsx'
+import styles from '../src/Switch/Switch.module.css'
 
 afterEach(cleanup)
 
@@ -30,6 +31,24 @@ describe('Switch', () => {
     const input = screen.getByRole('checkbox')
     const root = input.closest('label')
     expect(root.hasAttribute('data-invalid')).toBe(true)
+  })
+
+  it('applies default intent by default', () => {
+    render(() => <Switch>Label</Switch>)
+    const root = screen.getByRole('checkbox').closest('label')
+    expect(root.className).toContain('balik-switch--default')
+  })
+
+  it('applies danger intent', () => {
+    render(() => <Switch intent="danger">Label</Switch>)
+    const root = screen.getByRole('checkbox').closest('label')
+    expect(root.classList.contains(styles.intentDanger)).toBe(true)
+  })
+
+  it('rejects neutral intent (removed — track is on/off)', () => {
+    render(() => <Switch intent="neutral">Label</Switch>)
+    const root = screen.getByRole('checkbox').closest('label')
+    expect(root.classList.contains(styles.intentDanger)).toBe(false)
   })
 
   it('renders without label', () => {

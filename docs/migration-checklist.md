@@ -37,7 +37,7 @@ Status legend: ✅ done · 🔲 open · ⚠️ partial
 | 16 | **DatePicker `closeOnBackdrop`** | balik's DatePicker uses BottomSheet (dismissible by default) → closes on backdrop. tsumiki added `closeOnBackdrop` (default **false**): the picker requires explicit Cancel/Confirm. Add the prop and wire it through BottomSheet's `dismissible`. | ✅ |
 | 17 | **Tabs trigger `user-select: none`** | Prevent text selection when rapidly tapping tabs. | ✅ |
 | 18 | **Select reactive prop unwrap** | Unwrap accessor props (`invalid`, `disabled`, `size`, `variant`, `intent`) via `read()` so consumers can pass reactive values. | ✅ |
-| 19 | **Switch intent semantics** | tsumiki removed `neutral` from Switch (track is on/off; keep default + danger). Apply when intents land on Switch. | 🔲 |
+| 19 | **Switch intent semantics** | tsumiki removed `neutral` from Switch (track is on/off; keep default + danger). Apply when intents land on Switch. | ✅ |
 | 20 | **Focus token unification** | Rename `--color-focus-bg`/`--color-focus-border` → `--b-focus-bg`/`--b-focus-border` (+ `--b-focus-ring`) and migrate ~15 usages. | ✅ |
 | 21 | **Dead-token cleanup** | `--color-disabled-bg` unused by components; `--b-text-primary`/`--b-pressed`/`--b-pressed-accent` are vocabulary-only aliases. | ✅ |
 | 22 | **CloseButton `data-part` override** | `data-part="root"` is set after `{...rest}`, silently swallowing a consumer-supplied `data-part` (e.g. Tag's `close`). Reorder or document. | ✅ |
