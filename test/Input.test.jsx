@@ -106,6 +106,29 @@ describe('Input', () => {
     expect(wrapper.classList.contains(styles.invalid)).toBe(true)
   })
 
+  it('applies default intent class (accent) by default', () => {
+    render(() => <Input placeholder="email" />)
+    const input = screen.getByPlaceholderText('email')
+    const wrapper = input.closest('[data-part="root"]')
+    expect(wrapper.classList.contains(styles.intentDefault)).toBe(true)
+  })
+
+  it('applies neutral intent class', () => {
+    render(() => <Input intent="neutral" placeholder="email" />)
+    const input = screen.getByPlaceholderText('email')
+    const wrapper = input.closest('[data-part="root"]')
+    expect(wrapper.classList.contains(styles.intentNeutral)).toBe(true)
+    expect(wrapper.classList.contains(styles.intentDefault)).toBe(false)
+  })
+
+  it('coerces neutral + solid to default intent', () => {
+    render(() => <Input intent="neutral" variant="solid" placeholder="email" />)
+    const input = screen.getByPlaceholderText('email')
+    const wrapper = input.closest('[data-part="root"]')
+    expect(wrapper.classList.contains(styles.intentDefault)).toBe(true)
+    expect(wrapper.classList.contains(styles.intentNeutral)).toBe(false)
+  })
+
   it('applies invalid state from Field context', () => {
     render(() => (
       <Field label="Email" error="Invalid email">

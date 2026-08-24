@@ -27,6 +27,16 @@ describe('ToggleGroup', () => {
     expect(root.classList.contains(styles.intentNeutral)).toBe(true)
   })
 
+  it('default intent maps to accent', () => {
+    render(() => (
+      <ToggleGroup>
+        <ToggleGroupItem value="a">A</ToggleGroupItem>
+      </ToggleGroup>
+    ))
+    const root = screen.getByText('A').parentElement
+    expect(root.classList.contains(styles.intentAccent)).toBe(true)
+  })
+
   it('applies invalid state', () => {
     render(() => (
       <ToggleGroup invalid>

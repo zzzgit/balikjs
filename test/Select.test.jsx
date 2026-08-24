@@ -68,6 +68,13 @@ describe('SelectPc', () => {
     const button = trigger.closest('button')
     expect(button.classList.contains(pcStyles.triggerIntentNeutral)).toBe(true)
   })
+
+  it('default intent maps to accent', () => {
+    render(() => <SelectPc collection={collection} placeholder="default" />)
+    const trigger = screen.getByText('default')
+    const button = trigger.closest('button')
+    expect(button.classList.contains(pcStyles.triggerIntentAccent)).toBe(true)
+  })
 })
 
 describe('Select', () => {

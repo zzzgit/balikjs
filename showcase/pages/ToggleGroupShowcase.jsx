@@ -58,9 +58,15 @@ export function ToggleGroupShowcase() {
         </ToggleGroup>
       </div>
 
-      <h2>Variant</h2>
+      <h2>Intent</h2>
+      <p>Border color — <code>default</code>/<code>accent</code> (accent) vs <code>neutral</code> (quiet gray).</p>
       <div class="showcase-demo-col">
         <ToggleGroup size="xs" value={variant()} onValueChange={(d) => setVariant(d.value)}>
+          <ToggleGroupItem value="outline">Outline</ToggleGroupItem>
+          <ToggleGroupItem value="solid">Solid</ToggleGroupItem>
+          <ToggleGroupItem value="ghost">Ghost</ToggleGroupItem>
+        </ToggleGroup>
+        <ToggleGroup size="xs" intent="neutral" value={variant()} onValueChange={(d) => setVariant(d.value)}>
           <ToggleGroupItem value="outline">Outline</ToggleGroupItem>
           <ToggleGroupItem value="solid">Solid</ToggleGroupItem>
           <ToggleGroupItem value="ghost">Ghost</ToggleGroupItem>

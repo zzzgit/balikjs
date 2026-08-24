@@ -197,7 +197,7 @@ Each palette (accent / neutral / danger / success / warning) exposes four varian
 | `subtle` | alpha-3 tint | — | step-11 | `--b-accent-subtle-bg`, `--b-accent-subtle-bg-hover`, `--b-accent-subtle-bg-active` |
 | `outline` | transparent (alpha hover) | alpha-7 | step-11 | `--b-accent-outline-border`, `--b-accent-outline-bg-hover` |
 
-Components assign a variant + intent per usage. Badge/Tag default to `subtle`; Button default intent uses the accent outline border; SelectPc/ToggleGroup keep a neutral border on their `default` intent to match balik's neutral-bordered form controls.
+Components assign a variant + intent per usage. Badge/Tag default to `subtle`; Button default intent uses the accent outline border; SelectPc/ToggleGroup/Input `default` intent uses the accent outline border and `neutral` the neutral outline border (tsumiki convention).
 
 ### 2.8 Disabled, Scrim, and Focus Tokens
 

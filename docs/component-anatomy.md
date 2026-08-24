@@ -172,8 +172,11 @@ import { Input } from '@balikjs/mobile'
 <Input placeholder="Enter text" />
 <Input variant="solid" />
 <Input variant="singleline" size="lg" />
+<Input intent="neutral" />
 <Input disabled value="Read only" />
 ```
+
+`intent` (default `'default'`) colors the outline/singleline border: `default` uses the accent outline border, `neutral` the quiet gray. It is ignored (coerced to `default`) on the `solid` variant, which has no border to color — same convention as tsumiki.
 
 ---
 
@@ -337,7 +340,7 @@ const items = new ListCollection([
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `variant` | `'outline'` | `'outline'` | Trigger visual style |
-| `intent` | `'default'` \| `'neutral'` \| `'accent'` | `'default'` | Trigger border color. `default` keeps the neutral border (consistent with balik's neutral-bordered form controls); `accent` uses the accent outline border. |
+| `intent` | `'default'` \| `'neutral'` \| `'accent'` | `'default'` | Trigger border color. `default`/`accent` use the accent outline border; `neutral` the neutral outline border. |
 | `invalid` | `boolean` | `false` | Danger border + `aria-invalid`/`data-invalid`; propagated from a parent `Field` context |
 | `disabled` | `boolean` | `false` | Native disabled |
 
@@ -358,6 +361,7 @@ const items = new ListCollection([
 <SelectPc collection={items} placeholder="Pick a fruit" />
 <SelectPc collection={items} size="lg" variant="outline" />
 <SelectPc collection={items} intent="accent" />
+<SelectPc collection={items} intent="neutral" />
 <SelectPc collection={items} invalid />
 <SelectPc collection={items} disabled />
 ```
@@ -1027,7 +1031,7 @@ Compound component wrapping Ark UI `ToggleGroup`. A set of toggleable buttons wh
 | `<ToggleGroup>` | `onValueChange` | `(d: { value: string[] }) => void` | — | Change callback |
 | `<ToggleGroup>` | `multiple` | `boolean` | `false` | Allow multiple selection |
 | `<ToggleGroup>` | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Size variant |
-| `<ToggleGroup>` | `intent` | `'default'` \| `'neutral'` \| `'accent'` | `'default'` | Selected-pill border/emphasis. `default` keeps the neutral border (consistent with balik's neutral-bordered form controls). |
+| `<ToggleGroup>` | `intent` | `'default'` \| `'neutral'` \| `'accent'` | `'default'` | Selected-pill border/emphasis. `default`/`accent` use the accent outline border; `neutral` the neutral outline border. |
 | `<ToggleGroup>` | `invalid` | `boolean` | `false` | Danger border + `aria-invalid`/`data-invalid`; also propagated from a parent `Field` context |
 | `<ToggleGroupItem>` | `value` | `string` (required) | — | Item identifier |
 | `<ToggleGroupItem>` | `disabled` | `boolean` | — | Disable item |

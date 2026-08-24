@@ -13,7 +13,7 @@ const sizes = {
 }
 
 const intents = {
-  default: null,
+  default: styles.intentAccent,
   neutral: styles.intentNeutral,
   accent: styles.intentAccent,
 }

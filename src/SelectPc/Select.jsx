@@ -19,7 +19,7 @@ const triggerSizes = {
 }
 
 const triggerIntents = {
-  default: null,
+  default: styles.triggerIntentAccent,
   neutral: styles.triggerIntentNeutral,
   accent: styles.triggerIntentAccent,
 }
@@ -45,8 +45,7 @@ const DEFAULT_PROPS = {
  *   filter?: boolean
  *   filterPlaceholder?: string
  * }} props
- */
-export function SelectPc(props) {
+ */export function SelectPc(props) {
   const merged = mergeProps(DEFAULT_PROPS, props)
   const userOnOpenChange = merged.onOpenChange
   const [local, rest] = splitProps(

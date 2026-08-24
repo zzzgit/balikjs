@@ -125,6 +125,17 @@
   border-bottom-color: var(--b-focus-border);
 }
 
+/* Intent drives the border through the same --_color-border hook the
+   outline/singleline variants use. default emphasizes with the accent
+   border; neutral falls back to the quiet gray (tsumiki convention). */
+.intentDefault {
+  --_color-border: var(--b-accent-outline-border);
+}
+
+.intentNeutral {
+  --_color-border: var(--b-neutral-outline-border);
+}
+
 .disabled {
   opacity: var(--b-disabled-opacity);
   cursor: not-allowed;

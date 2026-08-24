@@ -68,5 +68,6 @@ Status legend: ✅ done · 🔲 open · ⚠️ partial
 
 - **Button outline border (default intent)** switched from opaque `accent-9` to `--b-accent-outline-border` (alpha-7) — tsumiki's design language.
 - **Badge/Tag default** is now `subtle` (was solid); legacy intent names (`default`, `info`, `intent`) still resolve.
-- **SelectPc/ToggleGroup `default` intent** keeps the neutral border (unlike tsumiki's accent default) to stay consistent with balik's neutral-bordered form controls.
+- **SelectPc/ToggleGroup `default` intent** uses the accent outline border — aligned with tsumiki's semantics (`default` = accent emphasis, `neutral` = quiet gray).
+- **Input `intent`** added following the same convention: `default` = accent border, `neutral` = neutral border; coerced back to `default` on `solid` (no border to color).
 - **Overlay scrims** use `neutral-alpha` in light mode and a stronger dark scrim in dark mode.

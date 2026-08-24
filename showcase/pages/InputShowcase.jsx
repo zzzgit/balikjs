@@ -46,6 +46,21 @@ export function InputShowcase() {
         <Input variant="singleline" placeholder="Placeholder" />
       </div>
 
+      <h2>Intent</h2>
+      <p>Border color — <code>default</code> (accent) vs <code>neutral</code> (quiet gray). Ignored on solid.</p>
+
+      <h3 class="showcase-demo-label">Default (accent)</h3>
+      <div class="showcase-demo-col">
+        <Input intent="default" placeholder="Placeholder" />
+        <Input variant="singleline" intent="default" placeholder="Placeholder" />
+      </div>
+
+      <h3 class="showcase-demo-label">Neutral</h3>
+      <div class="showcase-demo-col">
+        <Input intent="neutral" placeholder="Placeholder" />
+        <Input variant="singleline" intent="neutral" placeholder="Placeholder" />
+      </div>
+
       <h2>Size</h2>
       <p>Five size steps from xs (32px) to xl (48px), height-anchored.</p>
 

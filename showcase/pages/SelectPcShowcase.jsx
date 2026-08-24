@@ -75,6 +75,19 @@ export function SelectPcShowcase() {
         <DemoSelectPc collection={collection} placeholder="Select a framework" />
       </div>
 
+      <h2>Intent</h2>
+      <p>Border color — <code>default</code>/<code>accent</code> (accent) vs <code>neutral</code> (quiet gray).</p>
+
+      <h3 class="showcase-demo-label">Default (accent)</h3>
+      <div class="showcase-demo-row">
+        <DemoSelectPc collection={collection} placeholder="Select a framework" />
+      </div>
+
+      <h3 class="showcase-demo-label">Neutral</h3>
+      <div class="showcase-demo-row">
+        <DemoSelectPc collection={collection} intent="neutral" placeholder="Select a framework" />
+      </div>
+
       <h2>Size</h2>
       <p>Five size steps from xs to xl.</p>
 
