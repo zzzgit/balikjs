@@ -40,6 +40,7 @@ const DEFAULT_PROPS = {
   value: null,
   disabled: false,
   invalid: false,
+  closeOnBackdrop: false,
   size: 'md',
 }
 
@@ -61,6 +62,7 @@ const DEFAULT_PROPS = {
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
  *   disabled?: boolean
  *   invalid?: boolean
+ *   closeOnBackdrop?: boolean
  *   class?: string
  * }} props
  */
@@ -69,7 +71,7 @@ export function DatePicker(props) {
     mergeProps(DEFAULT_PROPS, props),
     [
       'value', 'onValueChange', 'onConfirm', 'onCancel',
-      'min', 'max', 'title', 'placeholder', 'size', 'disabled', 'invalid', 'class',
+      'min', 'max', 'title', 'placeholder', 'size', 'disabled', 'invalid', 'closeOnBackdrop', 'class',
     ],
   )
 
@@ -196,6 +198,7 @@ export function DatePicker(props) {
       <BottomSheet
         open={open()}
         class={styles.sheet}
+        dismissible={local.closeOnBackdrop}
         onOpenChange={(d) => { if (!d.open) cancel() }}
       >
         <div class={styles.header}>
