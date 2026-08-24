@@ -73,12 +73,6 @@
   transition: opacity var(--b-transition-fast);
 }
 
-@media (hover: hover) {
-  .close:hover {
-    opacity: 1;
-  }
-}
-
 .close:active {
   opacity: 1;
 }

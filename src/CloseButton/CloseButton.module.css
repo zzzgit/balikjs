@@ -13,13 +13,6 @@
     background-color var(--b-transition-fast);
 }
 
-@media (hover: hover) {
-  .base:hover {
-    color: var(--b-fg);
-    background-color: var(--b-surface-raised-hover);
-  }
-}
-
 .base:active {
   color: var(--b-fg);
   background-color: var(--b-color-pressed);

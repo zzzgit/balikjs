@@ -74,7 +74,7 @@ export function DialogSheetShowcase() {
       <h2>Danger</h2>
       <p>Set <code>danger</code> on the confirm button to indicate destructive actions.</p>
       <div class="showcase-demo-row">
-        <Button danger onClick={() => setOpenDanger(true)}>Danger Action</Button>
+        <Button intent="danger" onClick={() => setOpenDanger(true)}>Danger Action</Button>
       </div>
       <Dialog
         open={openDanger()}

@@ -23,13 +23,6 @@
     border-color var(--b-transition-fast);
 }
 
-@media (hover: hover) {
-  .item:hover {
-    background-color: var(--color-accent-2);
-    border-color: var(--color-accent-7);
-  }
-}
-
 .item:active:not(:disabled):not([data-disabled]) {
   background-color: var(--b-color-pressed-accent);
   border-color: var(--color-accent-7);

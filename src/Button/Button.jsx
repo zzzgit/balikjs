@@ -1,4 +1,4 @@
-import { splitProps, mergeProps } from 'solid-js'
+import { splitProps, mergeProps, createMemo } from 'solid-js'
 import { ark } from '@ark-ui/solid/factory'
 import { Loader2 } from 'lucide-solid'
 import { bem } from '../utils/bem.js'
@@ -12,6 +12,7 @@ const roles = {
 
 const intents = {
   default: styles.intentDefault,
+  neutral: styles.intentNeutral,
   danger: styles.intentDanger,
 }
 
@@ -24,8 +25,8 @@ const sizes = {
 }
 
 const DEFAULT_PROPS = {
-  solid: false,
-  danger: false,
+  variant: 'outline',
+  intent: 'default',
   size: 'md',
   disabled: false,
   loading: false,
@@ -33,8 +34,8 @@ const DEFAULT_PROPS = {
 
 /**
  * @param {import('solid-js').JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
- *   solid?: boolean
- *   danger?: boolean
+ *   variant?: 'outline' | 'solid'
+ *   intent?: 'default' | 'neutral' | 'danger'
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
  *   loading?: boolean
  * }} props
@@ -42,11 +43,27 @@ const DEFAULT_PROPS = {
 export function Button(props) {
   const [local, rest] = splitProps(
     mergeProps(DEFAULT_PROPS, props),
-    ['solid', 'danger', 'size', 'class', 'loading', 'disabled', 'children'],
+    ['variant', 'intent', 'size', 'class', 'loading', 'disabled', 'children'],
   )
 
-  const roleKey = local.solid ? 'solid' : 'outline'
-  const intentKey = local.danger ? 'danger' : 'default'
+  const read = (v) => (typeof v === 'function' ? v() : v)
+
+  const classNames = createMemo(() => {
+    const variant = read(local.variant) === 'solid' ? 'solid' : 'outline'
+    let intent = read(local.intent)
+    // A solid neutral is indistinguishable from a solid accent at a glance —
+    // solid fill leaves no room for the neutral distinction, so coerce it.
+    if (intent === 'neutral' && variant === 'solid') intent = 'default'
+    return cn(
+      bem('balik-button', variant, intent, read(local.size)),
+      styles.base,
+      roles[variant],
+      intents[intent],
+      sizes[read(local.size)],
+      read(local.loading) && styles.loadingButton,
+      local.class,
+    )
+  })
 
   return (
     <ark.button
@@ -58,15 +75,7 @@ export function Button(props) {
       // interactions until the button is real-disabled or inert.
       disabled={local.disabled}
       aria-disabled={local.loading || local.disabled}
-      class={cn(
-        bem('balik-button', roleKey, intentKey, local.size),
-        styles.base,
-        roles[roleKey],
-        intents[intentKey],
-        sizes[local.size],
-        local.loading && styles.loadingButton,
-        local.class,
-      )}
+      class={classNames()}
     >
       {local.children}
       {local.loading && (

@@ -16,28 +16,42 @@ describe('Button', () => {
     expect(button.className).toContain('balik-button--md')
   })
 
-  it('solid=true renders solid', () => {
-    render(() => <Button solid>Click</Button>)
+  it('variant=solid renders solid', () => {
+    render(() => <Button variant="solid">Click</Button>)
     const button = screen.getByRole('button')
     expect(button.className).toContain('balik-button--solid')
     expect(button.className).not.toContain('balik-button--outline')
   })
 
-  it('danger=true renders danger intent', () => {
-    render(() => <Button danger>Delete</Button>)
+  it('intent=danger renders danger intent', () => {
+    render(() => <Button intent="danger">Delete</Button>)
     const button = screen.getByRole('button')
     expect(button.className).toContain('balik-button--danger')
   })
 
-  it('composes solid and danger independently', () => {
+  it('intent=neutral renders neutral intent', () => {
+    render(() => <Button intent="neutral">Neutral</Button>)
+    const button = screen.getByRole('button')
+    expect(button.className).toContain('balik-button--neutral')
+  })
+
+  it('composes variant and intent independently', () => {
     render(() => (
-      <Button solid danger>
+      <Button variant="solid" intent="danger">
         Delete Forever
       </Button>
     ))
     const button = screen.getByRole('button')
     expect(button.className).toContain('balik-button--solid')
     expect(button.className).toContain('balik-button--danger')
+  })
+
+  it('coerces solid neutral to default', () => {
+    render(() => <Button variant="solid" intent="neutral">Neutral Solid</Button>)
+    const button = screen.getByRole('button')
+    expect(button.className).toContain('balik-button--solid')
+    expect(button.className).toContain('balik-button--default')
+    expect(button.className).not.toContain('balik-button--neutral')
   })
 
   it('applies size class', () => {

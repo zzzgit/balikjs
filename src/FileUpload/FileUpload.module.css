@@ -27,13 +27,6 @@
   min-height: 120px;
 }
 
-@media (hover: hover) {
-  .dropzone:hover {
-    border-color: var(--color-accent-8);
-    background-color: var(--color-accent-2);
-  }
-}
-
 .dropzone:active:not([data-disabled]) {
   border-color: var(--color-accent-8);
   background-color: var(--b-color-pressed-accent);
@@ -136,13 +129,6 @@
     background-color var(--b-transition-fast);
 }
 
-@media (hover: hover) {
-  .itemDeleteTrigger:hover {
-    color: var(--color-danger-9);
-    background-color: var(--color-danger-3);
-  }
-}
-
 .itemDeleteTrigger:active {
   color: var(--color-danger-9);
   background-color: var(--color-danger-3);
@@ -162,12 +148,6 @@
   cursor: pointer;
   transition: background-color var(--b-transition-fast);
   touch-action: manipulation;
-}
-
-@media (hover: hover) {
-  .trigger:hover {
-    background-color: var(--color-accent-10);
-  }
 }
 
 .trigger:active:not(:disabled):not([data-disabled]) {
@@ -196,11 +176,9 @@
   touch-action: manipulation;
 }
 
-@media (hover: hover) {
-  .clearTrigger:hover {
-    border-color: var(--color-danger-7);
-    color: var(--color-danger-9);
-  }
+.clearTrigger:active {
+  border-color: var(--color-danger-7);
+  color: var(--color-danger-9);
 }
 
 .clearTrigger:disabled,

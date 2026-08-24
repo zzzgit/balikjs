@@ -16,12 +16,6 @@
     color var(--b-transition-fast);
 }
 
-@media (hover: hover) {
-  .root:hover {
-    background-color: var(--color-accent-2);
-  }
-}
-
 .root:active:not(:disabled) {
   background-color: var(--b-color-pressed-accent);
 }

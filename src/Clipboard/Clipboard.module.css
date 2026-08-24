@@ -16,11 +16,9 @@
     color var(--b-transition-fast);
 }
 
-@media (hover: hover) {
-  .base:hover {
-    color: var(--b-fg);
-    background-color: var(--b-border);
-  }
+.base:active {
+  color: var(--b-fg);
+  background-color: var(--b-border);
 }
 
 .base:focus {
@@ -32,10 +30,6 @@
   color: var(--b-fg);
   outline: 2px solid var(--color-focus-border);
   outline-offset: 2px;
-  background-color: transparent;
-}
-
-.base:active {
   background-color: transparent;
 }
 
@@ -67,11 +61,9 @@
   color: var(--color-success-9);
 }
 
-@media (hover: hover) {
-  .copied:hover {
-    color: var(--color-success-9);
-    background-color: var(--color-success-3);
-  }
+.copied:active {
+  color: var(--color-success-9);
+  background-color: var(--color-success-3);
 }
 
 .sizeXs {

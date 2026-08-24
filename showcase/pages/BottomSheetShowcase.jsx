@@ -70,7 +70,7 @@ export function BottomSheetShowcase() {
           </p>
           <div style={{ display: 'flex', gap: '8px', 'justify-content': 'flex-end' }}>
             <Button size="sm" onClick={() => setOpenActions(false)}>Cancel</Button>
-            <Button size="sm" solid onClick={() => setOpenActions(false)}>Confirm</Button>
+            <Button size="sm" variant="solid" onClick={() => setOpenActions(false)}>Confirm</Button>
           </div>
         </div>
       </BottomSheet>

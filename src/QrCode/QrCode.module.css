@@ -46,12 +46,6 @@
   touch-action: manipulation;
 }
 
-@media (hover: hover) {
-  .downloadTrigger:hover {
-    background-color: var(--color-accent-10);
-  }
-}
-
 .downloadTrigger:active {
   background-color: var(--color-accent-8);
 }

@@ -124,13 +124,6 @@
   transition: background-color var(--b-transition-fast);
 }
 
-@media (hover: hover) {
-  .prevTrigger:hover,
-  .nextTrigger:hover {
-    background-color: var(--color-accent-2);
-  }
-}
-
 .prevTrigger:active:not(:disabled) {
   background-color: var(--b-color-pressed-accent);
 }
@@ -139,12 +132,6 @@
   background-color: var(--b-accent-solid-bg);
   border-color: var(--color-accent-8);
   color: var(--b-bg);
-}
-
-@media (hover: hover) {
-  .nextTrigger:hover {
-    background-color: var(--color-accent-10);
-  }
 }
 
 .nextTrigger:active:not(:disabled) {

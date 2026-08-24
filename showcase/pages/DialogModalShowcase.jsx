@@ -97,7 +97,7 @@ export function DialogModalShowcase() {
       <h2>Danger</h2>
       <p>Set <code>danger</code> to style the Confirm button red.</p>
       <div class="showcase-demo-row">
-        <Button danger onClick={() => setOpenDanger(true)}>Danger Modal</Button>
+        <Button intent="danger" onClick={() => setOpenDanger(true)}>Danger Modal</Button>
       </div>
       <Dialog
         mode="modal"
@@ -186,7 +186,7 @@ export function DialogModalShowcase() {
         </p>
         <div style={{ display: 'flex', gap: '8px', 'justify-content': 'flex-end' }}>
           <Button size="sm" onClick={() => setOpenNoButtons(false)}>Maybe Later</Button>
-          <Button size="sm" solid onClick={() => setOpenNoButtons(false)}>Continue</Button>
+          <Button size="sm" variant="solid" onClick={() => setOpenNoButtons(false)}>Continue</Button>
         </div>
       </Dialog>
     </div>

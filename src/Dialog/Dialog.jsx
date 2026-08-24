@@ -136,7 +136,7 @@ export function Dialog(props) {
         </Button>
       </Show>
       <Show when={local.showConfirm}>
-        <Button size="sm" solid data-part="positive-trigger" danger={local.danger} loading={local.loading} onClick={handleConfirm}>
+        <Button size="sm" variant="solid" data-part="positive-trigger" intent={local.danger ? 'danger' : 'default'} loading={local.loading} onClick={handleConfirm}>
           {local.confirmLabel}
         </Button>
       </Show>

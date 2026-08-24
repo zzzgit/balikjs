@@ -28,8 +28,8 @@ export function SafeAreaShowcase() {
         <div style="padding: var(--b-spacing-lg) var(--b-spacing-lg); border-bottom: 1px solid var(--color-neutral-6);">Main content area</div>
         <SafeArea position="bottom">
           <div style="padding: var(--b-spacing-md) var(--b-spacing-lg); display: flex; gap: var(--b-spacing-sm); justify-content: center;">
-            <Button size="sm" solid>Primary</Button>
-            <Button size="sm" outlined>Cancel</Button>
+            <Button size="sm" variant="solid">Primary</Button>
+            <Button size="sm" variant="outline">Cancel</Button>
           </div>
         </SafeArea>
       </div>

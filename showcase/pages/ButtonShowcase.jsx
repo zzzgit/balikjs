@@ -1,4 +1,4 @@
-import { For, createSignal } from 'solid-js'
+import { For } from 'solid-js'
 import { Button } from '../../src/Button/Button.jsx'
 import '../../src/styles/index.css'
 
@@ -20,23 +20,24 @@ export function ButtonShowcase() {
       <h1>Button </h1>
       <p>
         A trigger for user actions. Supports <strong>Outline</strong> (default)
-        and <strong>Solid</strong> roles, with <strong>Default</strong> and{' '}
-        <strong>Danger</strong> intents. Height-anchored sizing via five size
-        steps aligned to a 4px grid.
+        and <strong>Solid</strong> variants, with <strong>Default</strong>,{' '}
+        <strong>Neutral</strong>, and <strong>Danger</strong> intents.
+        Height-anchored sizing via five size steps aligned to a 4px grid.
       </p>
 
-      <h2>Role</h2>
+      <h2>Variant</h2>
 
       <h3 class="showcase-demo-label">Outline (Default)</h3>
       <div class="showcase-demo-row">
         <Button>Default</Button>
-        <Button danger>Danger</Button>
+        <Button intent="neutral">Neutral</Button>
+        <Button intent="danger">Danger</Button>
       </div>
 
       <h3 class="showcase-demo-label">Solid</h3>
       <div class="showcase-demo-row">
-        <Button solid>Default</Button>
-        <Button solid danger>Danger</Button>
+        <Button variant="solid">Default</Button>
+        <Button variant="solid" intent="danger">Danger</Button>
       </div>
 
       <h2>Size</h2>
@@ -46,10 +47,10 @@ export function ButtonShowcase() {
       <SizeRow />
 
       <h3 class="showcase-demo-label">Solid</h3>
-      <SizeRow solid />
+      <SizeRow variant="solid" />
 
       <h3 class="showcase-demo-label">Solid + Danger</h3>
-      <SizeRow solid danger />
+      <SizeRow variant="solid" intent="danger" />
 
       <h2>Disabled</h2>
       <p>Algorithmic derivation — tinted from intent color, not gray.</p>
@@ -57,17 +58,17 @@ export function ButtonShowcase() {
       <h3 class="showcase-demo-label">Enabled</h3>
       <div class="showcase-demo-row">
         <Button>Outline Default</Button>
-        <Button danger>Outline Danger</Button>
-        <Button solid>Solid Default</Button>
-        <Button solid danger>Solid Danger</Button>
+        <Button intent="danger">Outline Danger</Button>
+        <Button variant="solid">Solid Default</Button>
+        <Button variant="solid" intent="danger">Solid Danger</Button>
       </div>
 
       <h3 class="showcase-demo-label">Disabled</h3>
       <div class="showcase-demo-row">
         <Button disabled>Outline Default</Button>
-        <Button disabled danger>Outline Danger</Button>
-        <Button solid disabled>Solid Default</Button>
-        <Button solid disabled danger>Solid Danger</Button>
+        <Button disabled intent="danger">Outline Danger</Button>
+        <Button variant="solid" disabled>Solid Default</Button>
+        <Button variant="solid" disabled intent="danger">Solid Danger</Button>
       </div>
 
       <h2>Loading</h2>
@@ -76,17 +77,17 @@ export function ButtonShowcase() {
       <h3 class="showcase-demo-label">Outline</h3>
       <div class="showcase-demo-row">
         <Button loading>Default</Button>
-        <Button loading danger>Danger</Button>
+        <Button loading intent="danger">Danger</Button>
       </div>
 
       <h3 class="showcase-demo-label">Solid</h3>
       <div class="showcase-demo-row">
-        <Button solid loading>Default</Button>
-        <Button solid loading danger>Danger</Button>
+        <Button variant="solid" loading>Default</Button>
+        <Button variant="solid" loading intent="danger">Danger</Button>
       </div>
 
       <h3 class="showcase-demo-label">All Sizes (Solid)</h3>
-      <SizeRow solid loading />
+      <SizeRow variant="solid" loading />
     </>
   )
 }

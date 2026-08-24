@@ -12,6 +12,8 @@
  *   - borders      --b-border (subtle) → --b-border-strong
  *   - disabled     uniform --b-disabled-opacity fade; the gray aliases are
  *                  alpha so they read identically over any background
+ *   - palettes     solid / outline / subtle variants per palette, with alpha
+ *                  hover/active so states read identically over any surface
  *
  * Modeled on Park UI / Radix Themes.
  */
@@ -35,12 +37,6 @@
   --b-border: var(--color-neutral-6);
   --b-border-strong: var(--color-neutral-7);
 
-  /* === Accent fills / tints === */
-  --b-accent-solid-bg: var(--color-accent-9);
-  --b-accent-solid-fg: var(--b-bg-page);
-  --b-accent-subtle-bg: var(--color-accent-3);
-  --b-accent-subtle-fg: var(--color-accent-11);
-
   /* === Pressed / active state (touch) — aliases === */
   --b-pressed: var(--b-color-pressed);
   --b-pressed-accent: var(--b-color-pressed-accent);
@@ -49,4 +45,42 @@
      Applied on top of any variant so disabled stays visually distinct from
      the muted text tokens and each intent keeps its hue. */
   --b-disabled-opacity: 0.5;
+
+  /* === Palette variant matrix ===
+     Each palette exposes solid (strong fill), outline (bordered), and subtle
+     (soft tint) variants. Hover/active use alpha tokens so they read
+     identically over the page background and over panel/sheet surfaces. */
+
+  /* Accent (amber) */
+  --b-accent-solid-bg: var(--color-accent-9);
+  --b-accent-solid-bg-hover: var(--color-accent-10);
+  --b-accent-solid-fg: var(--b-bg-page);
+  --b-accent-outline-border: var(--color-accent-alpha-7);
+  --b-accent-outline-border-hover: var(--color-accent-alpha-8);
+  --b-accent-outline-bg-hover: var(--color-accent-alpha-2);
+  --b-accent-outline-bg-active: var(--color-accent-alpha-3);
+  --b-accent-subtle-bg: var(--color-accent-alpha-3);
+  --b-accent-subtle-fg: var(--color-accent-11);
+
+  /* Neutral (mauve) */
+  --b-neutral-solid-bg: var(--color-neutral-9);
+  --b-neutral-solid-bg-hover: var(--color-neutral-10);
+  --b-neutral-solid-fg: var(--b-bg-page);
+  --b-neutral-outline-border: var(--color-neutral-6);
+  --b-neutral-outline-border-hover: var(--color-neutral-7);
+  --b-neutral-outline-bg-hover: var(--color-neutral-alpha-2);
+  --b-neutral-outline-bg-active: var(--color-neutral-alpha-3);
+  --b-neutral-subtle-bg: var(--color-neutral-alpha-3);
+  --b-neutral-subtle-fg: var(--b-text-primary);
+
+  /* Danger (red) */
+  --b-danger-solid-bg: var(--color-danger-9);
+  --b-danger-solid-bg-hover: var(--color-danger-10);
+  --b-danger-solid-fg: var(--b-bg-page);
+  --b-danger-outline-border: var(--color-danger-alpha-7);
+  --b-danger-outline-border-hover: var(--color-danger-alpha-8);
+  --b-danger-outline-bg-hover: var(--color-danger-alpha-2);
+  --b-danger-outline-bg-active: var(--color-danger-alpha-3);
+  --b-danger-subtle-bg: var(--color-danger-alpha-3);
+  --b-danger-subtle-fg: var(--color-danger-11);
 }

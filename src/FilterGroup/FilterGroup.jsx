@@ -1,16 +1,15 @@
 import { createSignal, For } from 'solid-js'
-import { ToggleGroup as ArkToggleGroup } from '@ark-ui/solid'
+import { Button } from '../Button/Button.jsx'
 import { bem } from '../utils/bem.js'
 import { cn } from '../utils/cn.js'
 import styles from './FilterGroup.module.css'
 
-const sizes = {
-  xs: styles.sizeXs,
-  sm: styles.sizeSm,
-  md: styles.sizeMd,
-  lg: styles.sizeLg,
-  xl: styles.sizeXl,
-}
+// Design note: FilterGroup renders its pills with the Button component
+// (not ToggleGroup) to reuse Button's variant/intent styling and the
+// neutral/outline/solid state language. Trade-off: the multi-select toggle
+// logic (add/remove values) is reimplemented here instead of delegating to
+// ToggleGroup's selection machinery. ToggleGroup still exists for consumers
+// who want a plain segmented control.
 
 /**
  * @param {{
@@ -49,42 +48,51 @@ const FilterGroup = (props) => {
     emit([])
   }
 
-  const handleOtherChange = (d) => {
-    emit(d.value)
+  const handleItemClick = (itemValue) => {
+    const current = value()
+    const next = current.includes(itemValue)
+      ? current.filter((v) => v !== itemValue)
+      : [...current, itemValue]
+    emit(next)
   }
+
+  const pillClass = cn(styles.pill, props.buttonClass)
 
   return (
     <div class={cn(bem('balik-filter-group'), props.class)}>
       <div
-        class={cn(styles.group, sizes[size], sticky() && styles.sticky)}
+        class={cn(styles.group, sticky() && styles.sticky)}
         style={typeof sticky() === 'number' ? { top: `${sticky()}px` } : undefined}
       >
-        <button
-          class={cn(styles.item, bem('balik-filter-group__item'), props.buttonClass)}
-          data-state={allActive() ? 'on' : 'off'}
-          onClick={handleAllClick}
+        <Button
           type="button"
+          size={size}
+          variant={allActive() ? 'solid' : 'outline'}
+          intent={allActive() ? 'default' : 'neutral'}
+          data-state={allActive() ? 'on' : 'off'}
+          class={pillClass}
+          onClick={handleAllClick}
         >
           {allLabel}
-        </button>
-        <ArkToggleGroup.Root
-          class={cn(styles.list, bem('balik-toggle-group'), props.groupClass)}
-          multiple
-          value={allActive() ? [] : value()}
-          onValueChange={handleOtherChange}
-        >
+        </Button>
+        <div class={cn(styles.list, props.groupClass)}>
           <For each={items}>
             {(item) => (
-              <ArkToggleGroup.Item
-                class={cn(styles.item, bem('balik-filter-group__item'), props.buttonClass)}
-                value={item.value}
+              <Button
+                type="button"
+                size={size}
+                variant="outline"
+                intent={value().includes(item.value) ? 'default' : 'neutral'}
                 disabled={item.disabled}
+                data-state={value().includes(item.value) ? 'on' : 'off'}
+                class={cn(pillClass, value().includes(item.value) && styles.selectedItem)}
+                onClick={() => handleItemClick(item.value)}
               >
                 {item.label}
-              </ArkToggleGroup.Item>
+              </Button>
             )}
           </For>
-        </ArkToggleGroup.Root>
+        </div>
       </div>
     </div>
   )
