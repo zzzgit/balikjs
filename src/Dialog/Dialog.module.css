@@ -136,6 +136,12 @@
   flex-shrink: 0;
 }
 
+/* Sheet-mode footer sits at the bottom of the screen; pad below the buttons so
+   they clear the iOS home indicator (env() is 0 on non-iOS). */
+.footerSheet {
+  padding-bottom: calc(var(--_dialog-padding) + env(safe-area-inset-bottom, 0px));
+}
+
 .footerSingle {
   justify-content: center;
 }

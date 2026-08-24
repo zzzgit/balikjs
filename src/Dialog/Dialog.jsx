@@ -129,7 +129,7 @@ export function Dialog(props) {
   }
 
   const footerEl = (
-    <div data-scope="dialog" data-part="footer" class={cn(styles.footer, singleButton && styles.footerSingle, local.footerClass)}>
+    <div data-scope="dialog" data-part="footer" class={cn(styles.footer, !isModal && local.footerPlacement !== 'top' && styles.footerSheet, singleButton && styles.footerSingle, local.footerClass)}>
       <Show when={local.showCancel}>
         <Button size="sm" data-part="negative-trigger" disabled={local.loading} onClick={handleCancel}>
           {local.cancelLabel}
