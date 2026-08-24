@@ -33,9 +33,9 @@ export function CloseButton(props) {
 
   return (
     <button
+      data-part="root"
       {...rest}
       type="button"
-      data-part="root"
       aria-label="Close"
       class={cn(
         bem('balik-close-button', local.size),

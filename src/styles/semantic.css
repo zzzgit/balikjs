@@ -37,10 +37,6 @@
   --b-border: var(--color-neutral-6);
   --b-border-strong: var(--color-neutral-7);
 
-  /* === Pressed / active state (touch) — aliases === */
-  --b-pressed: var(--b-color-pressed);
-  --b-pressed-accent: var(--b-color-pressed-accent);
-
   /* === Disabled — uniform 50% opacity fade ===
      Applied on top of any variant so disabled stays visually distinct from
      the muted text tokens and each intent keeps its hue. */

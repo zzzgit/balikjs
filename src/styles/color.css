@@ -144,7 +144,6 @@
      The gray aliases are alpha-based so they read identically over any
      background (page, panel, sheet). */
   --b-disabled-opacity: 0.5;
-  --color-disabled-bg: var(--color-neutral-alpha-3);
   --color-disabled-fg: var(--color-neutral-alpha-8);
   --color-disabled-border: var(--color-neutral-alpha-7);
 

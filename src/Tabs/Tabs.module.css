@@ -18,6 +18,7 @@
   font-size: var(--b-comp-font-size-md);
   font-family: inherit;
   cursor: pointer;
+  user-select: none;
   white-space: nowrap;
   transition: none;
 }
