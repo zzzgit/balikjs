@@ -1,4 +1,4 @@
-import { splitProps, mergeProps } from 'solid-js'
+import { splitProps, mergeProps, createMemo } from 'solid-js'
 import { CloseButton } from '../CloseButton/CloseButton.jsx'
 import { bem } from '../utils/bem.js'
 import { cn } from '../utils/cn.js'
@@ -6,16 +6,21 @@ import styles from './Tag.module.css'
 
 const variants = {
   solid: styles.solid,
+  surface: styles.surface,
+  subtle: styles.subtle,
   outline: styles.outline,
 }
 
 const intents = {
-  default: styles.intentDefault,
+  neutral: styles.intentNeutral,
+  accent: styles.intentAccent,
   success: styles.intentSuccess,
   warning: styles.intentWarning,
   danger: styles.intentDanger,
-  info: styles.intentInfo,
 }
+
+// Back-compat: the old default intent maps to neutral; info to accent.
+const intentMap = { default: 'neutral', info: 'accent' }
 
 const sizes = {
   xs: styles.sizeXs,
@@ -27,7 +32,7 @@ const sizes = {
 }
 
 const DEFAULT_PROPS = {
-  variant: 'solid',
+  variant: 'subtle',
   intent: 'default',
   size: 'sm',
   closable: false,
@@ -35,8 +40,8 @@ const DEFAULT_PROPS = {
 
 /**
  * @param {import('solid-js').JSX.HTMLAttributes<HTMLSpanElement> & {
- *   variant?: 'solid' | 'outline'
- *   intent?: 'default' | 'success' | 'warning' | 'danger' | 'info'
+ *   variant?: 'solid' | 'surface' | 'subtle' | 'outline'
+ *   intent?: 'neutral' | 'accent' | 'danger' | 'success' | 'warning' | 'default' | 'info'
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
  *   closable?: boolean
  *   onClose?: () => void
@@ -50,22 +55,36 @@ export function Tag(props) {
     ['variant', 'intent', 'size', 'closable', 'onClose', 'class', 'children'],
   )
 
+  const read = (v) => (typeof v === 'function' ? v() : v)
+
+  const className = createMemo(() => {
+    const variant = read(local.variant)
+    const intent = intentMap[read(local.intent)] || read(local.intent)
+    return cn(
+      bem('balik-tag', variant, intent, read(local.size)),
+      styles.base,
+      variants[variant],
+      intents[intent],
+      sizes[read(local.size)],
+      local.class,
+    )
+  })
+
   return (
     <span
       {...rest}
       data-part="root"
-      class={cn(
-        bem('balik-tag', local.variant, local.intent, local.size),
-        styles.base,
-        variants[local.variant],
-        intents[local.intent],
-        sizes[local.size],
-        local.class,
-      )}
+      class={className()}
     >
       {local.children}
       {local.closable && (
-        <CloseButton size="xs" rounded class={styles.close} data-part="close" onClick={(e) => { e.stopPropagation(); local.onClose?.() }} />
+        <CloseButton
+          size="xs"
+          rounded
+          class={styles.close}
+          data-part="close"
+          onClick={(e) => { e.stopPropagation(); local.onClose?.() }}
+        />
       )}
     </span>
   )

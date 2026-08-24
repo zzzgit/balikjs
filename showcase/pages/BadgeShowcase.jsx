@@ -1,63 +1,52 @@
+import { For } from 'solid-js'
 import { Badge } from '../../src/Badge/Badge.jsx'
 import '../../src/styles/index.css'
+
+const VARIANTS = ['solid', 'surface', 'subtle', 'outline']
+const INTENTS = ['neutral', 'accent', 'danger', 'success', 'warning']
 
 export function BadgeShowcase() {
   return (
     <div>
       <h1>Badge </h1>
       <p>
-        Inline status indicator. Supports solid/outline variants, six intents,
-        three sizes, and an optional leading dot.
+        Inline status indicator. Supports solid / surface / subtle / outline
+        variants, five intents, six sizes, and an optional leading dot.
       </p>
 
-      <h2>Solid</h2>
+      <h2>Variant</h2>
 
-      <h3 class="showcase-demo-label">sm</h3>
-      <div style="display: flex; gap: 6px; flex-wrap: wrap">
-        <Badge size="sm">Default</Badge>
-        <Badge size="sm" intent="danger">Danger</Badge>
-        <Badge size="sm" intent="success">Success</Badge>
-        <Badge size="sm" intent="warning">Warning</Badge>
-        <Badge size="sm" intent="info">Info</Badge>
-        <Badge size="sm" intent="intent">Intent</Badge>
-      </div>
+      <For each={VARIANTS}>
+        {(variant) => (
+          <>
+            <h3 class="showcase-demo-label">
+              {variant[0].toUpperCase() + variant.slice(1)}
+              {variant === 'subtle' ? ' (default)' : ''}
+            </h3>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <For each={INTENTS}>
+                {(intent) => <Badge variant={variant} intent={intent}>{intent}</Badge>}
+              </For>
+            </div>
+          </>
+        )}
+      </For>
 
-      <h3 class="showcase-demo-label">md (default)</h3>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap">
-        <Badge>Default</Badge>
-        <Badge intent="danger">Danger</Badge>
-        <Badge intent="success">Success</Badge>
-        <Badge intent="warning">Warning</Badge>
-        <Badge intent="info">Info</Badge>
-        <Badge intent="intent">Intent</Badge>
-      </div>
-
-      <h3 class="showcase-demo-label">lg</h3>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap">
-        <Badge size="lg">Default</Badge>
-        <Badge size="lg" intent="danger">Danger</Badge>
-        <Badge size="lg" intent="success">Success</Badge>
-        <Badge size="lg" intent="warning">Warning</Badge>
-        <Badge size="lg" intent="info">Info</Badge>
-        <Badge size="lg" intent="intent">Intent</Badge>
-      </div>
-
-      <h2>Outline</h2>
-
-      <div style="display: flex; gap: 8px; flex-wrap: wrap">
-        <Badge solid={false}>Default</Badge>
-        <Badge solid={false} intent="danger">Danger</Badge>
-        <Badge solid={false} intent="success">Success</Badge>
-        <Badge solid={false} intent="warning">Warning</Badge>
-        <Badge solid={false} intent="info">Info</Badge>
-        <Badge solid={false} intent="intent">Intent</Badge>
+      <h2>Size</h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+        <Badge size="xs">xs</Badge>
+        <Badge size="sm">sm</Badge>
+        <Badge size="md">md</Badge>
+        <Badge size="lg">lg</Badge>
+        <Badge size="xl">xl</Badge>
+        <Badge size="2xl">2xl</Badge>
       </div>
 
       <h2>With Dot</h2>
       <div style="display: flex; gap: 8px; align-items: center">
         <Badge dot>Online</Badge>
-        <Badge dot intent="danger" solid={false}>Error</Badge>
-        <Badge dot intent="success">Active</Badge>
+        <Badge dot intent="danger">Error</Badge>
+        <Badge dot variant="solid" intent="success">Active</Badge>
       </div>
 
       <h2>Inline Context</h2>
@@ -67,7 +56,7 @@ export function BadgeShowcase() {
           <strong>Deployment v2.4.1</strong>
           <Badge size="sm" intent="success">Live</Badge>
         </p>
-        <p style="margin: 0; color: var(--color-neutral-11); font-size: 13px">
+        <p style="margin: 0; color: var(--b-text-secondary); font-size: 13px">
           Last deployed 3 minutes ago on us-east-1.
         </p>
       </div>

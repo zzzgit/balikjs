@@ -152,13 +152,18 @@
   --color-focus-bg: var(--b-surface-raised-hover);
   --color-focus-border: var(--color-accent-8);
 
-  /* Overlay scrims — modal vs sheet */
-  --b-bg-overlay: rgba(0, 0, 0, 0.4);
-  --b-bg-overlay-soft: rgba(0, 0, 0, 0.35);
+  /* Overlay scrims — modal vs sheet. Neutral-alpha so they adapt to the
+     theme; dark mode overrides to a stronger dark scrim since the content
+     behind the overlay is already dark. */
+  --b-bg-overlay: var(--color-neutral-alpha-10);
+  --b-bg-overlay-soft: var(--color-neutral-alpha-9);
 }
 
 /* Dark mode: the neutral scale flips automatically via the Radix dark import.
-   Keep the page at step 1 (like light mode); only force pure-white text. */
+   Keep the page at step 1 (like light mode); only force pure-white text and
+   a stronger dark scrim. */
 :root.dark {
   --b-fg: #ffffff;
+  --b-bg-overlay: rgba(0, 0, 0, 0.6);
+  --b-bg-overlay-soft: rgba(0, 0, 0, 0.5);
 }

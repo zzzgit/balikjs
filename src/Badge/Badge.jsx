@@ -1,4 +1,4 @@
-import { splitProps, mergeProps, Show } from 'solid-js'
+import { splitProps, mergeProps, Show, createMemo } from 'solid-js'
 import { bem } from '../utils/bem.js'
 import { cn } from '../utils/cn.js'
 import styles from './Badge.module.css'
@@ -12,41 +12,36 @@ const sizes = {
   '2xl': styles.size2xl,
 }
 
-const solidIntents = {
-  default: styles.solidDefault,
-  danger: styles.solidDanger,
-  success: styles.solidSuccess,
-  warning: styles.solidWarning,
-  info: styles.solidInfo,
-  intent: styles.solidIntent,
+const variants = {
+  solid: styles.solid,
+  surface: styles.surface,
+  subtle: styles.subtle,
+  outline: styles.outline,
 }
 
-const outlineIntents = {
-  default: styles.outlineDefault,
-  danger: styles.outlineDanger,
-  success: styles.outlineSuccess,
-  warning: styles.outlineWarning,
-  info: styles.outlineInfo,
-  intent: styles.outlineIntent,
+const intents = {
+  neutral: styles.intentNeutral,
+  accent: styles.intentAccent,
+  danger: styles.intentDanger,
+  success: styles.intentSuccess,
+  warning: styles.intentWarning,
 }
 
-const intentClasses = {
-  solid: solidIntents,
-  outline: outlineIntents,
-}
+// Back-compat: the old default intent maps to neutral; info/intent to accent.
+const intentMap = { default: 'neutral', info: 'accent', intent: 'accent' }
 
 const DEFAULT_PROPS = {
-  size: 'md',
+  variant: 'subtle',
   intent: 'default',
-  solid: true,
+  size: 'md',
   dot: false,
 }
 
 /**
  * @param {import('solid-js').JSX.HTMLAttributes<HTMLSpanElement> & {
+ *   variant?: 'solid' | 'surface' | 'subtle' | 'outline'
+ *   intent?: 'neutral' | 'accent' | 'danger' | 'success' | 'warning' | 'default' | 'info' | 'intent'
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
- *   intent?: 'default' | 'danger' | 'success' | 'warning' | 'info' | 'intent'
- *   solid?: boolean
  *   dot?: boolean
  *   class?: string
  *   children?: import('solid-js').JSX.Element
@@ -55,22 +50,29 @@ const DEFAULT_PROPS = {
 export function Badge(props) {
   const [local, rest] = splitProps(
     mergeProps(DEFAULT_PROPS, props),
-    ['size', 'intent', 'solid', 'dot', 'class', 'children'],
+    ['variant', 'intent', 'size', 'dot', 'class', 'children'],
   )
 
-  const variant = local.solid ? 'solid' : 'outline'
+  const read = (v) => (typeof v === 'function' ? v() : v)
+
+  const className = createMemo(() => {
+    const variant = read(local.variant)
+    const intent = intentMap[read(local.intent)] || read(local.intent)
+    return cn(
+      bem('balik-badge', variant, intent, read(local.size)),
+      styles.base,
+      variants[variant],
+      intents[intent],
+      sizes[read(local.size)],
+      local.class,
+    )
+  })
 
   return (
     <span
       {...rest}
       data-part="root"
-      class={cn(
-        bem('balik-badge', variant, local.intent, local.size),
-        styles.base,
-        sizes[local.size],
-        intentClasses[variant][local.intent],
-        local.class,
-      )}
+      class={className()}
     >
       <Show when={local.dot}>
         <span class={styles.dot} aria-hidden="true" data-part="dot" />

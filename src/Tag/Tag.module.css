@@ -1,73 +1,123 @@
 .base {
+  --_tag-solid-bg: transparent;
+  --_tag-solid-fg: transparent;
+  --_tag-surface-bg: transparent;
+  --_tag-surface-border: transparent;
+  --_tag-surface-fg: transparent;
+  --_tag-subtle-bg: transparent;
+  --_tag-subtle-fg: transparent;
+  --_tag-outline-border: transparent;
+  --_tag-outline-fg: transparent;
+
   display: inline-flex;
   align-items: center;
   gap: var(--b-spacing-xs);
-  white-space: nowrap;
-  user-select: none;
+  border: 1px solid transparent;
   border-radius: var(--b-radius-round);
+  background-color: transparent;
+  color: transparent;
   font-family: inherit;
   line-height: 1;
+  white-space: nowrap;
+  user-select: none;
   transition: background-color var(--b-transition-fast),
     color var(--b-transition-fast),
     border-color var(--b-transition-fast);
-
-  --_current-bg: var(--b-accent-solid-bg);
-  --_current-fg: var(--color-accent-11);
-  --_current-border: var(--color-accent-8);
 }
 
+/* ── Variant ── */
+
 .solid {
-  background-color: var(--_current-bg);
-  color: var(--b-bg);
-  border: 1px solid transparent;
+  background-color: var(--_tag-solid-bg);
+  color: var(--_tag-solid-fg);
+}
+
+.surface {
+  background-color: var(--_tag-surface-bg);
+  border-color: var(--_tag-surface-border);
+  color: var(--_tag-surface-fg);
+}
+
+.subtle {
+  background-color: var(--_tag-subtle-bg);
+  color: var(--_tag-subtle-fg);
 }
 
 .outline {
-  background-color: transparent;
-  color: var(--_current-fg);
-  border: 1px solid var(--_current-border);
+  border-color: var(--_tag-outline-border);
+  color: var(--_tag-outline-fg);
 }
 
-.intentDefault {
-  --_current-bg: var(--b-border-strong);
-  --_current-fg: var(--b-fg);
-  --_current-border: var(--color-accent-8);
+/* ── Intent ── */
+
+.intentNeutral {
+  --_tag-solid-bg: var(--b-neutral-solid-bg);
+  --_tag-solid-fg: var(--b-neutral-solid-fg);
+  --_tag-surface-bg: var(--b-neutral-surface-bg);
+  --_tag-surface-border: var(--b-neutral-surface-border);
+  --_tag-surface-fg: var(--b-neutral-surface-fg);
+  --_tag-subtle-bg: var(--b-neutral-subtle-bg);
+  --_tag-subtle-fg: var(--b-neutral-subtle-fg);
+  --_tag-outline-border: var(--b-neutral-outline-border);
+  --_tag-outline-fg: var(--b-neutral-outline-fg);
+}
+
+.intentAccent {
+  --_tag-solid-bg: var(--b-accent-solid-bg);
+  --_tag-solid-fg: var(--b-accent-solid-fg);
+  --_tag-surface-bg: var(--b-accent-surface-bg);
+  --_tag-surface-border: var(--b-accent-surface-border);
+  --_tag-surface-fg: var(--b-accent-surface-fg);
+  --_tag-subtle-bg: var(--b-accent-subtle-bg);
+  --_tag-subtle-fg: var(--b-accent-subtle-fg);
+  --_tag-outline-border: var(--b-accent-outline-border);
+  --_tag-outline-fg: var(--b-accent-outline-fg);
 }
 
 .intentSuccess {
-  --_current-bg: var(--color-success-9);
-  --_current-fg: var(--color-success-9);
-  --_current-border: var(--color-success-9);
+  --_tag-solid-bg: var(--b-success-solid-bg);
+  --_tag-solid-fg: var(--b-success-solid-fg);
+  --_tag-surface-bg: var(--b-success-surface-bg);
+  --_tag-surface-border: var(--b-success-surface-border);
+  --_tag-surface-fg: var(--b-success-surface-fg);
+  --_tag-subtle-bg: var(--b-success-subtle-bg);
+  --_tag-subtle-fg: var(--b-success-subtle-fg);
+  --_tag-outline-border: var(--b-success-outline-border);
+  --_tag-outline-fg: var(--b-success-outline-fg);
 }
 
 .intentWarning {
-  --_current-bg: var(--color-warning-9);
-  --_current-fg: var(--color-warning-9);
-  --_current-border: var(--color-warning-9);
+  --_tag-solid-bg: var(--b-warning-solid-bg);
+  --_tag-solid-fg: var(--b-warning-solid-fg);
+  --_tag-surface-bg: var(--b-warning-surface-bg);
+  --_tag-surface-border: var(--b-warning-surface-border);
+  --_tag-surface-fg: var(--b-warning-surface-fg);
+  --_tag-subtle-bg: var(--b-warning-subtle-bg);
+  --_tag-subtle-fg: var(--b-warning-subtle-fg);
+  --_tag-outline-border: var(--b-warning-outline-border);
+  --_tag-outline-fg: var(--b-warning-outline-fg);
 }
 
 .intentDanger {
-  --_current-bg: var(--color-danger-9);
-  --_current-fg: var(--color-danger-9);
-  --_current-border: var(--color-danger-9);
+  --_tag-solid-bg: var(--b-danger-solid-bg);
+  --_tag-solid-fg: var(--b-danger-solid-fg);
+  --_tag-surface-bg: var(--b-danger-surface-bg);
+  --_tag-surface-border: var(--b-danger-surface-border);
+  --_tag-surface-fg: var(--b-danger-surface-fg);
+  --_tag-subtle-bg: var(--b-danger-subtle-bg);
+  --_tag-subtle-fg: var(--b-danger-subtle-fg);
+  --_tag-outline-border: var(--b-danger-outline-border);
+  --_tag-outline-fg: var(--b-danger-outline-fg);
 }
 
-.intentInfo {
-  --_current-bg: var(--color-info-9);
-  --_current-fg: var(--color-info-9);
-  --_current-border: var(--color-info-9);
-}
+/* ── Close ── */
 
 .close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  margin: 0;
+  flex-shrink: 0;
   margin-right: -2px;
-  border: none;
-  background: none;
-  cursor: pointer;
   border-radius: var(--b-radius-round);
   opacity: 0.6;
   transition: opacity var(--b-transition-fast);
@@ -77,13 +127,15 @@
   opacity: 1;
 }
 
-.solid .close {
+/* The close button adopts the tag's foreground so it matches the intent. */
+.solid .close,
+.surface .close,
+.subtle .close,
+.outline .close {
   color: inherit;
 }
 
-.outline .close {
-  color: currentColor;
-}
+/* ── Size ── */
 
 .sizeXs {
   height: var(--b-comp-secondary-height-xs);

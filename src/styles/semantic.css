@@ -55,32 +55,94 @@
   --b-accent-solid-bg: var(--color-accent-9);
   --b-accent-solid-bg-hover: var(--color-accent-10);
   --b-accent-solid-fg: var(--b-bg-page);
+  --b-accent-surface-bg: var(--color-accent-alpha-2);
+  --b-accent-surface-bg-hover: var(--color-accent-alpha-3);
+  --b-accent-surface-border: var(--color-accent-alpha-6);
+  --b-accent-surface-border-hover: var(--color-accent-alpha-7);
+  --b-accent-surface-fg: var(--color-accent-11);
+  --b-accent-subtle-bg: var(--color-accent-alpha-3);
+  --b-accent-subtle-bg-hover: var(--color-accent-alpha-4);
+  --b-accent-subtle-bg-active: var(--color-accent-alpha-5);
+  --b-accent-subtle-fg: var(--color-accent-11);
   --b-accent-outline-border: var(--color-accent-alpha-7);
   --b-accent-outline-border-hover: var(--color-accent-alpha-8);
   --b-accent-outline-bg-hover: var(--color-accent-alpha-2);
   --b-accent-outline-bg-active: var(--color-accent-alpha-3);
-  --b-accent-subtle-bg: var(--color-accent-alpha-3);
-  --b-accent-subtle-fg: var(--color-accent-11);
+  --b-accent-outline-fg: var(--color-accent-11);
 
   /* Neutral (mauve) */
   --b-neutral-solid-bg: var(--color-neutral-9);
   --b-neutral-solid-bg-hover: var(--color-neutral-10);
   --b-neutral-solid-fg: var(--b-bg-page);
+  --b-neutral-surface-bg: var(--b-bg-panel);
+  --b-neutral-surface-bg-hover: var(--b-bg-control);
+  --b-neutral-surface-border: var(--color-neutral-6);
+  --b-neutral-surface-border-hover: var(--color-neutral-7);
+  --b-neutral-surface-fg: var(--b-text-primary);
+  --b-neutral-subtle-bg: var(--color-neutral-alpha-3);
+  --b-neutral-subtle-bg-hover: var(--color-neutral-alpha-4);
+  --b-neutral-subtle-bg-active: var(--color-neutral-alpha-5);
+  --b-neutral-subtle-fg: var(--b-text-primary);
   --b-neutral-outline-border: var(--color-neutral-6);
   --b-neutral-outline-border-hover: var(--color-neutral-7);
   --b-neutral-outline-bg-hover: var(--color-neutral-alpha-2);
   --b-neutral-outline-bg-active: var(--color-neutral-alpha-3);
-  --b-neutral-subtle-bg: var(--color-neutral-alpha-3);
-  --b-neutral-subtle-fg: var(--b-text-primary);
+  --b-neutral-outline-fg: var(--b-text-primary);
 
   /* Danger (red) */
   --b-danger-solid-bg: var(--color-danger-9);
   --b-danger-solid-bg-hover: var(--color-danger-10);
   --b-danger-solid-fg: var(--b-bg-page);
+  --b-danger-surface-bg: var(--color-danger-alpha-2);
+  --b-danger-surface-bg-hover: var(--color-danger-alpha-3);
+  --b-danger-surface-border: var(--color-danger-alpha-6);
+  --b-danger-surface-border-hover: var(--color-danger-alpha-7);
+  --b-danger-surface-fg: var(--color-danger-11);
+  --b-danger-subtle-bg: var(--color-danger-alpha-3);
+  --b-danger-subtle-bg-hover: var(--color-danger-alpha-4);
+  --b-danger-subtle-bg-active: var(--color-danger-alpha-5);
+  --b-danger-subtle-fg: var(--color-danger-11);
   --b-danger-outline-border: var(--color-danger-alpha-7);
   --b-danger-outline-border-hover: var(--color-danger-alpha-8);
   --b-danger-outline-bg-hover: var(--color-danger-alpha-2);
   --b-danger-outline-bg-active: var(--color-danger-alpha-3);
-  --b-danger-subtle-bg: var(--color-danger-alpha-3);
-  --b-danger-subtle-fg: var(--color-danger-11);
+  --b-danger-outline-fg: var(--color-danger-11);
+
+  /* Success (green) */
+  --b-success-solid-bg: var(--color-success-9);
+  --b-success-solid-bg-hover: var(--color-success-10);
+  --b-success-solid-fg: var(--b-bg-page);
+  --b-success-surface-bg: var(--color-success-alpha-2);
+  --b-success-surface-bg-hover: var(--color-success-alpha-3);
+  --b-success-surface-border: var(--color-success-alpha-6);
+  --b-success-surface-border-hover: var(--color-success-alpha-7);
+  --b-success-surface-fg: var(--color-success-11);
+  --b-success-subtle-bg: var(--color-success-alpha-3);
+  --b-success-subtle-bg-hover: var(--color-success-alpha-4);
+  --b-success-subtle-bg-active: var(--color-success-alpha-5);
+  --b-success-subtle-fg: var(--color-success-11);
+  --b-success-outline-border: var(--color-success-alpha-7);
+  --b-success-outline-border-hover: var(--color-success-alpha-8);
+  --b-success-outline-bg-hover: var(--color-success-alpha-2);
+  --b-success-outline-bg-active: var(--color-success-alpha-3);
+  --b-success-outline-fg: var(--color-success-11);
+
+  /* Warning (amber — shares the accent palette) */
+  --b-warning-solid-bg: var(--color-warning-9);
+  --b-warning-solid-bg-hover: var(--color-warning-10);
+  --b-warning-solid-fg: var(--b-bg-page);
+  --b-warning-surface-bg: var(--color-warning-alpha-2);
+  --b-warning-surface-bg-hover: var(--color-warning-alpha-3);
+  --b-warning-surface-border: var(--color-warning-alpha-6);
+  --b-warning-surface-border-hover: var(--color-warning-alpha-7);
+  --b-warning-surface-fg: var(--color-warning-11);
+  --b-warning-subtle-bg: var(--color-warning-alpha-3);
+  --b-warning-subtle-bg-hover: var(--color-warning-alpha-4);
+  --b-warning-subtle-bg-active: var(--color-warning-alpha-5);
+  --b-warning-subtle-fg: var(--color-warning-11);
+  --b-warning-outline-border: var(--color-warning-alpha-7);
+  --b-warning-outline-border-hover: var(--color-warning-alpha-8);
+  --b-warning-outline-bg-hover: var(--color-warning-alpha-2);
+  --b-warning-outline-bg-active: var(--color-warning-alpha-3);
+  --b-warning-outline-fg: var(--color-warning-11);
 }

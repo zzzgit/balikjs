@@ -1,20 +1,112 @@
 .base {
-  --_badge-bg: transparent;
-  --_badge-fg: transparent;
-  --_badge-border: transparent;
+  --_badge-solid-bg: transparent;
+  --_badge-solid-fg: transparent;
+  --_badge-surface-bg: transparent;
+  --_badge-surface-border: transparent;
+  --_badge-surface-fg: transparent;
+  --_badge-subtle-bg: transparent;
+  --_badge-subtle-fg: transparent;
+  --_badge-outline-border: transparent;
+  --_badge-outline-fg: transparent;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--b-spacing-xs);
-  border: 1px solid var(--_badge-border);
+  border: 1px solid transparent;
   border-radius: var(--b-radius-round);
-  background-color: var(--_badge-bg);
-  color: var(--_badge-fg);
+  background-color: transparent;
+  color: transparent;
   font-family: inherit;
   font-weight: var(--b-font-weight-medium);
   line-height: 1;
   white-space: nowrap;
+  user-select: none;
+}
+
+/* ── Variant ── */
+
+.solid {
+  background-color: var(--_badge-solid-bg);
+  color: var(--_badge-solid-fg);
+}
+
+.surface {
+  background-color: var(--_badge-surface-bg);
+  border-color: var(--_badge-surface-border);
+  color: var(--_badge-surface-fg);
+}
+
+.subtle {
+  background-color: var(--_badge-subtle-bg);
+  color: var(--_badge-subtle-fg);
+}
+
+.outline {
+  border-color: var(--_badge-outline-border);
+  color: var(--_badge-outline-fg);
+}
+
+/* ── Intent ── */
+
+.intentNeutral {
+  --_badge-solid-bg: var(--b-neutral-solid-bg);
+  --_badge-solid-fg: var(--b-neutral-solid-fg);
+  --_badge-surface-bg: var(--b-neutral-surface-bg);
+  --_badge-surface-border: var(--b-neutral-surface-border);
+  --_badge-surface-fg: var(--b-neutral-surface-fg);
+  --_badge-subtle-bg: var(--b-neutral-subtle-bg);
+  --_badge-subtle-fg: var(--b-neutral-subtle-fg);
+  --_badge-outline-border: var(--b-neutral-outline-border);
+  --_badge-outline-fg: var(--b-neutral-outline-fg);
+}
+
+.intentAccent {
+  --_badge-solid-bg: var(--b-accent-solid-bg);
+  --_badge-solid-fg: var(--b-accent-solid-fg);
+  --_badge-surface-bg: var(--b-accent-surface-bg);
+  --_badge-surface-border: var(--b-accent-surface-border);
+  --_badge-surface-fg: var(--b-accent-surface-fg);
+  --_badge-subtle-bg: var(--b-accent-subtle-bg);
+  --_badge-subtle-fg: var(--b-accent-subtle-fg);
+  --_badge-outline-border: var(--b-accent-outline-border);
+  --_badge-outline-fg: var(--b-accent-outline-fg);
+}
+
+.intentDanger {
+  --_badge-solid-bg: var(--b-danger-solid-bg);
+  --_badge-solid-fg: var(--b-danger-solid-fg);
+  --_badge-surface-bg: var(--b-danger-surface-bg);
+  --_badge-surface-border: var(--b-danger-surface-border);
+  --_badge-surface-fg: var(--b-danger-surface-fg);
+  --_badge-subtle-bg: var(--b-danger-subtle-bg);
+  --_badge-subtle-fg: var(--b-danger-subtle-fg);
+  --_badge-outline-border: var(--b-danger-outline-border);
+  --_badge-outline-fg: var(--b-danger-outline-fg);
+}
+
+.intentSuccess {
+  --_badge-solid-bg: var(--b-success-solid-bg);
+  --_badge-solid-fg: var(--b-success-solid-fg);
+  --_badge-surface-bg: var(--b-success-surface-bg);
+  --_badge-surface-border: var(--b-success-surface-border);
+  --_badge-surface-fg: var(--b-success-surface-fg);
+  --_badge-subtle-bg: var(--b-success-subtle-bg);
+  --_badge-subtle-fg: var(--b-success-subtle-fg);
+  --_badge-outline-border: var(--b-success-outline-border);
+  --_badge-outline-fg: var(--b-success-outline-fg);
+}
+
+.intentWarning {
+  --_badge-solid-bg: var(--b-warning-solid-bg);
+  --_badge-solid-fg: var(--b-warning-solid-fg);
+  --_badge-surface-bg: var(--b-warning-surface-bg);
+  --_badge-surface-border: var(--b-warning-surface-border);
+  --_badge-surface-fg: var(--b-warning-surface-fg);
+  --_badge-subtle-bg: var(--b-warning-subtle-bg);
+  --_badge-subtle-fg: var(--b-warning-subtle-fg);
+  --_badge-outline-border: var(--b-warning-outline-border);
+  --_badge-outline-fg: var(--b-warning-outline-fg);
 }
 
 /* ── Size ── */
@@ -59,76 +151,6 @@
   min-width: calc(2 * var(--b-comp-secondary-height-xxl));
   padding: 0 14px;
   font-size: var(--b-font-size-lg);
-}
-
-/* ── Intent: solid ── */
-
-.solidDefault {
-  --_badge-bg: var(--b-border-strong);
-  --_badge-fg: var(--b-fg);
-  --_badge-border: var(--b-border-strong);
-}
-
-.solidDanger {
-  --_badge-bg: var(--color-danger-3);
-  --_badge-fg: var(--color-danger-11);
-  --_badge-border: var(--color-danger-3);
-}
-
-.solidSuccess {
-  --_badge-bg: var(--color-success-3);
-  --_badge-fg: var(--color-success-11);
-  --_badge-border: var(--color-success-3);
-}
-
-.solidWarning {
-  --_badge-bg: var(--color-warning-3);
-  --_badge-fg: var(--color-warning-11);
-  --_badge-border: var(--color-warning-3);
-}
-
-.solidInfo {
-  --_badge-bg: var(--color-info-3);
-  --_badge-fg: var(--color-info-11);
-  --_badge-border: var(--color-info-3);
-}
-
-.solidIntent {
-  --_badge-bg: var(--b-accent-subtle-bg);
-  --_badge-fg: var(--color-accent-11);
-  --_badge-border: var(--b-accent-subtle-bg);
-}
-
-/* ── Intent: outline ── */
-
-.outlineDefault {
-  --_badge-fg: var(--b-text-secondary);
-  --_badge-border: var(--b-border-strong);
-}
-
-.outlineDanger {
-  --_badge-fg: var(--color-danger-11);
-  --_badge-border: var(--color-danger-7);
-}
-
-.outlineSuccess {
-  --_badge-fg: var(--color-success-11);
-  --_badge-border: var(--color-success-7);
-}
-
-.outlineWarning {
-  --_badge-fg: var(--color-warning-11);
-  --_badge-border: var(--color-warning-7);
-}
-
-.outlineInfo {
-  --_badge-fg: var(--color-info-11);
-  --_badge-border: var(--color-info-7);
-}
-
-.outlineIntent {
-  --_badge-fg: var(--color-accent-11);
-  --_badge-border: var(--color-accent-7);
 }
 
 /* ── Dot ── */

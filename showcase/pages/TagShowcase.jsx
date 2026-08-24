@@ -2,8 +2,8 @@ import { For, createSignal } from 'solid-js'
 import { Tag } from '../../src/Tag/Tag.jsx'
 import '../../src/styles/index.css'
 
-const VARIANTS = ['solid', 'outline']
-const INTENTS = ['default', 'success', 'warning', 'danger', 'info']
+const VARIANTS = ['solid', 'surface', 'subtle', 'outline']
+const INTENTS = ['neutral', 'accent', 'success', 'warning', 'danger']
 
 export function TagShowcase() {
   const [tags, setTags] = createSignal(['React', 'Vue', 'Solid', 'Svelte'])
@@ -19,23 +19,25 @@ export function TagShowcase() {
 
       <h2>Variant</h2>
 
-      <h3 class="showcase-demo-label">Solid</h3>
-      <div class="showcase-demo-row" style="gap:8px;align-items:center;flex-wrap:wrap">
-        <For each={INTENTS}>
-          {(intent) => <Tag variant="solid" intent={intent}>{intent}</Tag>}
-        </For>
-      </div>
-
-      <h3 class="showcase-demo-label">Outline</h3>
-      <div class="showcase-demo-row" style="gap:8px;align-items:center;flex-wrap:wrap">
-        <For each={INTENTS}>
-          {(intent) => <Tag variant="outline" intent={intent}>{intent}</Tag>}
-        </For>
-      </div>
+      <For each={VARIANTS}>
+        {(variant) => (
+          <>
+            <h3 class="showcase-demo-label">
+              {variant[0].toUpperCase() + variant.slice(1)}
+              {variant === 'subtle' ? ' (default)' : ''}
+            </h3>
+            <div class="showcase-demo-row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <For each={INTENTS}>
+                {(intent) => <Tag variant={variant} intent={intent}>{intent}</Tag>}
+              </For>
+            </div>
+          </>
+        )}
+      </For>
 
       <h2>Size</h2>
 
-      <h3 class="showcase-demo-label">Solid — default intent</h3>
+      <h3 class="showcase-demo-label">Subtle — neutral intent</h3>
       <div class="showcase-demo-row" style="gap:8px;align-items:center;flex-wrap:wrap">
         <Tag size="xs">xs</Tag>
         <Tag size="sm">sm</Tag>
