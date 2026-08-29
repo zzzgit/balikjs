@@ -46,6 +46,17 @@
   border-color: var(--b-focus-border);
 }
 
+/* Intent drives the border through the same --_color-border hook the
+   outline variant uses. default emphasizes with the accent border;
+   neutral falls back to the quiet gray (tsumiki convention). */
+.intentDefault {
+  --_color-border: var(--b-accent-outline-border);
+}
+
+.intentNeutral {
+  --_color-border: var(--b-neutral-outline-border);
+}
+
 .sizeXs {
   --_min-height: 72px;
   padding: var(--b-comp-padding-y-xs) var(--b-comp-padding-x-xs);
