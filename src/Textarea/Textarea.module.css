@@ -6,6 +6,7 @@
   border-style: solid;
   border-color: var(--_border-color, transparent);
   border-radius: var(--_border-radius);
+  background-color: transparent;
   font-family: inherit;
   outline: none;
   box-shadow: none;
