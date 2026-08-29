@@ -1,4 +1,4 @@
-import { splitProps, mergeProps, createSignal, onCleanup, on } from 'solid-js'
+import { splitProps, mergeProps, createSignal, createEffect, onCleanup, on } from 'solid-js'
 import { Search, X } from 'lucide-solid'
 import { Input } from '../Input/Input.jsx'
 import { bem } from '../utils/bem.js'
@@ -31,12 +31,14 @@ export function SearchInput(props) {
   const [keyword, setKeyword] = createSignal('')
   let inputRef
 
-  on(keyword, (val) => {
-    const timer = setTimeout(() => {
-      local.onKeywordChange?.(val)
-    }, local.debounce)
-    onCleanup(() => clearTimeout(timer))
-  })
+  createEffect(
+    on(keyword, (val) => {
+      const timer = setTimeout(() => {
+        local.onKeywordChange?.(val)
+      }, local.debounce)
+      onCleanup(() => clearTimeout(timer))
+    }),
+  )
 
   const handleInput = (e) => {
     setKeyword(e.target.value)
