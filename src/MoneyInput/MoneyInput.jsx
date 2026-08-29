@@ -8,6 +8,7 @@ const DEFAULT_PROPS = {
   variant: 'outline',
   size: 'md',
   disabled: false,
+  intent: 'default',
   precision: 2,
   min: 0,
 }
@@ -16,6 +17,7 @@ const DEFAULT_PROPS = {
  * @param {import('solid-js').JSX.InputHTMLAttributes<HTMLInputElement> & {
  *   variant?: 'solid' | 'outline' | 'singleline'
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+ *   intent?: 'default' | 'neutral'
  *   value?: number | null
  *   onValueChange?: (value: number | null) => void
  *   currency?: string
@@ -31,7 +33,7 @@ export function MoneyInput(props) {
     mergeProps(DEFAULT_PROPS, props),
     [
       'variant', 'size', 'class', 'inputClassName', 'disabled', 'value', 'onValueChange',
-      'currency', 'suffix', 'precision', 'min', 'max', 'locale', 'placeholder',
+      'currency', 'suffix', 'precision', 'min', 'max', 'locale', 'placeholder', 'intent',
     ],
   )
 
@@ -118,6 +120,7 @@ export function MoneyInput(props) {
       ref={inputRef}
       variant={local.variant}
       size={local.size}
+      intent={local.intent}
       disabled={local.disabled}
       class={cn(bem('balik-money-input', local.variant, local.size), local.class)}
       inputClassName={cn(bem('balik-money-input__input'), local.inputClassName)}
