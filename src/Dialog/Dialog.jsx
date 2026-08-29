@@ -20,7 +20,7 @@ const DEFAULT_PROPS = {
   confirmLabel: 'Confirm',
   loading: false,
   danger: false,
-  backdropDismissible: true,
+  backdropDismissible: false,
 }
 
 // Sheet-mode dialogs are expected to have a title — header-less content
