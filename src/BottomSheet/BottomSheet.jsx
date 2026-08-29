@@ -1,4 +1,4 @@
-import { splitProps, mergeProps, createEffect, createSignal, on } from 'solid-js'
+import { splitProps, mergeProps, createEffect, createSignal, on, onCleanup } from 'solid-js'
 import { Portal } from 'solid-js/web'
 import { trapFocus } from '@zag-js/focus-trap'
 import { bem } from '../utils/bem.js'
