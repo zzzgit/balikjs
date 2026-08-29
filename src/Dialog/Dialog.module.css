@@ -137,8 +137,10 @@
 }
 
 /* Sheet-mode footer sits at the bottom of the screen; pad below the buttons so
-   they clear the iOS home indicator (env() is 0 on non-iOS). */
+   they clear the iOS home indicator (env() is 0 on non-iOS). Widen the gap
+   between buttons so they don't crowd each other on a full-width sheet. */
 .footerSheet {
+  gap: var(--b-spacing-lg);
   padding-bottom: calc(var(--_dialog-padding) + env(safe-area-inset-bottom, 0px));
 }
 
