@@ -93,7 +93,6 @@ function ensureRoot() {
 
     const cleanup = (commit) => {
       const prev = state()
-      if (commit.prev) return
       const resolve = _resolve
       const reject = _reject
       // Detach before settling so a subsequent confirm() (or the deferred
@@ -124,8 +123,8 @@ function ensureRoot() {
             cancelLabel={s().cancelLabel || 'Cancel'}
             danger={s().danger}
             footerClass={s().noCancel ? styles.footerCenter : undefined}
-            onConfirm={() => cleanup({ type: 'confirm', prev: s() })}
-            onCancel={() => cleanup({ type: 'cancel', prev: s() })}
+            onConfirm={() => cleanup({ type: 'confirm' })}
+            onCancel={() => cleanup({ type: 'cancel' })}
             onOpenChange={(d) => {
               if (!d.open) {
                 // Backdrop dismissal settles here; confirm/cancel have
