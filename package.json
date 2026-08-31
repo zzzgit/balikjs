@@ -1,6 +1,6 @@
 {
   "name": "@balikjs/mobile",
-  "version": "0.1.17",
+  "version": "0.1.25",
   "description": "A mobile-first UI component library built on top of Ark UI for Solid.js",
   "type": "module",
   "license": "MIT",
