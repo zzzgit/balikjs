@@ -128,7 +128,7 @@
 
 .footer {
   display: flex;
-  gap: var(--b-spacing-sm);
+  gap: var(--b-spacing-md);
   justify-content: flex-end;
   padding: var(--b-spacing-lg)
     calc(var(--_dialog-padding) + var(--b-spacing-sm))
@@ -140,7 +140,7 @@
    they clear the iOS home indicator (env() is 0 on non-iOS). Widen the gap
    between buttons so they don't crowd each other on a full-width sheet. */
 .footerSheet {
-  gap: var(--b-spacing-lg);
+  gap: var(--b-spacing-xl);
   padding-bottom: calc(var(--_dialog-padding) + env(safe-area-inset-bottom, 0px));
 }
 
