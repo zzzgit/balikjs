@@ -47,7 +47,7 @@ function SelectContent(props) {
           />
         </div>
       )}
-      <div class={styles.list}>
+      <div class={`${styles.list} scroller`}>
         <For each={filteredItems()}>
           {(item) => (
             <ArkSelect.Item item={item} class={styles.item}>

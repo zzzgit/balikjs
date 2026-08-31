@@ -130,6 +130,14 @@
   min-height: 0;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  /* Bottom clearance for the home indicator uses the same `max()` strategy
+     and the same constant as the Dialog sheet footer
+     (`--b-container-padding-lg`): it keeps the list's regular bottom rhythm on
+     devices without an inset (env() = 0 → 24px) and expands to the safe-area
+     height on iOS. It is NOT summed (`calc(constant + env())`) — CSS padding
+     never collapses, and stacking the two would leave an oversized gap under
+     the last row on inset devices. */
+  padding-bottom: max(var(--b-container-padding-lg), env(safe-area-inset-bottom, 0px));
 }
 
 .sheet :global([data-part="content"]) {
