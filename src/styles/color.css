@@ -152,18 +152,18 @@
   --b-focus-border: var(--color-accent-8);
   --b-focus-ring: var(--color-accent-8);
 
-  /* Overlay scrims — modal vs sheet. Neutral-alpha so they adapt to the
-     theme; dark mode overrides to a stronger dark scrim since the content
-     behind the overlay is already dark. */
-  --b-bg-overlay: var(--color-neutral-alpha-10);
-  --b-bg-overlay-soft: var(--color-neutral-alpha-9);
+  /* Overlay scrim — a single backdrop value shared by modal, sheet, and any
+     overlay (Modal/Sheet used to differ only in an arbitrary "heavier vs
+     lighter" step; unified to one value). Black-alpha based so it reads as a
+     dark scrim over any content in both themes (the neutral mauve-alpha scale
+     flips to light tints in dark mode, so it can't serve as a scrim). One
+     value across both modes. */
+  --b-bg-overlay: rgba(0, 0, 0, 0.6);
 }
 
 /* Dark mode: the neutral scale flips automatically via the Radix dark import.
-   Keep the page at step 1 (like light mode); only force pure-white text and
-   a stronger dark scrim. */
+   Keep the page at step 1 (like light mode); force pure-white text. The
+   overlay scrim stays the same value as light mode. */
 :root.dark {
   --b-fg: #ffffff;
-  --b-bg-overlay: rgba(0, 0, 0, 0.6);
-  --b-bg-overlay-soft: rgba(0, 0, 0, 0.5);
 }

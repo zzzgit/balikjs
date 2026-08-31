@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--b-z-index-modal);
-  background-color: var(--b-bg-overlay-soft);
+  background-color: var(--b-bg-overlay);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--b-transition-overlay-exit);
