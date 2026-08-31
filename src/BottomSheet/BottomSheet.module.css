@@ -37,7 +37,11 @@
   box-shadow: var(--b-shadow-up);
   display: flex;
   flex-direction: column;
-  transform: translateY(100%);
+  /* Closed resting state: slide off by the sheet's own height plus the
+     upward shadow's reach. A bare translateY(100%) leaves the top edge
+     flush with the screen bottom, letting the 32px `--b-shadow-up` blur
+     bleed back into the viewport as a dark band. */
+  transform: translateY(calc(100% + 48px));
   pointer-events: none;
   transition: transform var(--b-transition-overlay-exit);
 }

@@ -36,7 +36,9 @@
 .sideLeft {
   left: 0;
   border-right: 1px solid var(--b-border);
-  transform: translateX(-100%);
+  /* Extra clearance past the shadow reach; a bare translateX(-100%) lets
+     the `--b-shadow-lg` blur bleed back into the viewport when closed. */
+  transform: translateX(calc(-100% - 48px));
 }
 
 .sideLeft[data-open] {
@@ -46,7 +48,7 @@
 .sideRight {
   right: 0;
   border-left: 1px solid var(--b-border);
-  transform: translateX(100%);
+  transform: translateX(calc(100% + 48px));
 }
 
 .sideRight[data-open] {
