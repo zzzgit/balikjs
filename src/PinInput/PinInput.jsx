@@ -31,6 +31,7 @@ function PinInputRoot(props) {
         class={cn(bem('balik-pin-input'), styles.root, local.class)}
       >
         {local.children}
+        <ArkPinInput.HiddenInput />
       </ArkPinInput.Root>
     </PinInputContext.Provider>
   )
@@ -72,15 +73,8 @@ function PinInputInput(props) {
   )
 }
 
-function PinInputHiddenInput(props) {
-  const [local, rest] = splitProps(props, ['class'])
-
-  return (
-    <ArkPinInput.HiddenInput
-      {...rest}
-      class={local.class}
-    />
-  )
+function PinInputHiddenInput() {
+  return null
 }
 
 PinInputRoot.Original = ArkPinInput
