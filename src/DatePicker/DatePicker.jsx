@@ -18,6 +18,20 @@ const MONTH_NAMES_SHORT = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ]
 
+function toDateString(date) {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+function parseValue(v) {
+  if (v == null) return null
+  if (v instanceof Date) return v
+  const [y, m, d] = String(v).split('-').map(Number)
+  return new Date(y, (m || 1) - 1, d || 1)
+}
+
 function daysInMonth(year, month) {
   return new Date(year, month + 1, 0).getDate()
 }
@@ -51,9 +65,9 @@ const DEFAULT_PROPS = {
  * (backdrop, grabber, animation) to {@link BottomSheet}.
  *
  * @param {{
- *   value?: Date | null
- *   onValueChange?: (date: Date | null) => void
- *   onConfirm?: (date: Date) => void
+ *   value?: Date | string | null
+ *   onValueChange?: (value: string | null) => void
+ *   onConfirm?: (value: string) => void
  *   onCancel?: () => void
  *   min?: Date
  *   max?: Date
@@ -88,6 +102,8 @@ export function DatePicker(props) {
   const [selectedDay, setSelectedDay] = createSignal(now.getDate())
 
   const maxDay = createMemo(() => daysInMonth(selectedYear(), selectedMonth()))
+
+  const valueDate = createMemo(() => parseValue(local.value))
 
   // Keep the day in range when the month shrinks (e.g. Jan 31 → Feb).
   createEffect(() => {
@@ -147,14 +163,14 @@ export function DatePicker(props) {
   })
 
   const displayLabel = () => {
-    const v = local.value
+    const v = valueDate()
     if (!v) return local.placeholder
     return `${MONTH_NAMES_SHORT[v.getMonth()]} ${v.getDate()}, ${v.getFullYear()}`
   }
 
   function openSheet() {
     if (local.disabled) return
-    const d = local.value || now
+    const d = valueDate() || now
     setSelectedYear(d.getFullYear())
     setSelectedMonth(d.getMonth())
     setSelectedDay(Math.min(d.getDate(), daysInMonth(d.getFullYear(), d.getMonth())))
@@ -163,8 +179,9 @@ export function DatePicker(props) {
 
   function confirm() {
     const date = new Date(selectedYear(), selectedMonth(), selectedDay())
-    local.onValueChange?.(date)
-    local.onConfirm?.(date)
+    const output = toDateString(date)
+    local.onValueChange?.(output)
+    local.onConfirm?.(output)
     setOpen(false)
   }
 
@@ -189,7 +206,7 @@ export function DatePicker(props) {
         onClick={openSheet}
         data-part="trigger"
       >
-        <span class={cn(styles.triggerText, !local.value && styles.triggerPlaceholder)}>
+        <span class={cn(styles.triggerText, !valueDate() && styles.triggerPlaceholder)}>
           {displayLabel()}
         </span>
         <Calendar class={styles.triggerIcon} size={18} stroke-width={1.5} />

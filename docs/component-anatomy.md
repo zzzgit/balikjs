@@ -1415,7 +1415,7 @@ Verification code / OTP input. Wraps Ark UI `PinInput`. Each digit is a separate
 | `<PinInputLabel>` | `PinInput.Label` | label text |
 | `<PinInputControl>` | `PinInput.Control` | flex container for inputs |
 | `<PinInputInput>` | `PinInput.Input` | single digit field, requires `index` |
-| `<PinInputHiddenInput>` | `PinInput.HiddenInput` | hidden input for form submission |
+| `<PinInputHiddenInput>` | `PinInput.HiddenInput` | rendered automatically by `<PinInput>`; no-op placeholder |
 
 ### Props
 
@@ -1429,8 +1429,13 @@ Verification code / OTP input. Wraps Ark UI `PinInput`. Each digit is a separate
 | `disabled` | `boolean` | `false` | Disable all inputs |
 | `invalid` | `boolean` | `false` | Show error state |
 | `blurOnComplete` | `boolean` | `false` | Blur after all digits entered |
+| `name` | `string` | — | Input `name` for form submission — required for the hidden input to join a `<form>` |
 | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Primary component sizing, input width = height (square) |
 | `onValueComplete` | `(d: ValueChangeDetails) => void` | — | Fires when all digits filled |
+
+> **Form submission**: `<PinInput>` renders its hidden input automatically. The submitted field only joins the form when `name` is set, e.g. `<PinInput name="otp">`.
+>
+> **Centering**: `<PinInput>`'s root is `flex-direction: column`, so inputs are centered horizontally with `align-items: center` (not `justify-content`).
 
 ### Sub-component props
 
@@ -2256,14 +2261,15 @@ The backdrop and sheet animation are handled by BottomSheet.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `value` | `Date` \| `null` | `null` | Currently selected date |
-| `onValueChange` | `(date: Date` \| `null)` => void | — | Called when date is confirmed |
-| `onConfirm` | `(date: Date)` => void | — | Called on Confirm button press |
+| `value` | `Date` \| `string` \| `null` | `null` | Currently selected date. Accepts a `Date` object or a `"YYYY-MM-DD"` string |
+| `onValueChange` | `(value: string` \| `null`) => void | — | Called when date is confirmed. Emits `"YYYY-MM-DD"` |
+| `onConfirm` | `(value: string)` => void | — | Called on Confirm button press. Emits `"YYYY-MM-DD"` |
 | `onCancel` | `()` => void | — | Called when picker is dismissed |
 | `min` | `Date` | 100 years ago | Minimum selectable date |
 | `max` | `Date` | 10 years ahead | Maximum selectable date |
 | `title` | `string` | `'Select Date'` | Header title text |
 | `placeholder` | `string` | `'Select Date'` | Trigger text when no value selected |
+| `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Trigger size (same scale as `Input`) |
 | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Trigger size (same scale as `Input`) |
 | `disabled` | `boolean` | `false` | Disable the trigger button |
 | `invalid` | `boolean` | `false` | Danger border on trigger (also propagated from a parent `Field` context) |
@@ -2295,14 +2301,14 @@ import { DatePicker } from '@balikjs/mobile'
 
 // Controlled with value
 <DatePicker
-  value={selectedDate()}
+  value="2026-09-23"
   onValueChange={setSelectedDate}
 />
 
 // With optional confirm callback
 <DatePicker
-  value={selectedDate()}
-  onConfirm={(date) => saveDate(date)}
+  value="2026-09-23"
+  onConfirm={(value) => saveDate(value)}
   onCancel={() => setSelectedDate(null)}
 />
 
@@ -2314,9 +2320,14 @@ import { DatePicker } from '@balikjs/mobile'
   max={new Date(2025, 11, 31)}
   onValueChange={setBirthday}
 />
-
 // Disabled
 <DatePicker disabled placeholder="Unavailable" />
+
+// Value as a Date object
+<DatePicker
+  value={new Date(2026, 8, 23)}
+  onValueChange={setSelectedDate}
+/>
 ```
 
 ---
