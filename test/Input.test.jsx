@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
-import { render, screen, cleanup } from '@solidjs/testing-library'
+import { render, screen, cleanup, fireEvent } from '@solidjs/testing-library'
 import { Input } from '../src/Input/Input.jsx'
 import { Field } from '../src/Field/Field.jsx'
 import styles from '../src/Input/Input.module.css'
@@ -89,6 +89,50 @@ describe('Input', () => {
     const root = input.closest('[data-part="root"]')
     expect(root.querySelector('[data-part="password-toggle"]')).toBeNull()
     expect(root.querySelector('[data-part="affix"]').textContent).toBe('LOCKED')
+  })
+
+  it('focuses input when clicking a non-interactive prefix', () => {
+    render(() => <Input prefix={<span>icon</span>} placeholder="search" />)
+    const input = screen.getByPlaceholderText('search')
+    const root = input.closest('[data-part="root"]')
+    const affix = root.querySelector('[data-part="affix"]')
+    fireEvent.pointerDown(affix)
+    expect(document.activeElement).toBe(input)
+  })
+
+  it('focuses input when clicking a non-interactive suffix', () => {
+    render(() => <Input suffix=".00" placeholder="amount" />)
+    const input = screen.getByPlaceholderText('amount')
+    const root = input.closest('[data-part="root"]')
+    const affix = root.querySelector('[data-part="affix"]')
+    fireEvent.pointerDown(affix)
+    expect(document.activeElement).toBe(input)
+  })
+
+  it('does not steal focus when clicking an interactive element inside an affix', () => {
+    render(() => <Input suffix={<button type="button">clear</button>} placeholder="search" />)
+    const input = screen.getByPlaceholderText('search')
+    const root = input.closest('[data-part="root"]')
+    const button = root.querySelector('[data-part="affix"] button')
+    expect(button).toBeTruthy()
+    fireEvent.pointerDown(button)
+    expect(document.activeElement).not.toBe(input)
+  })
+
+  it('does not focus input when clicking an affix while disabled', () => {
+    render(() => <Input disabled prefix="$" placeholder="amount" />)
+    const input = screen.getByPlaceholderText('amount')
+    const root = input.closest('[data-part="root"]')
+    const affix = root.querySelector('[data-part="affix"]')
+    fireEvent.pointerDown(affix)
+    expect(document.activeElement).not.toBe(input)
+  })
+
+  it('forwards ref to the inner input', () => {
+    let captured
+    render(() => <Input ref={(el) => (captured = el)} placeholder="ref" />)
+    const input = screen.getByPlaceholderText('ref')
+    expect(captured).toBe(input)
   })
 
   it('applies inputClassName to inner input', () => {

@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup } from '@solidjs/testing-library'
 import { Textarea } from '../src/Textarea/Textarea.jsx'
+import styles from '../src/Textarea/Textarea.module.css'
 
 afterEach(cleanup)
 
@@ -13,6 +14,26 @@ describe('Textarea', () => {
     expect(textarea.className).toContain('balik-textarea')
     expect(textarea.className).toContain('balik-textarea--outline')
     expect(textarea.className).toContain('balik-textarea--md')
+  })
+
+  it('applies default intent class (accent) by default', () => {
+    render(() => <Textarea placeholder="default" />)
+    const textarea = screen.getByPlaceholderText('default')
+    expect(textarea.classList.contains(styles.intentDefault)).toBe(true)
+  })
+
+  it('applies neutral intent class', () => {
+    render(() => <Textarea intent="neutral" placeholder="neutral" />)
+    const textarea = screen.getByPlaceholderText('neutral')
+    expect(textarea.classList.contains(styles.intentNeutral)).toBe(true)
+    expect(textarea.classList.contains(styles.intentDefault)).toBe(false)
+  })
+
+  it('coerces neutral + solid to default intent', () => {
+    render(() => <Textarea intent="neutral" variant="solid" placeholder="solid" />)
+    const textarea = screen.getByPlaceholderText('solid')
+    expect(textarea.classList.contains(styles.intentDefault)).toBe(true)
+    expect(textarea.classList.contains(styles.intentNeutral)).toBe(false)
   })
 
   it('applies variant class', () => {

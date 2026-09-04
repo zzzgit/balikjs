@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup } from '@solidjs/testing-library'
-import { PinInput, PinInputLabel, PinInputControl, PinInputInput } from '../src/PinInput/PinInput.jsx'
+import { PinInput, PinInputLabel, PinInputControl, PinInputInput, PinInputHiddenInput } from '../src/PinInput/PinInput.jsx'
 
 if (typeof CSS === 'undefined' || !CSS.escape) {
   globalThis.CSS = {
@@ -83,7 +83,7 @@ describe('PinInput', () => {
     expect(input.className).toContain('custom-input')
   })
 
-  it('passes through name for form submission', () => {
+  it('auto-renders the hidden input for form submission', () => {
     render(() => (
       <PinInput name="otp">
         <PinInputControl>
@@ -91,7 +91,20 @@ describe('PinInput', () => {
         </PinInputControl>
       </PinInput>
     ))
-    const inputs = screen.getAllByRole('textbox')
-    expect(inputs.length).toBeGreaterThan(0)
+    const hidden = document.querySelector('input[aria-hidden="true"]')
+    expect(hidden).toBeTruthy()
+    expect(/** @type {HTMLInputElement} */ (hidden).name).toBe('otp')
+  })
+
+  it('exposes PinInputHiddenInput as a no-op placeholder', () => {
+    render(() => (
+      <PinInput>
+        <PinInputControl>
+          <PinInputInput index={0} />
+        </PinInputControl>
+        <PinInputHiddenInput />
+      </PinInput>
+    ))
+    expect(document.querySelectorAll('input[aria-hidden="true"]')).toHaveLength(1)
   })
 })
