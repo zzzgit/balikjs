@@ -47,11 +47,12 @@ const DEFAULT_PROPS = {
 export function Input(props) {
   const [local, rest] = splitProps(
     mergeProps(DEFAULT_PROPS, props),
-    ['variant', 'intent', 'size', 'class', 'inputClassName', 'type', 'prefix', 'suffix', 'disabled', 'invalid'],
+    ['variant', 'intent', 'size', 'class', 'inputClassName', 'type', 'prefix', 'suffix', 'disabled', 'invalid', 'ref'],
   )
 
   const [showPassword, setShowPassword] = createSignal(false)
   const isPassword = local.type === 'password'
+  let inputEl = null
 
   // Field context (when rendered inside <Field>) provides disabled/invalid.
   const field = useFieldContext()
@@ -85,17 +86,30 @@ export function Input(props) {
     )
   })
 
+  const handleAffixPointerDown = (e) => {
+    if (effectiveDisabled()) return
+    const target = e.target
+    if (target && target.closest && target.closest('button, a, input, select, textarea, label, [contenteditable]')) return
+    e.preventDefault()
+    inputEl?.focus()
+  }
+
   return (
     <div class={wrapperClass()} data-part="root">
       {local.prefix != null && (
         <span
           class={cn(bem('balik-input__affix'), styles.affix)}
           data-part="affix"
+          onPointerDown={handleAffixPointerDown}
         >
           {local.prefix}
         </span>
       )}
       <ark.input
+        ref={(el) => {
+          inputEl = el
+          if (typeof local.ref === 'function') local.ref(el)
+        }}
         {...rest}
         disabled={effectiveDisabled()}
         aria-invalid={effectiveInvalid() || undefined}
@@ -133,6 +147,7 @@ export function Input(props) {
         <span
           class={cn(bem('balik-input__affix'), styles.affix)}
           data-part="affix"
+          onPointerDown={handleAffixPointerDown}
         >
           {local.suffix}
         </span>
