@@ -101,6 +101,12 @@
   transform: translateY(100%);
 }
 
+/* While the sheet is closed but still mounted (exit transition in flight, or
+   `unmountOnExit={false}`), it must never intercept pointer events. */
+.contentSheet:not([data-state="open"]) {
+  pointer-events: none;
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -137,11 +143,16 @@
 }
 
 /* Sheet-mode footer sits at the bottom of the screen; pad below the buttons so
-   they clear the iOS home indicator (env() is 0 on non-iOS). Widen the gap
-   between buttons so they don't crowd each other on a full-width sheet. */
+   they clear the iOS home indicator. The clearance is a single value —
+   `max()` keeps the regular footer rhythm on devices without an inset
+   (env() = 0 → --b-container-padding-lg, the same clearance token the Select
+   list uses) and expands to the safe-area height on iOS. The footer is the
+   only element adding bottom clearance in sheet mode (no spacer div, no
+   stacked padding), so this never compounds. Widen the gap between buttons so
+   they don't crowd each other on a full-width sheet. */
 .footerSheet {
   gap: var(--b-spacing-xl);
-  padding-bottom: calc(var(--_dialog-padding) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: max(var(--b-container-padding-lg), env(safe-area-inset-bottom, 0px));
 }
 
 .footerSingle {

@@ -5,6 +5,7 @@ import { CloseButton } from '../CloseButton/CloseButton.jsx'
 import { cn } from '../utils/cn.js'
 import { bem } from '../utils/bem.js'
 import { Button } from '../Button/Button.jsx'
+import { DialogSheet } from './DialogSheet.jsx'
 import styles from './Dialog.module.css'
 
 const DEFAULT_PROPS = {
@@ -35,8 +36,14 @@ let warnedSheetNoTitle = false
  * - `mode="sheet"` (default) — slides up from the bottom, full-width, top-rounded corners
  * - `mode="modal"` — centered overlay with scale animation
  *
- * Both modes share the same Ark UI foundation (focus trap, Escape-to-close,
- * scroll lock) and the same Cancel / Confirm button footer.
+ * The two modes do NOT share the same foundation:
+ * - `mode="modal"` stays on the Ark UI modal (focus trap, Escape-to-close,
+ *   ark scroll lock). A centered dialog never triggers the iOS standalone-PWA
+ *   viewport shrink documented in `DialogSheet.jsx`, so it needs no special
+ *   handling.
+ * - `mode="sheet"` renders as the standalone non-modal `DialogSheet`
+ *   (same chrome, focus trap, and callback contract, but NO ark modal
+ *   scroll-lock — see `DialogSheet.jsx` for why).
  *
  * @param {{
  *   mode?: 'sheet' | 'modal'
@@ -68,7 +75,7 @@ export function Dialog(props) {
   const [local, rest] = splitProps(
     mergeProps(DEFAULT_PROPS, props),
     [
-      'mode', 'onOpen', 'onClose', 'onOpenChange',
+      'mode', 'open', 'onOpen', 'onClose', 'onOpenChange',
       'title', 'closeable', 'lazyMount', 'unmountOnExit',
       'showCancel', 'showConfirm', 'cancelLabel', 'confirmLabel',
       'onCancel', 'onConfirm', 'loading', 'danger',
@@ -78,6 +85,7 @@ export function Dialog(props) {
     ],
   )
 
+  const isSheet = local.mode === 'sheet'
   const isModal = local.mode === 'modal'
   const isControlled = () => local.open !== undefined
 
@@ -85,8 +93,8 @@ export function Dialog(props) {
   // Escape, or backdrop dismissal). Ark invokes `onOpenChange` only for
   // interaction-initiated changes — so a close reported here is always an
   // explicit cancel. Programmatic closes (consumers typically set `open=false`
-  // after `onConfirm`) go through Ark's CONTROLLED.CLOSE, which does NOT invoke
-  // `onOpenChange`; those are reported as plain closes by the effect below.
+  // after `onConfirm`) go through the controlled `open` flip below, which does
+  // NOT invoke `onOpenChange`; those are reported as plain closes by the effect.
   const handleOpenChange = (detail) => {
     if (detail.open) {
       if (!isControlled()) local.onOpen?.()
@@ -123,13 +131,13 @@ export function Dialog(props) {
   const hasHeader = () =>
     Boolean(local.title) || (isModal && local.closeable && !local.loading)
 
-  if (!isModal && !local.title && !warnedSheetNoTitle) {
+  if (isSheet && !local.title && !warnedSheetNoTitle) {
     warnedSheetNoTitle = true
     console.warn('[Dialog] sheet mode requires a title; use BottomSheet for header-less content.')
   }
 
-  const footerEl = (
-    <div data-scope="dialog" data-part="footer" class={cn(styles.footer, !isModal && local.footerPlacement !== 'top' && styles.footerSheet, singleButton && styles.footerSingle, local.footerClass)}>
+  const footerEl = (local.showCancel || local.showConfirm) ? (
+    <div data-scope="dialog" data-part="footer" class={cn(styles.footer, isSheet && local.footerPlacement !== 'top' && styles.footerSheet, singleButton && styles.footerSingle, local.footerClass)}>
       <Show when={local.showCancel}>
         <Button size="md" intent="neutral" data-part="negative-trigger" disabled={local.loading} onClick={handleCancel}>
           {local.cancelLabel}
@@ -141,25 +149,47 @@ export function Dialog(props) {
         </Button>
       </Show>
     </div>
-  )
+  ) : undefined
+
+  if (isSheet) {
+    return (
+      <DialogSheet
+        open={local.open}
+        title={local.title}
+        footer={footerEl}
+        footerPlacement={local.footerPlacement}
+        backdropBlur={local.backdropBlur}
+        backdropDismissible={local.backdropDismissible}
+        loading={local.loading}
+        class={local.class}
+        lazyMount={local.lazyMount}
+        unmountOnExit={local.unmountOnExit}
+        onDismiss={() => handleOpenChange({ open: false })}
+      >
+        {local.children}
+      </DialogSheet>
+    )
+  }
 
   return (
     <ArkDialog.Root
       {...rest}
+      open={local.open}
       onOpenChange={handleOpenChange}
       modal={local.modal}
       lazyMount={local.lazyMount}
       unmountOnExit={local.unmountOnExit}
       closeOnInteractOutside={local.backdropDismissible && !local.loading}
+      closeOnEscape={!local.loading}
     >
       <Portal mount={document.body}>
         <ArkDialog.Backdrop class={cn(styles.backdrop, local.backdropBlur && styles.blurred)} />
-        <ArkDialog.Positioner class={cn(styles.positioner, !isModal && styles.positionerSheet)}>
+        <ArkDialog.Positioner class={styles.positioner}>
           <ArkDialog.Content
             class={cn(
               bem('balik-dialog'),
               styles.content,
-              isModal ? styles.contentModal : styles.contentSheet,
+              styles.contentModal,
               local.class,
             )}
           >
@@ -175,9 +205,9 @@ export function Dialog(props) {
                 )}
               </div>
             )}
-            {local.footerPlacement === 'top' && (local.showCancel || local.showConfirm) && footerEl}
+            {local.footerPlacement === 'top' && footerEl}
             <div data-scope="dialog" data-part="body" class={styles.body}>{local.children}</div>
-            {local.footerPlacement !== 'top' && (local.showCancel || local.showConfirm) && footerEl}
+            {local.footerPlacement !== 'top' && footerEl}
           </ArkDialog.Content>
         </ArkDialog.Positioner>
       </Portal>
