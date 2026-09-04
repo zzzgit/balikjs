@@ -46,6 +46,24 @@ export function MoneyInputShowcase() {
         <MoneyInput variant="singleline" placeholder="0.00" />
       </div>
 
+      <h2>Intent</h2>
+      <p>
+        Border color — <code>default</code> (accent) vs <code>neutral</code>{' '}
+        (quiet gray). Ignored on solid.
+      </p>
+
+      <h3 class="showcase-demo-label">Default (accent)</h3>
+      <div class="showcase-demo-col">
+        <MoneyInput intent="default" placeholder="0.00" />
+        <MoneyInput variant="singleline" intent="default" placeholder="0.00" />
+      </div>
+
+      <h3 class="showcase-demo-label">Neutral</h3>
+      <div class="showcase-demo-col">
+        <MoneyInput intent="neutral" placeholder="0.00" />
+        <MoneyInput variant="singleline" intent="neutral" placeholder="0.00" />
+      </div>
+
       <h2>Size</h2>
       <p>Five size steps from xs (32px) to xl (48px), height-anchored.</p>
 

@@ -3,12 +3,13 @@ import { DatePicker } from '../../src/DatePicker/DatePicker.jsx'
 import '../../src/styles/index.css'
 
 export function DatePickerShowcase() {
-  const [basicDate, setBasicDate] = createSignal(new Date())
-  const [rangeDate, setRangeDate] = createSignal(new Date())
-  const [presetDate, setPresetDate] = createSignal(new Date(2000, 0, 1))
+  const [basicDate, setBasicDate] = createSignal('2026-09-23')
+  const [rangeDate, setRangeDate] = createSignal('2026-09-23')
+  const [presetDate, setPresetDate] = createSignal('2000-01-01')
 
-  const formatDate = (d) => {
-    if (!d) return '—'
+  const formatDate = (v) => {
+    if (!v) return '—'
+    const d = new Date(v)
     return d.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -86,8 +87,8 @@ export function DatePickerShowcase() {
       <pre class="showcase-code">{`import { DatePicker } from '@balikjs/mobile'
 
 <DatePicker
-  value={date()}
-  onConfirm={(date) => { ... }}
+  value="2026-09-23"
+  onConfirm={(value) => { ... }}
   min={new Date(2020, 0, 1)}
   max={new Date(2030, 11, 31)}
   title="Select Date"

@@ -9,6 +9,7 @@ const Home = lazy(() => import('./pages/Home.jsx').then((m) => ({ default: m.Hom
 const ButtonShowcase = lazy(() => import('./pages/ButtonShowcase.jsx').then((m) => ({ default: m.ButtonShowcase })))
 const InputShowcase = lazy(() => import('./pages/InputShowcase.jsx').then((m) => ({ default: m.InputShowcase })))
 const MoneyInputShowcase = lazy(() => import('./pages/MoneyInputShowcase.jsx').then((m) => ({ default: m.MoneyInputShowcase })))
+const PhoneInputShowcase = lazy(() => import('./pages/PhoneInputShowcase.jsx').then((m) => ({ default: m.PhoneInputShowcase })))
 const TextareaShowcase = lazy(() => import('./pages/TextareaShowcase.jsx').then((m) => ({ default: m.TextareaShowcase })))
 const SelectShowcase = lazy(() => import('./pages/SelectShowcase.jsx').then((m) => ({ default: m.SelectShowcase })))
 const SelectPcShowcase = lazy(() => import('./pages/SelectPcShowcase.jsx').then((m) => ({ default: m.SelectPcShowcase })))
@@ -118,6 +119,7 @@ export function App() {
         <Route path="/button" component={ButtonShowcase} />
         <Route path="/input" component={InputShowcase} />
         <Route path="/money-input" component={MoneyInputShowcase} />
+        <Route path="/phone-input" component={PhoneInputShowcase} />
         <Route path="/textarea" component={TextareaShowcase} />
         <Route path="/select" component={SelectShowcase} />
         <Route path="/select-pc" component={SelectPcShowcase} />

@@ -14,6 +14,7 @@ const NAV_GROUPS = [
       { path: '/button', label: 'Button' },
       { path: '/input', label: 'Input' },
       { path: '/money-input', label: 'MoneyInput' },
+      { path: '/phone-input', label: 'PhoneInput' },
       { path: '/textarea', label: 'Textarea' },
       { path: '/select', label: 'Select (ark)' },
       { path: '/select-pc', label: 'SelectPc (ark)' },
