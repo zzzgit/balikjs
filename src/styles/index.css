@@ -88,3 +88,20 @@ a {
 :where([hidden]) {
   display: none;
 }
+
+/* Scroller utility: opt a scroll region into contained native rubber-band
+   overscroll (iOS 16+). It is a plain global class — not a CSS-module class —
+   so any scroll region, library- or app-owned, can opt in by adding `scroller`
+   next to its own class:
+
+     <div class={`${myScrollClass} scroller`}>
+
+   Do NOT set overscroll-behavior in a region's own class when it also uses
+   `.scroller`: a module class and `.scroller` would tie on specificity (both
+   single-class) and fall back to stylesheet order. A global hard-edge default
+   (`overscroll-behavior: none`) is an app-shell decision and intentionally NOT
+   part of this reset. See the Overscroll utility section in
+   docs/architecture-design.md. */
+.scroller {
+  overscroll-behavior: contain;
+}
