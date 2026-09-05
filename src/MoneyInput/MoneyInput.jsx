@@ -133,7 +133,7 @@ export function MoneyInput(props) {
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
       prefix={local.currency && (
-        <span class={styles.currency}>{local.currency}</span>
+        <span>{local.currency}</span>
       )}
       suffix={local.suffix && (
         <span class={styles.suffix}>{local.suffix}</span>
