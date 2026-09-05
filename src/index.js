@@ -1,6 +1,7 @@
 export { Button } from './Button'
 export { Input } from './Input'
 export { MoneyInput } from './MoneyInput'
+export { PhoneInput } from './PhoneInput'
 export { Textarea } from './Textarea'
 export { Select } from './Select'
 export { SelectPc } from './SelectPc'
