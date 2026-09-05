@@ -216,6 +216,7 @@ export function DatePicker(props) {
         open={open()}
         class={styles.sheet}
         dismissible={local.closeOnBackdrop}
+        draggable={false}
         onOpenChange={(d) => { if (!d.open) cancel() }}
       >
         <div class={styles.header}>
