@@ -54,6 +54,26 @@ export function BottomSheet(props) {
   let lastY = 0
   let lastT = 0
   let velocity = 0
+  let rafId = 0
+  let pendingTranslate = null
+
+  // Coalesce pointermove writes into one transform per frame; fast fingers
+  // emit several moves per frame and redundant style writes cause jank.
+  const flushTransform = () => {
+    rafId = 0
+    if (pendingTranslate === null || !sheetEl) return
+    sheetEl.style.transform = `translate3d(0, ${pendingTranslate}px, 0)`
+  }
+
+  const scheduleTransform = (px) => {
+    pendingTranslate = px
+    if (!rafId) rafId = requestAnimationFrame(flushTransform)
+  }
+
+  const cancelTransform = () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0 }
+    pendingTranslate = null
+  }
 
   const onGrabberPointerDown = (e) => {
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -73,12 +93,12 @@ export function BottomSheet(props) {
     lastT = e.timeStamp
     currentDy = dy
     // Follow the finger downward; rubber-band resistance upward.
-    const translate = dy >= 0 ? dy : dy / RUBBER_BAND_FACTOR
-    sheetEl.style.transform = `translateY(${translate}px)`
+    scheduleTransform(dy >= 0 ? dy : dy / RUBBER_BAND_FACTOR)
   }
 
   const settle = (shouldClose) => {
     setDragging(false)
+    cancelTransform()
     // Clear the inline transform — the CSS transition (re-enabled once the
     // `dragging` class is gone) animates from the dragged position to
     // either the open (0) or closed (100%) resting state.
@@ -105,6 +125,8 @@ export function BottomSheet(props) {
 
   // Lock body scroll when open.
   useScrollLock(() => local.open)
+
+  onCleanup(cancelTransform)
 
   // Focus-trap the sheet while it is open. `@zag-js/focus-trap` keeps a module
   // level trap stack shared with Ark UI's dialog focus trap: activating this

@@ -52,9 +52,11 @@
   transition: transform var(--b-transition-overlay-enter);
 }
 
-/* While the user drags, the inline transform must not be animated. */
+/* While the user drags, the inline transform must not be animated and the
+   sheet should stay on its own compositor layer to track the pointer 1:1. */
 .sheet.dragging {
   transition: none;
+  will-change: transform;
 }
 
 /* Extension pane below the sheet: when the grabber is over-dragged
