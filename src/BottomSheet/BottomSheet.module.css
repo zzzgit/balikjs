@@ -80,7 +80,7 @@
   /* The grabber is an edge element with a fixed-height hit area: its height
      is fixed so the handle hugs the top edge and the hit target stays
      consistent regardless of content. */
-  height: 24px;
+  height: 36px;
   flex-shrink: 0;
   cursor: grab;
   touch-action: none;
