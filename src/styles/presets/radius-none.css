@@ -1,0 +1,27 @@
+:root {
+  --b-radius-round: 0;
+
+  --b-radius-l3-xs: 0;
+  --b-radius-l2-xs: 0;
+  --b-radius-l1-xs: 0;
+
+  --b-radius-l3-sm: 0;
+  --b-radius-l2-sm: 0;
+  --b-radius-l1-sm: 0;
+
+  --b-radius-l3-md: 0;
+  --b-radius-l2-md: 0;
+  --b-radius-l1-md: 0;
+
+  --b-radius-l3-lg: 0;
+  --b-radius-l2-lg: 0;
+  --b-radius-l1-lg: 0;
+
+  --b-radius-l3-xl: 0;
+  --b-radius-l2-xl: 0;
+  --b-radius-l1-xl: 0;
+
+  --b-radius-l3-xxl: 0;
+  --b-radius-l2-xxl: 0;
+  --b-radius-l1-xxl: 0;
+}

@@ -1,0 +1,27 @@
+:root {
+  --b-radius-round: 9999px;
+
+  --b-radius-l3-xs: 8px;
+  --b-radius-l2-xs: 4px;
+  --b-radius-l1-xs: 2px;
+
+  --b-radius-l3-sm: 8px;
+  --b-radius-l2-sm: 4px;
+  --b-radius-l1-sm: 2px;
+
+  --b-radius-l3-md: 10px;
+  --b-radius-l2-md: 6px;
+  --b-radius-l1-md: 3px;
+
+  --b-radius-l3-lg: 12px;
+  --b-radius-l2-lg: 6px;
+  --b-radius-l1-lg: 4px;
+
+  --b-radius-l3-xl: 14px;
+  --b-radius-l2-xl: 8px;
+  --b-radius-l1-xl: 5px;
+
+  --b-radius-l3-xxl: 20px;
+  --b-radius-l2-xxl: 12px;
+  --b-radius-l1-xxl: 8px;
+}

@@ -1,6 +1,6 @@
 {
   "name": "@balikjs/mobile",
-  "version": "0.1.25",
+  "version": "0.1.31",
   "description": "A mobile-first UI component library built on top of Ark UI for Solid.js",
   "type": "module",
   "license": "MIT",
@@ -16,11 +16,14 @@
       "solid": "./dist/index.js",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./styles/*": "./src/styles/*"
   },
   "main": "./dist/index.js",
   "files": [
-    "dist"
+    "dist",
+    "src/styles",
+    "docs/component-anatomy.md"
   ],
   "sideEffects": [
     "./dist/styles.css"

@@ -96,7 +96,7 @@ describe('Input', () => {
     const input = screen.getByPlaceholderText('search')
     const root = input.closest('[data-part="root"]')
     const affix = root.querySelector('[data-part="affix"]')
-    fireEvent.pointerDown(affix)
+    fireEvent.pointerUp(affix)
     expect(document.activeElement).toBe(input)
   })
 
@@ -105,7 +105,7 @@ describe('Input', () => {
     const input = screen.getByPlaceholderText('amount')
     const root = input.closest('[data-part="root"]')
     const affix = root.querySelector('[data-part="affix"]')
-    fireEvent.pointerDown(affix)
+    fireEvent.pointerUp(affix)
     expect(document.activeElement).toBe(input)
   })
 
@@ -115,7 +115,7 @@ describe('Input', () => {
     const root = input.closest('[data-part="root"]')
     const button = root.querySelector('[data-part="affix"] button')
     expect(button).toBeTruthy()
-    fireEvent.pointerDown(button)
+    fireEvent.pointerUp(button)
     expect(document.activeElement).not.toBe(input)
   })
 
@@ -124,7 +124,7 @@ describe('Input', () => {
     const input = screen.getByPlaceholderText('amount')
     const root = input.closest('[data-part="root"]')
     const affix = root.querySelector('[data-part="affix"]')
-    fireEvent.pointerDown(affix)
+    fireEvent.pointerUp(affix)
     expect(document.activeElement).not.toBe(input)
   })
 

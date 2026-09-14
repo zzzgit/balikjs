@@ -1,0 +1,88 @@
+@import '@radix-ui/colors/red.css';
+@import '@radix-ui/colors/red-alpha.css';
+@import '@radix-ui/colors/red-dark.css';
+@import '@radix-ui/colors/red-dark-alpha.css';
+@import '@radix-ui/colors/orange.css';
+@import '@radix-ui/colors/orange-alpha.css';
+@import '@radix-ui/colors/orange-dark.css';
+@import '@radix-ui/colors/orange-dark-alpha.css';
+@import '@radix-ui/colors/green.css';
+@import '@radix-ui/colors/green-alpha.css';
+@import '@radix-ui/colors/green-dark.css';
+@import '@radix-ui/colors/green-dark-alpha.css';
+@import '@radix-ui/colors/tomato.css';
+@import '@radix-ui/colors/tomato-alpha.css';
+@import '@radix-ui/colors/tomato-dark.css';
+@import '@radix-ui/colors/tomato-dark-alpha.css';
+@import '@radix-ui/colors/yellow.css';
+@import '@radix-ui/colors/yellow-alpha.css';
+@import '@radix-ui/colors/yellow-dark.css';
+@import '@radix-ui/colors/yellow-dark-alpha.css';
+@import '@radix-ui/colors/teal.css';
+@import '@radix-ui/colors/teal-alpha.css';
+@import '@radix-ui/colors/teal-dark.css';
+@import '@radix-ui/colors/teal-dark-alpha.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/amber-alpha.css';
+@import '@radix-ui/colors/amber-dark.css';
+@import '@radix-ui/colors/amber-dark-alpha.css';
+@import '@radix-ui/colors/ruby.css';
+@import '@radix-ui/colors/ruby-alpha.css';
+@import '@radix-ui/colors/ruby-dark.css';
+@import '@radix-ui/colors/ruby-dark-alpha.css';
+@import '@radix-ui/colors/jade.css';
+@import '@radix-ui/colors/jade-alpha.css';
+@import '@radix-ui/colors/jade-dark.css';
+@import '@radix-ui/colors/jade-dark-alpha.css';
+
+.cs-swatches {
+    display: flex;
+    gap: 2px;
+    margin: 8px 0 10px;
+}
+
+.cs-swatch {
+    flex: 1;
+    height: 28px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    border-radius: var(--b-radius-l1-xs);
+}
+
+.rs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.rs-input {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--color-neutral-7);
+    border-radius: var(--b-radius-l1-md);
+    background: var(--b-bg-control);
+    color: var(--b-fg);
+    font-size: 14px;
+}
+
+.rs-panel {
+    margin-top: 12px;
+    padding: 16px;
+    background: var(--b-bg-panel);
+    border: 1px solid var(--color-neutral-6);
+    border-radius: var(--b-radius-l2-md);
+    font-size: 13px;
+    color: var(--b-text-secondary);
+}
+
+.rs-dialog {
+    margin-top: 12px;
+    padding: 20px;
+    background: var(--b-bg-panel);
+    border: 1px solid var(--color-neutral-6);
+    border-radius: var(--b-radius-l3-md);
+    font-size: 13px;
+    color: var(--b-text-secondary);
+}

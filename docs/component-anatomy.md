@@ -258,7 +258,7 @@ import { Textarea } from '@balikjs/mobile'
 | `placeholder` | trigger placeholder text |
 | `filterPlaceholder` | filter input placeholder (when `filter`) |
 
-The mobile Select sheet uses BottomSheet and **never auto-focuses its filter**; its content is focus-trapped via the shared `@zag-js/focus-trap` stack while open, so a Select sheet opened inside a modal Dialog pauses the dialog's focus trap (the filter input can hold focus on iOS).
+The mobile Select sheet uses BottomSheet and **never auto-focuses its filter**; its content is focus-trapped via the shared `@zag-js/focus-trap` stack while open. Because the trap stack is shared with both the ark modal Dialog and the non-modal `DialogSheet`, a Select sheet opened inside a Dialog (modal or sheet) pauses the dialog's trap so the filter input can hold focus on iOS.
 
 All other slots (trigger icon, item content, etc.) are internal.
 
@@ -675,18 +675,37 @@ toast({ title: "Sticky", intent: "warning", duration: 0 })
 
 ## Dialog
 
-Dialog is a unified overlay component that directly wraps Ark UI's `Dialog` primitive (`@ark-ui/solid`). It supports two presentation modes via the `mode` prop: `modal` (centered overlay) and `sheet` (slide-up from bottom). Both modes share the same Ark UI foundation (focus trap, Escape-to-close, scroll lock) and the same built-in Cancel / Confirm button footer.
+Dialog is a unified overlay component that supports two presentation modes via the `mode` prop: `modal` (centered overlay) and `sheet` (slide-up from bottom). Both modes share the same chrome and the same built-in Cancel / Confirm button footer — but they are **not** built on the same foundation:
+
+- `mode="modal"` directly wraps Ark UI's `Dialog` primitive (`@ark-ui/solid`): full ark modal (focus trap, Escape-to-close, ark scroll lock). A centered dialog never triggers the iOS standalone-PWA viewport shrink below, so it needs no special handling.
+- `mode="sheet"` renders as the standalone **non-modal `DialogSheet`** (`src/Dialog/DialogSheet.jsx`). It deliberately does **not** use the ark modal: ark's modal scroll-lock pins `<body>` with `position: fixed` on iOS, which shrinks the layout viewport of an installed standalone PWA (~47px) so a bottom-anchored sheet bottoms out above the true screen bottom. `DialogSheet` mirrors `BottomSheet`'s non-pinning mechanics (plain `overflow: hidden` scroll lock + the shared `@zag-js/focus-trap` stack) so the sheet stays flush to the real bottom. See the module header comment in `DialogSheet.jsx` for the full rationale.
 
 ### API unification
 
-Dialog directly wraps Ark UI `Dialog` for both modes, so the `onOpenChange` signature is consistently `(detail: { open: boolean }) => void` (Ark UI convention). Props like `lazyMount` / `unmountOnExit` apply to both modes.
+Both modes expose the same controlled `open` + `onOpenChange` signature (`(detail: { open: boolean }) => void`, the Ark UI convention), and `lazyMount` / `unmountOnExit` apply to both modes (`DialogSheet` implements its own presence gate with the same semantics).
 
 ### Architecture
 
 ```
-<Dialog mode="modal" />  →  Ark UI Dialog (centered overlay)
-<Dialog mode="sheet" />  →  Ark UI Dialog (slide-up from bottom)
+<Dialog mode="modal" />  →  Ark UI Dialog (centered overlay; ark modal, scroll lock, focus trap)
+<Dialog mode="sheet" />  →  DialogSheet (standalone non-modal overlay; no ark modal, no ark scroll lock)
 ```
+
+### Sheet-mode DOM structure
+
+```html
+<div class="...backdrop..." data-state="open">                 <!-- backdrop (click to dismiss) -->
+<div class="...positioner ...positionerSheet...">              <!-- fixed, bottom-anchored flex -->
+  <div class="balik-dialog ...content ...contentSheet..."
+       role="dialog" aria-modal="true" data-state="open">      <!-- DialogSheet content -->
+    <div class="...header..."><h2 class="...title...">Title</h2></div>
+    <div class="...body..."><!-- children --></div>
+    <div class="...footer ...footerSheet...">[Cancel] [Confirm]</div>
+  </div>
+</div>
+```
+
+The sheet chrome (`.header`, `.title`, `.body`, `.footer`) lives in `src/Dialog/Dialog.module.css`, shared by the ark modal mode and the custom sheet so the two presentations cannot drift visually. `DialogSheet` is internal — it is not exported from the package.
 
 The former `Modal` component has been removed — its functionality is directly in `Dialog` via `mode="modal"`.
 
@@ -725,10 +744,12 @@ Button layout: when both `showCancel` and `showConfirm` are `true`, the footer i
 
 | Static prop | Value | Description |
 |---|---|---|
-| `Dialog.Original` | `ArkDialog` | Full Ark UI `Dialog` namespace for slot-level composition (replaces `Modal.Original`) |
+| `Dialog.Original` | `ArkDialog` | Full Ark UI `Dialog` namespace for slot-level composition (replaces `Modal.Original`). Composes the raw Ark UI modal — pair it with `mode="modal"`. |
 
 > **Note:** `Dialog.BottomSheet` has been removed. Import `BottomSheet` directly:
 > `import { BottomSheet } from '@balikjs/mobile'`
+>
+> **Note:** `mode="sheet"` does not render through Ark, so `.Original` sub-parts only apply in modal mode. `DialogSheet` is internal and reuses the same DOM (`data-scope="dialog"` / `data-part="header|body|footer|content"`) for CSS and testing hooks.
 
 ### Usage
 
@@ -2386,6 +2407,65 @@ import { MoneyInput } from '@balikjs/mobile'
 <MoneyInput currency="¥" precision={2} />
 <MoneyInput currency="$" suffix="/mo" value={99.9} />
 <MoneyInput disabled placeholder="Unavailable" />
+```
+
+---
+
+## PhoneInput
+
+Phone-number input with a fixed country-code prefix and a preset digit mask. Wraps `Input` (`type="tel"`, `inputmode="numeric"`). The value contract is the **raw digits** (no separators); the field renders them grouped per the country preset. Unknown country codes fall back to the `+63` preset. Ported from the tsumiki preset table.
+
+### DOM structure
+
+```html
+<div class="balik-phone-input balik-input ..."> <!-- Input wrapper -->
+  <span class="...affix...">+63</span>          <!-- country-code prefix (optional) -->
+  <input type="tel" inputmode="numeric" maxlength="12" value="091-712-3456" />
+</div>
+```
+
+### Anatomy mapping
+
+| balik | base | Slot |
+|---|---|---|
+| `<PhoneInput>` | `<Input type="tel">` | `countryCode` → affix prefix |
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'solid'` \| `'outline'` \| `'singleline'` | `'outline'` | Passed to `Input` |
+| `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Passed to `Input` |
+| `value` | `string` \| `null` | — | Raw digits (controlled; displayed formatted) |
+| `onValueChange` | `(value: string) => void` | — | Fires on input with raw digits, capped at the preset length |
+| `countryCode` | `string` | `'+63'` | Prefix text; selects the digit mask preset |
+| `placeholder` | `string` | preset placeholder | Defaults to the preset's placeholder (`9XX-XXX-XXXX` …) unless provided |
+| `disabled` | `boolean` | `false` | Disable input |
+| `class` / `inputClassName` | `string` | — | Outer / inner class |
+
+All remaining props pass through to the underlying `<input>` (`onFocus`, `onBlur`, `id`, `name`, …).
+
+### Presets
+
+| `countryCode` | Digits | Format | Placeholder |
+|---|---|---|---|
+| `'+63'` | 10 | `###-###-####` | `9XX-XXX-XXXX` |
+| `'+86'` | 11 | `###-####-####` | `1XX-XXXX-XXXX` |
+
+### Behavior
+
+- The `value` / `onValueChange` contract is raw digits only; the field display is always grouped per the active preset.
+- Input is capped at the preset's digit count and a `maxlength` on the formatted string.
+- A code not in the preset table keeps its prefix but formats as `+63`.
+
+### Usage
+
+```jsx
+import { PhoneInput } from '@balikjs/mobile'
+
+const [mobile, setMobile] = createSignal('')
+
+<PhoneInput countryCode="+86" value={mobile()} onValueChange={setMobile} />
 ```
 
 ---

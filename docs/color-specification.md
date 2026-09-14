@@ -6,7 +6,7 @@ Version 2.3.0
 
 - Introduced the **semantic token layer** (`semantic.css`) sitting between the raw palette (`color.css`) and the components. It exposes a container-aware background hierarchy (`--b-bg-page` / `--b-bg-panel` / `--b-bg-control`), text hierarchy (`--b-text-primary/secondary/subtle`), border hierarchy (`--b-border` / `--b-border-strong`), and the **palette variant matrix** — each palette (accent/neutral/danger/success/warning) exposes `solid`, `surface`, `subtle`, and `outline` variants with alpha hover/active states that read identically over the page and over panel/sheet surfaces.
 - **Uniform disabled state** — a single `--b-disabled-opacity: 0.5` fade applied on top of any variant (no gray recolor). The gray aliases `--color-disabled-fg` / `--color-disabled-border` are alpha-based so they read identically over any background.
-- **Overlay scrims** — `--b-bg-overlay` / `--b-bg-overlay-soft` for modal vs sheet. Neutral-alpha in light mode; dark mode overrides to a stronger black scrim.
+- **Unified overlay scrim** — a single `--b-bg-overlay` for modal, sheet, and drawer backdrops (replaces the former modal/sheet split). Black-alpha `rgba(0,0,0,.6)` in both modes.
 - **Focus tokens renamed** — `--color-focus-bg` / `--color-focus-border` → `--b-focus-bg` / `--b-focus-border`, plus a new `--b-focus-ring` for outline-based focus rings (Clipboard, Link, Fab).
 - **Dead-token cleanup** — removed unused `--color-disabled-bg` and the `--b-pressed` / `--b-pressed-accent` alias duplicates (components reference `--b-color-pressed` / `--b-color-pressed-accent` directly).
 - **Badge/Tag/FilterGroup variants** — Badge and Tag moved from a `solid` boolean to a 4-variant matrix (`solid`/`surface`/`subtle`/`outline`, default `subtle`); FilterGroup pills now render through `Button` (`variant`/`intent`) instead of ToggleGroup.
@@ -208,8 +208,7 @@ Defined in `color.css`:
 | `--b-disabled-opacity` | `0.5` | Uniform fade on top of any variant |
 | `--color-disabled-fg` | `--color-neutral-alpha-8` | Disabled text (alpha, background-agnostic) |
 | `--color-disabled-border` | `--color-neutral-alpha-7` | Disabled border |
-| `--b-bg-overlay` | `--color-neutral-alpha-10` | Modal scrim (dark mode: `rgba(0,0,0,.6)`) |
-| `--b-bg-overlay-soft` | `--color-neutral-alpha-9` | Sheet scrim (dark mode: `rgba(0,0,0,.5)`) |
+| `--b-bg-overlay` | `rgba(0,0,0,.6)` | Single backdrop scrim for modal/sheet/drawer (same value in both modes) |
 | `--b-focus-bg` | `--b-surface-raised-hover` | Field focus background |
 | `--b-focus-border` | `--color-accent-8` | Field focus border |
 | `--b-focus-ring` | `--color-accent-8` | Focus ring (outline) for Link/Clipboard/Fab |
@@ -409,16 +408,13 @@ Alternatively, manually edit `src/styles/theme.css`:
   --b-focus-border: var(--color-accent-8);
   --b-focus-ring: var(--color-accent-8);
 
-  /* Overlay scrims */
-  --b-bg-overlay: var(--color-neutral-alpha-10);
-  --b-bg-overlay-soft: var(--color-neutral-alpha-9);
+  /* Overlay scrim — single backdrop value shared by modal, sheet, and drawer */
+  --b-bg-overlay: rgba(0, 0, 0, 0.6);
 }
 
 /* Dark mode: page stays at step 1; the neutral scale flips via dark imports. */
 :root.dark {
   --b-fg: #ffffff;
-  --b-bg-overlay: rgba(0, 0, 0, 0.6);
-  --b-bg-overlay-soft: rgba(0, 0, 0, 0.5);
 }
 ```
 

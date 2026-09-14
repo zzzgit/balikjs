@@ -39,15 +39,18 @@
 | Component | Layer | Responsibility |
 |-----------|-------|---------------|
 | **BottomSheet** | View | Pure visual — slides up from bottom. No business logic. Also used by Select and DatePicker. |
-| **Dialog** | Ark UI Wrapper | Direct Ark UI Dialog wrapper — `modal` (centered) and `sheet` (slide-up) modes. Built-in Cancel/Confirm buttons. |
+| **Dialog** | Hybrid | `mode="modal"` = Ark UI Dialog wrapper (centered); `mode="sheet"` = standalone non-modal `DialogSheet` overlay. Built-in Cancel/Confirm buttons. |
 | **Confirm** | Semantic | Simplified wrapper around Dialog. Message in `children`. |
 
 The former `Modal` component has been removed — its functionality is merged into `Dialog` via `mode="modal"`. BottomSheet is a pure leaf component — it never references Dialog or Confirm.
 
+> **Sheet ≠ ark modal (why):** `mode="sheet"` is rendered by the standalone non-modal `DialogSheet` (`src/Dialog/DialogSheet.jsx`), not by the Ark UI dialog. The ark modal's scroll-lock (`@zag-js/remove-scroll`) pins `<body>` with `position: fixed` on iOS, which shrinks the layout viewport of an installed standalone PWA (~47px) so a bottom-anchored sheet ends above the real screen bottom. `DialogSheet` uses `BottomSheet`'s non-pinning mechanics (plain `overflow: hidden` scroll lock + the shared `@zag-js/focus-trap` stack), keeping sheet dialogs flush to the true screen bottom. `mode="modal"` stays on the full ark modal (a centered dialog is unaffected by the shrink). Both modes share the chrome in `src/Dialog/Dialog.module.css`.
+
 ### Dependency Chain
 
 ```
-Confirm ──> Dialog ──> Ark UI Dialog
+Confirm ──> Dialog ──> Ark UI Dialog (mode="modal")
+                 └──> DialogSheet (mode="sheet"; non-ark overlay)
 
 Select ──> BottomSheet
 
@@ -297,9 +300,54 @@ All CSS authored in this project uses modern syntax:
 
 No autoprefixer, no PostCSS. Vite runs basic minification only.
 
+### Overscroll utility: `.scroller`
+
+A scroll region that should feel like a native iOS list (iOS 16+) bounces at
+its top/bottom edges, but the gesture is contained: it never chains past the
+region to the locked page. Regions opt in with the global `.scroller` class
+(`overscroll-behavior: contain`), defined once in `src/styles/index.css` and
+shipped in `dist/styles.css`:
+
+```jsx
+<div class={`${myScrollClass} scroller`}>
+```
+
+Two knobs, and only one of them is this library's:
+
+- **Library-provided — `.scroller` class (`overscroll-behavior: contain`).**
+  Add it to a scroll region that should keep native rubber-band overscroll.
+  The class out-ranks any element-level default by specificity (class >
+  element), so it wins deterministically.
+- **App-owned — hard-edge default (`overscroll-behavior: none`).** The
+  companion "every container is a hard edge" rule is an app-shell decision
+  and intentionally NOT part of the library reset. Apps that lock the document
+  (e.g. `html, body { overflow: hidden }`) usually add
+  `div { overscroll-behavior: none }` so no rubber banding or scroll chaining
+  happens anywhere; `.scroller` then restores it exactly where a native-feel
+  list is wanted. Because `.scroller` beats the element rule by specificity,
+  the two rules compose without an app overriding the library.
+
+Conventions:
+
+- `.scroller` is a **plain global class** (not a CSS-module class), so any
+  scroll region — library- or app-owned — can opt in by adding `scroller`
+  next to its own class. There is exactly one definition, and many consumers.
+- Do **not** set `overscroll-behavior` in a region's own class when it also
+  uses `.scroller` — a CSS-module class and `.scroller` would tie on
+  specificity (both single-class) and fall back to stylesheet order.
+- Library-owned scroll surfaces that need contained bounce but do not want
+  the list semantics may set `overscroll-behavior: contain` internally
+  (e.g. the Dialog body).
+- The library's own Select list is tagged `.scroller` internally.
+
+Why `overscroll-behavior` (not inherited) + `contain` (not `auto`): a single
+element-level rule covers every scroll container, and bounce stays inside the
+list without shoving the surrounding page or adjacent regions.
+
 ### CSS Distribution
 
-- All static styles (tokens + modern reset) live in `src/styles/index.css`
+- All static styles (tokens + modern reset + global utilities such as
+  `.scroller`) live in `src/styles/index.css`
 - Vite bundles this into `dist/styles.css` during build
 - Consumers import once: `import '@balikjs/mobile/styles.css'`
 - The `package.json` exports field maps `./styles.css` → `./dist/styles.css`
@@ -307,7 +355,7 @@ No autoprefixer, no PostCSS. Vite runs basic minification only.
 
 ### Component-Specific Styles
 
-CSS Modules are bundled by Vite at build time. All class names are resolved and CSS extracted during the build phase — no runtime style injection. The static `styles.css` file is for design tokens and global resets only.
+CSS Modules are bundled by Vite at build time. All class names are resolved and CSS extracted during the build phase — no runtime style injection. The static `styles.css` file is for design tokens, global resets, and global utilities only.
 
 ---
 
@@ -446,8 +494,7 @@ The semantic layer gives components stable, mount-agnostic names. Highlights:
 | `--b-disabled-opacity` | `0.5` | Uniform fade on top of any variant |
 | `--color-disabled-fg` | `--color-neutral-alpha-8` | Disabled text |
 | `--color-disabled-border` | `--color-neutral-alpha-7` | Disabled border |
-| `--b-bg-overlay` | `--color-neutral-alpha-10` | Modal scrim (dark: `rgba(0,0,0,.6)`) |
-| `--b-bg-overlay-soft` | `--color-neutral-alpha-9` | Sheet scrim (dark: `rgba(0,0,0,.5)`) |
+| `--b-bg-overlay` | `rgba(0,0,0,.6)` | Single backdrop scrim for modal/sheet/drawer (same value in both modes) |
 | `--b-focus-bg` | `--b-surface-raised-hover` | Field focus background |
 | `--b-focus-border` | `--color-accent-8` | Field focus border |
 | `--b-focus-ring` | `--color-accent-8` | Focus ring for outline-only controls |
