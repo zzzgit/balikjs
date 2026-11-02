@@ -190,6 +190,24 @@ export function createWheel({ onSettle } = {}) {
     getIndex: () => indexForOffset(offset),
     isBusy: () => !!drag || animating,
 
+    /**
+     * Commit the wheel's resting row immediately.
+     *
+     * Stops any in-flight glide or drag, snaps to the nearest enabled row,
+     * and returns the resolved index without firing `onSettle`. Used when a
+     * parent confirms mid-animation, where the settled callback has not run
+     * yet and the last reported value is stale.
+     */
+    settle() {
+      clearAnim()
+      animating = false
+      drag = null
+      const target = snapTarget(offset, 1)
+      const settled = circular ? normalize(target) : target
+      apply(settled, 0)
+      return indexForOffset(settled)
+    },
+
     destroy() {
       clearAnim()
       animating = false

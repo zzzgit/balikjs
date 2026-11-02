@@ -101,6 +101,8 @@ export function DatePicker(props) {
   const [selectedMonth, setSelectedMonth] = createSignal(now.getMonth())
   const [selectedDay, setSelectedDay] = createSignal(now.getDate())
 
+  let pickerApi = null
+
   const maxDay = createMemo(() => daysInMonth(selectedYear(), selectedMonth()))
 
   const valueDate = createMemo(() => parseValue(local.value))
@@ -178,7 +180,13 @@ export function DatePicker(props) {
   }
 
   function confirm() {
-    const date = new Date(selectedYear(), selectedMonth(), selectedDay())
+    // Read the resting row from the wheels themselves: a Confirm pressed
+    // mid-glide (or mid-drag) has not fired onValueChange yet, so the
+    // selected* signals still hold the previous value.
+    const [year, month, day] = pickerApi
+      ? pickerApi.settle()
+      : [selectedYear(), selectedMonth(), selectedDay()]
+    const date = new Date(year, month, Math.min(day, daysInMonth(year, month)))
     const output = toDateString(date)
     local.onValueChange?.(output)
     local.onConfirm?.(output)
@@ -230,6 +238,7 @@ export function DatePicker(props) {
             columns={columns()}
             value={pickerValue()}
             onValueChange={handlePickerChange}
+            apiRef={(api) => { pickerApi = api }}
           />
           <p class={styles.weekday} data-part="weekday">{weekday()}</p>
         </div>

@@ -45,6 +45,8 @@ export function Picker(props) {
 
   const [draft, setDraft] = createSignal([])
 
+  let pickerApi = null
+
   // Re-seed the draft from `value` every time the sheet opens.
   createEffect(() => {
     if (local.open) {
@@ -58,7 +60,9 @@ export function Picker(props) {
   }
 
   const confirm = () => {
-    local.onConfirm?.(draft())
+    // Commit the wheels' resting rows: pressing Confirm mid-glide or
+    // mid-drag happens before onValueChange updates the draft.
+    local.onConfirm?.(pickerApi ? pickerApi.settle() : draft())
     local.onOpenChange?.({ open: false })
   }
 
@@ -85,6 +89,7 @@ export function Picker(props) {
             setDraft(values)
             local.onValueChange?.(values, columnIndex)
           }}
+          apiRef={(api) => { pickerApi = api }}
         />
         {local.children}
       </div>

@@ -19,8 +19,14 @@ function Column(props) {
     },
   })
 
-  onMount(() => wheel.mount(listEl))
-  onCleanup(() => wheel.destroy())
+  onMount(() => {
+    wheel.mount(listEl)
+    props.register?.(wheel)
+  })
+  onCleanup(() => {
+    props.unregister?.(wheel)
+    wheel.destroy()
+  })
 
   createEffect(() => {
     const items = props.items
@@ -87,10 +93,13 @@ function Column(props) {
  *   value: any[]
  *   onValueChange?: (values: any[], columnIndex: number) => void
  *   class?: string
+ *   apiRef?: (api: { settle: () => any[] } | null) => void
  * }} props
  */
 export function PickerView(props) {
-  const [local] = splitProps(props, ['columns', 'value', 'onValueChange', 'class'])
+  const [local] = splitProps(props, ['columns', 'value', 'onValueChange', 'class', 'apiRef'])
+
+  const wheels = []
 
   const handleColumnChange = (columnIndex, value) => {
     const next = [...local.value]
@@ -98,21 +107,39 @@ export function PickerView(props) {
     local.onValueChange?.(next, columnIndex)
   }
 
+  // Resolve the resting value of every column right now, committing any
+  // in-flight glide/drag. Parents use this on confirm so a wheel interrupted
+  // mid-animation does not report its previous (stale) selection.
+  const settle = () => local.columns.map((col, i) => {
+    const wheel = wheels[i]
+    if (!wheel) return local.value[i]
+    const idx = wheel.settle()
+    return col.items[idx]?.value
+  })
+
+  onMount(() => local.apiRef?.({ settle }))
+  onCleanup(() => local.apiRef?.(null))
+
   return (
     <div
       class={cn(bem('balik-picker-view'), styles.columns, local.class)}
       data-part="columns"
     >
       <For each={local.columns}>
-        {(col, i) => (
-          <Column
-            items={col.items}
-            circular={col.circular}
-            flex={col.flex}
-            value={local.value[i()]}
-            onChange={(v) => handleColumnChange(i(), v)}
-          />
-        )}
+        {(col, i) => {
+          const slot = i()
+          return (
+            <Column
+              items={col.items}
+              circular={col.circular}
+              flex={col.flex}
+              value={local.value[slot]}
+              onChange={(v) => handleColumnChange(slot, v)}
+              register={(wheel) => { wheels[slot] = wheel }}
+              unregister={(wheel) => { if (wheels[slot] === wheel) wheels[slot] = null }}
+            />
+          )
+        }}
       </For>
     </div>
   )
