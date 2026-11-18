@@ -127,12 +127,13 @@
   padding-top: var(--b-spacing-md);
 }
 
-/* The content area is a pure flex container — no vertical padding, no
-   margin, no scrolling. Spacing and scrolling are consumer-owned. */
+/* The content area is a pure flex container — no padding, no margin, no
+   scrolling. Spacing and scrolling are consumer-owned. Keeping it full-bleed
+   also puts a consumer-owned scrollbar at the sheet edge instead of inset by
+   horizontal padding. */
 .content {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  padding: 0 var(--b-container-padding-lg);
 }

@@ -1186,7 +1186,7 @@ const [value, setValue] = createSignal([])
 
 Bottom sheet that slides up from the bottom edge. No Ark UI dependency. Custom implementation with Portal, backdrop, header, and slide-up animation.
 
-BottomSheet is a **free-form presentation layer** — exactly three parts: backdrop + optional header (grabber and/or title) + content. When `title` is provided it renders in the header, so dragging the title moves the sheet the same way as dragging the grabber. Other headers and footers are regular consumer content. The content area is a `display: flex; flex-direction: column` container with `padding: 0 24px` only — no vertical padding, no margin, no scrolling. Spacing and scrolling are entirely consumer-owned (a scrollable section is a `flex: 1; min-height: 0; overflow-y: auto` child).
+BottomSheet is a **free-form presentation layer** — exactly three parts: backdrop + optional header (grabber and/or title) + content. When `title` is provided it renders in the header, so dragging the title moves the sheet the same way as dragging the grabber. Other headers and footers are regular consumer content. The content area is a `display: flex; flex-direction: column` container with no padding, no margin, no scrolling. Spacing and scrolling are entirely consumer-owned (a scrollable section is a `flex: 1; min-height: 0; overflow-y: auto` child; keep horizontal padding on an inner wrapper so the scrollbar stays at the sheet edge).
 
 ### DOM structure
 
@@ -1216,7 +1216,7 @@ BottomSheet is a **free-form presentation layer** — exactly three parts: backd
 | header | `<div>` | rendered when `draggable` or `title`; drag-to-dismiss surface |
 | grabber | `<div>` | rendered only when `draggable` |
 | title | `<h2>` | rendered when `title` is provided; also the dialog's accessible name |
-| content | `<div>` | `{children}` — no vertical padding, no scroll |
+| content | `<div>` | `{children}` — no padding, no scroll (pad inner wrappers to keep scrollbars at the edge) |
 
 ### Props
 

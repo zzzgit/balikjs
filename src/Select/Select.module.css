@@ -140,10 +140,6 @@
   padding-bottom: max(var(--b-container-padding-lg), env(safe-area-inset-bottom, 0px));
 }
 
-.sheet :global([data-part="content"]) {
-  padding: 0;
-}
-
 .list::-webkit-scrollbar {
   display: none;
 }

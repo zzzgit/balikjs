@@ -26,10 +26,9 @@ let titleSeq = 0
  * content. When `title` is provided it lives in the header, so the same drag
  * gesture that moves the grabber also moves the title. Other headers and
  * footers remain regular consumer content. The content area is a
- * `display: flex; flex-direction: column` container with `padding: 0 24px`
- * only — no vertical padding, no margin, no scrolling. Spacing and scrolling
- * are entirely consumer-owned (a scrollable section is a
- * `flex: 1; min-height: 0; overflow-y: auto` child).
+ * `display: flex; flex-direction: column` container with no padding, no
+ * margin, no scrolling. Spacing and scrolling are entirely consumer-owned (a
+ * scrollable section is a `flex: 1; min-height: 0; overflow-y: auto` child).
  *
  * @param {{
  *   open: boolean

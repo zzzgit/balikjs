@@ -4,7 +4,7 @@ import { Button } from '../../src/Button/Button.jsx'
 import '../../src/styles/index.css'
 
 const bodyStyle = {
-  padding: '16px 0',
+  padding: '16px 24px',
 }
 
 export function BottomSheetShowcase() {
@@ -19,7 +19,7 @@ export function BottomSheetShowcase() {
       <p>
         A free-form presentation layer: backdrop + optional header (grabber and/or title) +
         content. The title lives in the header, so dragging it moves the sheet. The content
-        has no vertical padding and does not scroll — the consumer owns spacing and scrolling.
+        has no padding and does not scroll — the consumer owns spacing and scrolling.
       </p>
 
       <h2>Basic</h2>
@@ -55,6 +55,7 @@ export function BottomSheetShowcase() {
       <h2>Scrollable Content</h2>
       <p>
         A scrollable section is a <code>flex: 1; min-height: 0; overflow-y: auto</code> child.
+        Keep padding on an inner wrapper so the scrollbar stays at the sheet edge.
       </p>
       <div class="showcase-demo-row">
         <Button onClick={() => setOpenScroll(true)}>Open Scrollable</Button>
@@ -67,25 +68,25 @@ export function BottomSheetShowcase() {
             'flex': '1',
             'min-height': '0',
             'overflow-y': 'auto',
-            gap: '12px',
-            padding: '16px 0',
             '-webkit-overflow-scrolling': 'touch',
           }}
         >
-          {Array.from({ length: 20 }, (_, i) => (
-            <div
-              style={{
-                background: 'var(--color-neutral-3)',
-                padding: '12px',
-                'border-radius': '8px',
-                'font-size': '14px',
-                color: 'var(--b-fg)',
-                'flex-shrink': '0',
-              }}
-            >
-              Item {i + 1}
-            </div>
-          ))}
+          <div style={{ display: 'flex', 'flex-direction': 'column', gap: '12px', padding: '16px 24px' }}>
+            {Array.from({ length: 20 }, (_, i) => (
+              <div
+                style={{
+                  background: 'var(--color-neutral-3)',
+                  padding: '12px',
+                  'border-radius': '8px',
+                  'font-size': '14px',
+                  color: 'var(--b-fg)',
+                  'flex-shrink': '0',
+                }}
+              >
+                Item {i + 1}
+              </div>
+            ))}
+          </div>
         </div>
       </BottomSheet>
 
