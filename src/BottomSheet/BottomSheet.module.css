@@ -59,7 +59,7 @@
   will-change: transform;
 }
 
-/* Extension pane below the sheet: when the grabber is over-dragged
+/* Extension pane below the sheet: when the header is over-dragged
    upward, the sheet translates up and this same-background strip covers
    the gap that would otherwise reveal the backdrop. Overlaps the sheet
    by 1px to avoid a subpixel seam during the transform. */
@@ -73,21 +73,34 @@
   background-color: var(--b-surface);
 }
 
-.grabberArea {
+/* The header holds the grabber and optional title. It is the drag surface for
+   drag-to-dismiss, so the whole title can be grabbed — not just the dot. */
+.header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  /* The grabber is an edge element with a fixed-height hit area: its height
-     is fixed so the handle hugs the top edge and the hit target stays
-     consistent regardless of content. */
-  height: 36px;
   flex-shrink: 0;
+}
+
+.draggable {
   cursor: grab;
   touch-action: none;
 }
 
-.grabberArea:active {
+.draggable:active {
   cursor: grabbing;
+}
+
+/* The grabber is an edge element with a fixed-height hit area: its height is
+   fixed so the handle hugs the top edge and the hit target stays consistent
+   regardless of content. */
+.grabberRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 28px;
+  flex-shrink: 0;
 }
 
 .grabber {
@@ -95,6 +108,23 @@
   height: 5px;
   border-radius: 2.5px;
   background-color: var(--color-neutral-alpha-6);
+}
+
+.title {
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--b-container-padding-lg) var(--b-spacing-md);
+  font-size: var(--b-text-title-size);
+  font-weight: var(--b-text-title-weight);
+  line-height: var(--b-text-title-line-height);
+  color: var(--b-fg);
+  text-align: center;
+  user-select: none;
+}
+
+/* With no grabber row above it, the title needs its own top padding. */
+.title:first-child {
+  padding-top: var(--b-spacing-md);
 }
 
 /* The content area is a pure flex container — no vertical padding, no

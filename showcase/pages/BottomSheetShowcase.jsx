@@ -3,24 +3,6 @@ import { BottomSheet } from '../../src/BottomSheet/BottomSheet.jsx'
 import { Button } from '../../src/Button/Button.jsx'
 import '../../src/styles/index.css'
 
-const sheetTitleStyle = {
-  'font-size': 'var(--b-text-title-size)',
-  'font-weight': 'var(--b-text-title-weight)',
-  'line-height': 'var(--b-text-title-line-height)',
-  color: 'var(--b-fg)',
-  margin: '0',
-  'text-align': 'center',
-}
-
-const sheetHeaderStyle = {
-  display: 'flex',
-  'align-items': 'center',
-  'justify-content': 'center',
-  padding: '16px 0',
-  'border-bottom': '1px solid var(--color-neutral-6)',
-  'flex-shrink': '0',
-}
-
 const bodyStyle = {
   padding: '16px 0',
 }
@@ -35,22 +17,20 @@ export function BottomSheetShowcase() {
     <div>
       <h1>BottomSheet </h1>
       <p>
-        A free-form presentation layer: backdrop + optional grabber + content. The content
+        A free-form presentation layer: backdrop + optional header (grabber and/or title) +
+        content. The title lives in the header, so dragging it moves the sheet. The content
         has no vertical padding and does not scroll — the consumer owns spacing and scrolling.
       </p>
 
       <h2>Basic</h2>
-      <p>Consumer-owned header and body spacing.</p>
+      <p>Pass <code>title</code> to put a draggable title in the header.</p>
       <div class="showcase-demo-row">
         <Button onClick={() => setOpenBasic(true)}>Open BottomSheet</Button>
       </div>
-      <BottomSheet open={openBasic()} onOpenChange={(d) => setOpenBasic(d.open)}>
-        <div style={sheetHeaderStyle}>
-          <h2 style={sheetTitleStyle}>Title</h2>
-        </div>
+      <BottomSheet open={openBasic()} onOpenChange={(d) => setOpenBasic(d.open)} title="Title">
         <div style={bodyStyle}>
           <p style={{ margin: 0, color: 'var(--color-neutral-11)', 'font-size': '14px', 'line-height': '1.6' }}>
-            BottomSheet body content. Tap the backdrop or drag the grabber down to dismiss.
+            BottomSheet body content. Tap the backdrop or drag the header down to dismiss.
           </p>
         </div>
       </BottomSheet>
@@ -60,10 +40,7 @@ export function BottomSheetShowcase() {
       <div class="showcase-demo-row">
         <Button onClick={() => setOpenActions(true)}>Open with Actions</Button>
       </div>
-      <BottomSheet open={openActions()} onOpenChange={(d) => setOpenActions(d.open)}>
-        <div style={sheetHeaderStyle}>
-          <h2 style={sheetTitleStyle}>Confirm</h2>
-        </div>
+      <BottomSheet open={openActions()} onOpenChange={(d) => setOpenActions(d.open)} title="Confirm">
         <div style={bodyStyle}>
           <p style={{ margin: '0 0 16px', color: 'var(--color-neutral-11)', 'font-size': '14px', 'line-height': '1.6' }}>
             Are you sure you want to proceed?
@@ -82,10 +59,7 @@ export function BottomSheetShowcase() {
       <div class="showcase-demo-row">
         <Button onClick={() => setOpenScroll(true)}>Open Scrollable</Button>
       </div>
-      <BottomSheet open={openScroll()} onOpenChange={(d) => setOpenScroll(d.open)}>
-        <div style={sheetHeaderStyle}>
-          <h2 style={sheetTitleStyle}>Long Content</h2>
-        </div>
+      <BottomSheet open={openScroll()} onOpenChange={(d) => setOpenScroll(d.open)} title="Long Content">
         <div
           style={{
             display: 'flex',

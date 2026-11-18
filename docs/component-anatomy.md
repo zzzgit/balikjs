@@ -226,7 +226,11 @@ import { Textarea } from '@balikjs/mobile'
 <div class="...backdrop..." data-open />                  <!-- BottomSheet backdrop -->
 <div class="balik-bottom-sheet ...sheet..."               <!-- BottomSheet sheet -->
      data-open role="dialog" aria-modal="true">
-  <div class="...grabberArea..." data-part="grabber" />   <!-- BottomSheet grabber -->
+  <div class="...header..." data-part="header">           <!-- BottomSheet header -->
+    <div class="...grabberRow...">                        <!-- BottomSheet grabber -->
+      <div class="...grabber..." data-part="grabber" />
+    </div>
+  </div>
   <div class="...content..." data-part="content">         <!-- BottomSheet content -->
     <div class="...filterWrapper...">                     <!-- when filter: -->
       <input class="...filterInput..." placeholder="Search..." />
@@ -1180,18 +1184,21 @@ const [value, setValue] = createSignal([])
 
 ## BottomSheet
 
-Bottom sheet that slides up from the bottom edge. No Ark UI dependency. Custom implementation with Portal, backdrop, grabber, and slide-up animation.
+Bottom sheet that slides up from the bottom edge. No Ark UI dependency. Custom implementation with Portal, backdrop, header, and slide-up animation.
 
-BottomSheet is a **free-form presentation layer** — exactly three parts: backdrop + optional grabber + content. Headers, titles, and footers are regular consumer content. The content area is a `display: flex; flex-direction: column` container with `padding: 0 24px` only — no vertical padding, no margin, no scrolling. Spacing and scrolling are entirely consumer-owned (a scrollable section is a `flex: 1; min-height: 0; overflow-y: auto` child).
+BottomSheet is a **free-form presentation layer** — exactly three parts: backdrop + optional header (grabber and/or title) + content. When `title` is provided it renders in the header, so dragging the title moves the sheet the same way as dragging the grabber. Other headers and footers are regular consumer content. The content area is a `display: flex; flex-direction: column` container with `padding: 0 24px` only — no vertical padding, no margin, no scrolling. Spacing and scrolling are entirely consumer-owned (a scrollable section is a `flex: 1; min-height: 0; overflow-y: auto` child).
 
 ### DOM structure
 
 ```html
 <div class="...backdrop..." data-open />       <!-- backdrop, click to close -->
 <div class="balik-bottom-sheet ...sheet..."     <!-- sheet container, L3 radius -->
-     data-open role="dialog" aria-modal="true" aria-label="BottomSheet">
-  <div class="...grabberArea..." data-part="grabber">  <!-- grabber (if draggable) -->
-    <div class="...grabber..." />
+     data-open role="dialog" aria-modal="true" aria-labelledby="...">
+  <div class="...header..." data-part="header">       <!-- header (if draggable or title) -->
+    <div class="...grabberRow...">                    <!-- grabber (if draggable) -->
+      <div class="...grabber..." data-part="grabber" />
+    </div>
+    <h2 class="...title..." data-part="title">Title</h2> <!-- title (if provided) -->
   </div>
   <div class="...content..." data-part="content">   <!-- pure content container -->
     <!-- consumer-owned spacing, headers, and scrolling -->
@@ -1206,7 +1213,9 @@ BottomSheet is a **free-form presentation layer** — exactly three parts: backd
 | `<BottomSheet>` | Portal + custom | `children` → content area |
 | backdrop | `<div>` | `data-open` drives opacity transition |
 | sheet | `<div>` | `data-open` drives translateY slide-up |
-| grabber | `<div>` | rendered only when `draggable`; drag-to-dismiss |
+| header | `<div>` | rendered when `draggable` or `title`; drag-to-dismiss surface |
+| grabber | `<div>` | rendered only when `draggable` |
+| title | `<h2>` | rendered when `title` is provided; also the dialog's accessible name |
 | content | `<div>` | `{children}` — no vertical padding, no scroll |
 
 ### Props
@@ -1214,10 +1223,11 @@ BottomSheet is a **free-form presentation layer** — exactly three parts: backd
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `open` | `boolean` | required | Show/hide the bottom sheet |
-| `onOpenChange` | `(open: boolean) => void` | — | Called when backdrop is tapped or grabber drag closes |
+| `onOpenChange` | `(open: boolean) => void` | — | Called when backdrop is tapped or header drag closes |
 | `onOpen` | `() => void` | — | Called on the closed → open transition |
 | `onClose` | `() => void` | — | Called on the open → closed transition |
-| `dismissible` | `boolean` | `true` | Allow dismissal via backdrop tap / grabber drag |
+| `title` | `string` | — | Optional title rendered in the draggable header |
+| `dismissible` | `boolean` | `true` | Allow dismissal via backdrop tap / header drag |
 | `draggable` | `boolean` | `true` | Render the grabber and enable drag-to-dismiss |
 | `backdropBlur` | `boolean` | `true` | Apply backdrop blur |
 | `class` | `string` | — | Class for the sheet container |
@@ -1237,7 +1247,7 @@ import { BottomSheet, Button } from '@balikjs/mobile'
 const [open, setOpen] = createSignal(false)
 
 <Button onClick={() => setOpen(true)}>Open</Button>
-<BottomSheet open={open()} onOpenChange={setOpen}>
+<BottomSheet open={open()} onOpenChange={setOpen} title="Details">
   <p>Content goes here. Tap backdrop to close.</p>
 </BottomSheet>
 ```
@@ -2249,7 +2259,6 @@ iOS-style date picker with three wheel columns (year, month, day) and a built-in
 <div class="...backdrop..." data-open />                  <!-- BottomSheet backdrop -->
 <div class="balik-bottom-sheet ...sheet..."               <!-- BottomSheet sheet -->
      data-open role="dialog" aria-modal="true">
-  <div class="...grabberArea..." data-part="grabber" />   <!-- BottomSheet grabber -->
   <div class="...content..." data-part="content">         <!-- BottomSheet content -->
     <div class="...header...">                            <!-- custom header -->
       <button>Cancel</button>

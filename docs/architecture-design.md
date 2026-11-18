@@ -80,7 +80,7 @@ Wheel animation model (Vant-style): the release position + momentum determine a 
 | 2 | `description` discarded | Removed from all components. |
 | 3 | `onOpenChange` unified | Both views use `(detail: { open: boolean }) => void`. |
 | 4 | backdropBlur | Default `true` on both BottomSheet and Dialog. |
-| 4a | draggable | BottomSheet only. Default `true` — renders a grabber; dragging it down past 30% of the sheet height (or a fast downward flick) closes the sheet. Upward drag rubber-bands. `draggable={false}` hides the grabber and disables the gesture. When `dismissible={false}`, the grabber still tracks the finger but never closes. |
+| 4a | draggable | BottomSheet only. Default `true` — renders a grabber; the whole header (grabber and optional `title`) is the drag surface, so dragging it down past 30% of the sheet height (or a fast downward flick) closes the sheet. Upward drag rubber-bands. `draggable={false}` hides the grabber and disables the gesture but still renders `title` if provided. When `dismissible={false}`, the header still tracks the finger but never closes. |
 | 5 | BEM class names | Controlled by compile-time flag `BALIK_BEM=false`. |
 | 6 | `data-part` attributes | All custom components expose `data-part` for CSS hooks. |
 | 7 | Border-radius & animation | Dialog's sheet mode shares token values with BottomSheet for visual consistency. |

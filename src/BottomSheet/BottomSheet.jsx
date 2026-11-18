@@ -1,4 +1,4 @@
-import { splitProps, mergeProps, createEffect, createSignal, on, onCleanup } from 'solid-js'
+import { splitProps, mergeProps, createEffect, createMemo, createSignal, on, onCleanup } from 'solid-js'
 import { Portal } from 'solid-js/web'
 import { trapFocus } from '@zag-js/focus-trap'
 import { bem } from '../utils/bem.js'
@@ -17,11 +17,15 @@ const CLOSE_DISTANCE_RATIO = 0.3 // close when dragged past 30% of sheet height
 const CLOSE_VELOCITY = 0.5 // px/ms — close on a fast downward flick
 const RUBBER_BAND_FACTOR = 3 // resistance when dragging upward
 
+let titleSeq = 0
+
 /**
  * BottomSheet — a free-form presentation layer.
  *
- * Exactly three parts: backdrop + optional grabber + content. Headers,
- * titles, and footers are regular consumer content. The content area is a
+ * Exactly three parts: backdrop + optional header (grabber and/or title) +
+ * content. When `title` is provided it lives in the header, so the same drag
+ * gesture that moves the grabber also moves the title. Other headers and
+ * footers remain regular consumer content. The content area is a
  * `display: flex; flex-direction: column` container with `padding: 0 24px`
  * only — no vertical padding, no margin, no scrolling. Spacing and scrolling
  * are entirely consumer-owned (a scrollable section is a
@@ -32,6 +36,7 @@ const RUBBER_BAND_FACTOR = 3 // resistance when dragging upward
  *   onOpen?: () => void
  *   onClose?: () => void
  *   onOpenChange?: (detail: { open: boolean }) => void
+ *   title?: string
  *   dismissible?: boolean
  *   draggable?: boolean
  *   backdropBlur?: boolean
@@ -43,11 +48,13 @@ const RUBBER_BAND_FACTOR = 3 // resistance when dragging upward
 export function BottomSheet(props) {
   const [local] = splitProps(
     mergeProps(DEFAULT_PROPS, props),
-    ['open', 'onOpen', 'onClose', 'onOpenChange', 'dismissible', 'draggable', 'backdropBlur', 'class', 'contentClass', 'children'],
+    ['open', 'onOpen', 'onClose', 'onOpenChange', 'title', 'dismissible', 'draggable', 'backdropBlur', 'class', 'contentClass', 'children'],
   )
 
   let sheetEl
   const [dragging, setDragging] = createSignal(false)
+  const hasHeader = () => local.draggable || Boolean(local.title)
+  const titleId = createMemo(() => (local.title ? `balik-bottom-sheet-title-${++titleSeq}` : undefined))
 
   let startY = 0
   let currentDy = 0
@@ -76,6 +83,7 @@ export function BottomSheet(props) {
   }
 
   const onGrabberPointerDown = (e) => {
+    if (!local.draggable) return
     e.currentTarget.setPointerCapture(e.pointerId)
     startY = lastY = e.clientY
     lastT = e.timeStamp
@@ -171,18 +179,26 @@ export function BottomSheet(props) {
         data-open={local.open ? '' : undefined}
         role="dialog"
         aria-modal="true"
-        aria-label="BottomSheet"
+        aria-labelledby={titleId()}
+        aria-label={local.title ? undefined : 'BottomSheet'}
       >
-        {local.draggable && (
+        {hasHeader() && (
           <div
-            class={styles.grabberArea}
-            data-part="grabber"
+            class={cn(styles.header, local.draggable && styles.draggable)}
+            data-part="header"
             onPointerDown={onGrabberPointerDown}
             onPointerMove={onGrabberPointerMove}
             onPointerUp={onGrabberPointerUp}
             onPointerCancel={onGrabberPointerCancel}
           >
-            <div class={styles.grabber} />
+            {local.draggable && (
+              <div class={styles.grabberRow}>
+                <div class={styles.grabber} data-part="grabber" />
+              </div>
+            )}
+            {local.title && (
+              <h2 id={titleId()} class={styles.title} data-part="title">{local.title}</h2>
+            )}
           </div>
         )}
         <div class={cn(styles.content, local.contentClass)} data-part="content">
