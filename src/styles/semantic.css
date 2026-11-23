@@ -12,7 +12,7 @@
  *   - borders      --b-border (subtle) → --b-border-strong
  *   - disabled     uniform --b-disabled-opacity fade; the gray aliases are
  *                  alpha so they read identically over any background
- *   - palettes     solid / outline / subtle variants per palette, with alpha
+ *   - palettes     solid / outline / subtle / plain variants per palette, with alpha
  *                  hover/active so states read identically over any surface
  *
  * Modeled on Park UI / Radix Themes.
@@ -43,8 +43,8 @@
   --b-disabled-opacity: 0.5;
 
   /* === Palette variant matrix ===
-     Each palette exposes solid (strong fill), outline (bordered), and subtle
-     (soft tint) variants. Hover/active use alpha tokens so they read
+     Each palette exposes solid (strong fill), outline (bordered), subtle
+     (soft tint), and plain (borderless/text) variants. Hover/active use alpha tokens so they read
      identically over the page background and over panel/sheet surfaces. */
 
   /* Accent (amber) */
@@ -65,6 +65,8 @@
   --b-accent-outline-bg-hover: var(--color-accent-alpha-2);
   --b-accent-outline-bg-active: var(--color-accent-alpha-3);
   --b-accent-outline-fg: var(--color-accent-11);
+  --b-accent-plain-fg: var(--color-accent-11);
+  --b-accent-plain-bg-active: var(--color-accent-alpha-3);
 
   /* Neutral (mauve) */
   --b-neutral-solid-bg: var(--color-neutral-9);
@@ -84,6 +86,8 @@
   --b-neutral-outline-bg-hover: var(--color-neutral-alpha-2);
   --b-neutral-outline-bg-active: var(--color-neutral-alpha-3);
   --b-neutral-outline-fg: var(--b-text-primary);
+  --b-neutral-plain-fg: var(--b-text-secondary);
+  --b-neutral-plain-bg-active: var(--color-neutral-alpha-3);
 
   /* Danger (red) */
   --b-danger-solid-bg: var(--color-danger-9);
@@ -103,6 +107,8 @@
   --b-danger-outline-bg-hover: var(--color-danger-alpha-2);
   --b-danger-outline-bg-active: var(--color-danger-alpha-3);
   --b-danger-outline-fg: var(--color-danger-11);
+  --b-danger-plain-fg: var(--color-danger-11);
+  --b-danger-plain-bg-active: var(--color-danger-alpha-3);
 
   /* Success (green) */
   --b-success-solid-bg: var(--color-success-9);
@@ -122,6 +128,8 @@
   --b-success-outline-bg-hover: var(--color-success-alpha-2);
   --b-success-outline-bg-active: var(--color-success-alpha-3);
   --b-success-outline-fg: var(--color-success-11);
+  --b-success-plain-fg: var(--color-success-11);
+  --b-success-plain-bg-active: var(--color-success-alpha-3);
 
   /* Warning (amber — shares the accent palette) */
   --b-warning-solid-bg: var(--color-warning-9);
@@ -141,4 +149,6 @@
   --b-warning-outline-bg-hover: var(--color-warning-alpha-2);
   --b-warning-outline-bg-active: var(--color-warning-alpha-3);
   --b-warning-outline-fg: var(--color-warning-11);
+  --b-warning-plain-fg: var(--color-warning-11);
+  --b-warning-plain-bg-active: var(--color-warning-alpha-3);
 }

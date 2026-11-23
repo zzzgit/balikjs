@@ -57,12 +57,23 @@
   border-color: var(--_color-solid-active);
 }
 
+.plain {
+  color: var(--_color-plain-fg);
+  --_spinner-color: var(--_color-plain-fg);
+}
+
+.plain:active:not(:disabled) {
+  background-color: var(--_color-plain-bg-active);
+}
+
 .intentDefault {
   --_color-solid: var(--b-accent-solid-bg);
   --_color-solid-active: var(--b-accent-solid-bg-hover);
   --_color-border: var(--b-accent-outline-border);
   --_color-border-active: var(--b-accent-outline-border-hover);
   --_color-tint-bg: var(--b-accent-outline-bg-active);
+  --_color-plain-fg: var(--b-accent-plain-fg);
+  --_color-plain-bg-active: var(--b-accent-plain-bg-active);
   --_spinner: var(--b-accent-solid-bg);
 }
 
@@ -72,6 +83,8 @@
   --_color-border: var(--b-neutral-outline-border);
   --_color-border-active: var(--b-neutral-outline-border-hover);
   --_color-tint-bg: var(--b-neutral-outline-bg-active);
+  --_color-plain-fg: var(--b-neutral-plain-fg);
+  --_color-plain-bg-active: var(--b-neutral-plain-bg-active);
   --_spinner: var(--b-neutral-solid-bg);
 }
 
@@ -81,6 +94,8 @@
   --_color-border: var(--b-danger-outline-border);
   --_color-border-active: var(--b-danger-outline-border-hover);
   --_color-tint-bg: var(--b-danger-outline-bg-active);
+  --_color-plain-fg: var(--b-danger-plain-fg);
+  --_color-plain-bg-active: var(--b-danger-plain-bg-active);
   --_spinner: var(--b-danger-solid-bg);
 }
 

@@ -19,10 +19,11 @@ export function ButtonShowcase() {
     <>
       <h1>Button </h1>
       <p>
-        A trigger for user actions. Supports <strong>Outline</strong> (default)
-        and <strong>Solid</strong> variants, with <strong>Default</strong>,{' '}
-        <strong>Neutral</strong>, and <strong>Danger</strong> intents.
-        Height-anchored sizing via five size steps aligned to a 4px grid.
+        A trigger for user actions. Supports <strong>Outline</strong> (default),{' '}
+        <strong>Solid</strong>, and <strong>Plain</strong> variants, with{' '}
+        <strong>Default</strong>, <strong>Neutral</strong>, and{' '}
+        <strong>Danger</strong> intents. Height-anchored sizing via five size
+        steps aligned to a 4px grid.
       </p>
 
       <h2>Variant</h2>
@@ -40,6 +41,13 @@ export function ButtonShowcase() {
         <Button variant="solid" intent="danger">Danger</Button>
       </div>
 
+      <h3 class="showcase-demo-label">Plain</h3>
+      <div class="showcase-demo-row">
+        <Button variant="plain">Default</Button>
+        <Button variant="plain" intent="neutral">Neutral</Button>
+        <Button variant="plain" intent="danger">Danger</Button>
+      </div>
+
       <h2>Size</h2>
       <p>Five size steps from xs (32px) to xl (48px), height-anchored.</p>
 
@@ -51,6 +59,9 @@ export function ButtonShowcase() {
 
       <h3 class="showcase-demo-label">Solid + Danger</h3>
       <SizeRow variant="solid" intent="danger" />
+
+      <h3 class="showcase-demo-label">Plain</h3>
+      <SizeRow variant="plain" />
 
       <h2>Disabled</h2>
       <p>Algorithmic derivation — tinted from intent color, not gray.</p>

@@ -18,6 +18,26 @@ export function CloseButtonShowcase() {
         <CloseButton size="xl" />
       </div>
 
+      <h2>Variants</h2>
+      <p>
+        <code>plain</code> is the default, matching Park UI's close button.
+        Every button variant is available.
+      </p>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <CloseButton variant="plain" />
+        <CloseButton variant="solid" />
+        <CloseButton variant="surface" />
+        <CloseButton variant="subtle" />
+        <CloseButton variant="outline" />
+      </div>
+
+      <h2>Intents</h2>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <CloseButton intent="default" />
+        <CloseButton intent="neutral" />
+        <CloseButton intent="danger" />
+      </div>
+
       <h2>Rounded</h2>
       <p>
         <code>rounded</code> prop makes the button fully circular.

@@ -23,6 +23,21 @@ describe('Button', () => {
     expect(button.className).not.toContain('balik-button--outline')
   })
 
+  it('variant=plain renders plain', () => {
+    render(() => <Button variant="plain">Click</Button>)
+    const button = screen.getByRole('button')
+    expect(button.className).toContain('balik-button--plain')
+    expect(button.className).not.toContain('balik-button--outline')
+    expect(button.className).not.toContain('balik-button--solid')
+  })
+
+  it('keeps neutral intent on plain', () => {
+    render(() => <Button variant="plain" intent="neutral">Quiet</Button>)
+    const button = screen.getByRole('button')
+    expect(button.className).toContain('balik-button--plain')
+    expect(button.className).toContain('balik-button--neutral')
+  })
+
   it('intent=danger renders danger intent', () => {
     render(() => <Button intent="danger">Delete</Button>)
     const button = screen.getByRole('button')

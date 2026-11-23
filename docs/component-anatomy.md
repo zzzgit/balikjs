@@ -101,10 +101,13 @@ await confirm({ danger: true, children: 'Delete?' })
 </button>
 ```
 
-Alternatively, when `variant="solid"`:
+Alternatively, when `variant="solid"` or `variant="plain"`:
 
 ```html
 <button class="balik-button balik-button--solid balik-button--default balik-button--md ...">
+  Click me
+</button>
+<button class="balik-button balik-button--plain balik-button--default balik-button--md ...">
   Click me
 </button>
 ```
@@ -119,7 +122,7 @@ Alternatively, when `variant="solid"`:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `variant` | `'outline'` \| `'solid'` | `'outline'` | Visual weight. A solid + neutral is coerced to `default` (solid neutral is indistinguishable from solid accent). |
+| `variant` | `'outline'` \| `'solid'` \| `'plain'` | `'outline'` | Visual weight. `plain` is borderless/transparent with an intent-colored label and press tint (Park UI plain). A solid + neutral is coerced to `default` (solid neutral is indistinguishable from solid accent). |
 | `intent` | `'default'` \| `'neutral'` \| `'danger'` | `'default'` | Semantic meaning. `default` uses the accent palette; `neutral` uses the neutral palette. |
 | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | `'md'` | Size variant |
 | `loading` | `boolean` | `false` | Shows spinner overlay + `aria-disabled`. See the known-issue note in source. |
@@ -138,6 +141,8 @@ import { Button } from '@balikjs/mobile'
 
 <Button>Click</Button>
 <Button variant="solid">Solid</Button>
+<Button variant="plain">Plain</Button>
+<Button variant="plain" intent="danger">Plain danger</Button>
 <Button intent="danger">Danger</Button>
 <Button intent="neutral" variant="solid">Neutral solid (coerced to default)</Button>
 <Button loading>Loading</Button>
@@ -2750,7 +2755,7 @@ Icon-only × button. No Ark UI dependency. Renders a native `<button type="butto
 ### DOM structure
 
 ```html
-<button type="button" aria-label="Close" data-part="root" class="balik-close-button ...">
+<button type="button" aria-label="Close" data-part="root" class="balik-close-button balik-close-button--plain balik-close-button--neutral balik-close-button--md ...">
   <svg aria-hidden="true">×</svg>
 </button>
 ```
@@ -2765,6 +2770,8 @@ Icon-only × button. No Ark UI dependency. Renders a native `<button type="butto
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `variant` | `'plain'` \| `'solid'` \| `'surface'` \| `'subtle'` \| `'outline'` | `'plain'` | Visual weight (same matrix as Button) |
+| `intent` | `'default'` \| `'neutral'` \| `'danger'` | `'neutral'` | Semantic color. `neutral` keeps the quiet gray close affordance. |
 | `size` | `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` \| `'2xl'` | `'md'` | Button size |
 | `rounded` | `boolean` | `false` | Circular shape |
 | `class` | `string` | — | Additional CSS class |
@@ -2778,6 +2785,8 @@ import { CloseButton } from '@balikjs/mobile'
 
 <CloseButton onClick={() => close()} />
 <CloseButton size="sm" rounded />
+<CloseButton variant="solid" intent="danger" />
+<CloseButton variant="outline" intent="default" />
 ```
 
 ---

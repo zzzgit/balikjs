@@ -8,6 +8,7 @@ import styles from './Button.module.css'
 const roles = {
   outline: styles.outline,
   solid: styles.solid,
+  plain: styles.plain,
 }
 
 const intents = {
@@ -34,7 +35,7 @@ const DEFAULT_PROPS = {
 
 /**
  * @param {import('solid-js').JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
- *   variant?: 'outline' | 'solid'
+ *   variant?: 'outline' | 'solid' | 'plain'
  *   intent?: 'default' | 'neutral' | 'danger'
  *   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
  *   loading?: boolean
@@ -49,7 +50,8 @@ export function Button(props) {
   const read = (v) => (typeof v === 'function' ? v() : v)
 
   const classNames = createMemo(() => {
-    const variant = read(local.variant) === 'solid' ? 'solid' : 'outline'
+    const requested = read(local.variant)
+    const variant = requested === 'solid' || requested === 'plain' ? requested : 'outline'
     let intent = read(local.intent)
     // A solid neutral is indistinguishable from a solid accent at a glance —
     // solid fill leaves no room for the neutral distinction, so coerce it.

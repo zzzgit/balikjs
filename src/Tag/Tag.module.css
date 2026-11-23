@@ -131,7 +131,8 @@
 .solid .close,
 .surface .close,
 .subtle .close,
-.outline .close {
+.outline .close,
+.plain .close {
   color: inherit;
 }
 

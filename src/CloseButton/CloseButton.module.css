@@ -1,21 +1,33 @@
 .base {
+  --_close-solid-bg: transparent;
+  --_close-solid-fg: transparent;
+  --_close-solid-bg-active: transparent;
+  --_close-surface-bg: transparent;
+  --_close-surface-border: transparent;
+  --_close-surface-fg: transparent;
+  --_close-surface-bg-active: transparent;
+  --_close-subtle-bg: transparent;
+  --_close-subtle-fg: transparent;
+  --_close-subtle-bg-active: transparent;
+  --_close-outline-border: transparent;
+  --_close-outline-fg: transparent;
+  --_close-outline-bg-active: transparent;
+  --_close-plain-fg: var(--b-text-secondary);
+  --_close-plain-bg-active: var(--b-color-pressed);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--b-radius-l1-md);
-  background: transparent;
+  background-color: transparent;
   color: var(--b-text-secondary);
   cursor: pointer;
   transition:
     color var(--b-transition-fast),
-    background-color var(--b-transition-fast);
-}
-
-.base:active {
-  color: var(--b-fg);
-  background-color: var(--b-color-pressed);
+    background-color var(--b-transition-fast),
+    border-color var(--b-transition-fast);
 }
 
 .base:focus-visible {
@@ -26,6 +38,111 @@
 .base svg {
   display: block;
   pointer-events: none;
+}
+
+/* ── Variant ── */
+
+.plain {
+  color: var(--_close-plain-fg);
+}
+
+.plain:active {
+  background-color: var(--_close-plain-bg-active);
+}
+
+.solid {
+  background-color: var(--_close-solid-bg);
+  border-color: var(--_close-solid-bg);
+  color: var(--_close-solid-fg);
+}
+
+.solid:active {
+  background-color: var(--_close-solid-bg-active);
+  border-color: var(--_close-solid-bg-active);
+}
+
+.surface {
+  background-color: var(--_close-surface-bg);
+  border-color: var(--_close-surface-border);
+  color: var(--_close-surface-fg);
+}
+
+.surface:active {
+  background-color: var(--_close-surface-bg-active);
+}
+
+.subtle {
+  background-color: var(--_close-subtle-bg);
+  color: var(--_close-subtle-fg);
+}
+
+.subtle:active {
+  background-color: var(--_close-subtle-bg-active);
+}
+
+.outline {
+  border-color: var(--_close-outline-border);
+  color: var(--_close-outline-fg);
+}
+
+.outline:active {
+  background-color: var(--_close-outline-bg-active);
+}
+
+/* ── Intent ── */
+
+.intentDefault {
+  --_close-solid-bg: var(--b-accent-solid-bg);
+  --_close-solid-fg: var(--b-accent-solid-fg);
+  --_close-solid-bg-active: var(--b-accent-solid-bg-hover);
+  --_close-surface-bg: var(--b-accent-surface-bg);
+  --_close-surface-border: var(--b-accent-surface-border);
+  --_close-surface-fg: var(--b-accent-surface-fg);
+  --_close-surface-bg-active: var(--b-accent-surface-bg-hover);
+  --_close-subtle-bg: var(--b-accent-subtle-bg);
+  --_close-subtle-fg: var(--b-accent-subtle-fg);
+  --_close-subtle-bg-active: var(--b-accent-subtle-bg-active);
+  --_close-outline-border: var(--b-accent-outline-border);
+  --_close-outline-fg: var(--b-accent-outline-fg);
+  --_close-outline-bg-active: var(--b-accent-outline-bg-active);
+  --_close-plain-fg: var(--b-accent-plain-fg);
+  --_close-plain-bg-active: var(--b-accent-plain-bg-active);
+}
+
+.intentNeutral {
+  --_close-solid-bg: var(--b-neutral-solid-bg);
+  --_close-solid-fg: var(--b-neutral-solid-fg);
+  --_close-solid-bg-active: var(--b-neutral-solid-bg-hover);
+  --_close-surface-bg: var(--b-neutral-surface-bg);
+  --_close-surface-border: var(--b-neutral-surface-border);
+  --_close-surface-fg: var(--b-neutral-surface-fg);
+  --_close-surface-bg-active: var(--b-neutral-surface-bg-hover);
+  --_close-subtle-bg: var(--b-neutral-subtle-bg);
+  --_close-subtle-fg: var(--b-neutral-subtle-fg);
+  --_close-subtle-bg-active: var(--b-neutral-subtle-bg-active);
+  --_close-outline-border: var(--b-neutral-outline-border);
+  --_close-outline-fg: var(--b-neutral-outline-fg);
+  --_close-outline-bg-active: var(--b-neutral-outline-bg-active);
+  --_close-plain-fg: var(--b-neutral-plain-fg);
+  --_close-plain-bg-active: var(--b-neutral-plain-bg-active);
+}
+
+.intentDanger {
+  --_close-solid-bg: var(--b-danger-solid-bg);
+  --_close-solid-fg: var(--b-danger-solid-fg);
+  --_close-solid-bg-active: var(--b-danger-solid-bg-hover);
+  --_close-surface-bg: var(--b-danger-surface-bg);
+  --_close-surface-border: var(--b-danger-surface-border);
+  --_close-surface-fg: var(--b-danger-surface-fg);
+  --_close-surface-bg-active: var(--b-danger-surface-bg-hover);
+  --_close-subtle-bg: var(--b-danger-subtle-bg);
+  --_close-subtle-fg: var(--b-danger-subtle-fg);
+  --_close-subtle-bg-active: var(--b-danger-subtle-bg-active);
+  --_close-outline-border: var(--b-danger-outline-border);
+  --_close-outline-fg: var(--b-danger-outline-fg);
+  --_close-outline-bg-active: var(--b-danger-outline-bg-active);
+  --_close-plain-fg: var(--b-danger-plain-fg);
+  --_close-plain-bg-active: var(--b-danger-plain-bg-active);
 }
 
 .sizeXs {
