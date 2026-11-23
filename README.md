@@ -17,6 +17,10 @@ A mobile-first UI component library built on top of [Ark UI](https://ark-ui.com)
 npm install @balikjs/mobile solid-js @ark-ui/solid
 ```
 
+## Theming
+
+Colors are built on Radix Colors. When deciding on a color scheme, start with Radix's [Composing a Palette → Choosing a brand scale](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette#choosing-a-brand-scale) guide, then see [docs/color-specification.md](./docs/color-specification.md#5-swapping-color-families) for swapping the accent/neutral scales and the bundled danger/warning/success presets.
+
 ## Usage
 
 ```jsx

@@ -301,6 +301,30 @@ The three independent dimensions remain:
 
 ## 5. Swapping Color Families
 
+> **Choosing a palette — read this first:** Radix's [Composing a Palette → Choosing a brand scale](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette#choosing-a-brand-scale) guide explains how to pick a brand scale and combine it with neutral/semantic scales so contrast and hierarchy hold up in both light and dark mode. Use it to decide on a scheme before swapping `theme.css` or a preset.
+
+### 5.1 Using a preset
+
+Ready-made semantic palettes (danger / warning / success) live in `src/styles/presets/`:
+
+| File | Danger | Warning | Success |
+|------|--------|---------|---------|
+| `balanced.css` | tomato | amber | teal |
+| `classic.css` | red | orange | green |
+| `jewel.css` | ruby | amber | jade |
+| `optimal.css` | tomato | yellow | teal |
+
+Import a preset **after** the base stylesheet so its `:root` overrides win:
+
+```js
+import '@balikjs/mobile/styles.css'
+import '@balikjs/mobile/styles/presets/classic.css'
+```
+
+Presets only remap the semantic tokens (`--color-danger-*`, `--color-warning-*`, `--color-success-*`); accent and neutral still come from `theme.css`. They `@import` scales from `@radix-ui/colors`, which is currently a devDependency — install it in the consuming app if your bundler resolves the `@import` at build time.
+
+### 5.2 Generating a theme
+
 To change the accent color, use the interactive theme generator:
 
 ```bash
